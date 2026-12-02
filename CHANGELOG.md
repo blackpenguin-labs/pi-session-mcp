@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Updated the eight Pi SDK family dependencies from 1.6.0 to 1.7.0.
+
 - Acceptance records only, no runtime change: the
   [post-release evidence of 0.23.1](docs/acceptance.md#v0231-post-release-evidence)
   (registry and release assets, Level 2 on a clone of the tag and on the
