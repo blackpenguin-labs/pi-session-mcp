@@ -4,6 +4,24 @@
 
 ### Changed
 
+- Updated the eight Pi SDK family dependencies from 1.6.0 to 1.7.0. The
+  upstream 1.7.0 canary passed typecheck and SDK-facing tests on the 1.6.0
+  sources; it did not test this lockfile. Published package inspection found
+  the root coding-agent declarations, read/grep/ls/find implementations and
+  operation declarations, prompt dispositions, stop reasons, provider key
+  lookup and MCP reserved names unchanged. The SDK replaces the old cache-miss
+  notice setting with four disabled-by-default notices and removes install
+  telemetry and its setting and environment variable. Upstream also replaces
+  retired Mistral and Qwen models, changes some provider defaults, extends
+  retry handling and adds provider response events for failed attempts;
+  profiles name their models explicitly. Level 3 on 1.7.0 has not run.
+- Updated the lockfile resolution of `ws` from 8.21.3 to 8.23.1 for
+  [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
+  On 2026-12-03 both lockfile-only audits reported four affected packages:
+  the SDK's exact `cross-spawn` and `minimatch` pins and their SDK parents,
+  also reported on the `main` lockfile. The `ws` advisory was absent from
+  the updated lockfile audit. The npm package does not ship the lockfile.
+
 - Acceptance records only, no runtime change: the
   [post-release evidence of 0.23.1](docs/acceptance.md#v0231-post-release-evidence)
   (registry and release assets, Level 2 on a clone of the tag and on the
