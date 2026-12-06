@@ -367,9 +367,19 @@ mean they are implemented or that their gates passed.
   in [Acceptance](acceptance.md#v0231-post-release-evidence)). `--remove`
   keeps its semantics: it runs at once, and `--inspect` is the check before
   it. Neither release ran a Level 3 cycle or a targeted live check on a
-  provider with Pi SDK 1.6.0. A test of the 0.23.1 candidate failed once in a full run; the cause
-  is tracked in [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322).
+  provider with Pi SDK 1.6.0. A test of the 0.23.1 candidate failed once in a
+  full run; the cause is tracked in
+  [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322).
   Open: #144, #221, #322.
+- 2026-12-06: a race in the test's own `isAlive` helper behind
+  [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322) was
+  reproduced and fixed ([#326](https://github.com/plagor44-ux/pi-session-mcp/pull/326));
+  the failure of the test itself was not reproduced. Patch release 0.23.2
+  moves the Pi SDK family from 1.6.0 to 1.8.0, which closes six advisories in
+  the production install path; one low advisory without a fixed SDK release
+  remains. Its candidate passed three targeted live checks with real providers
+  on the packed tarball, and no Level 3 cycle ran (records in
+  [Acceptance](acceptance.md#v0232-pre-release-acceptance)). Open: #144, #221.
 
 The explicit 2026-10-17 user request adds a bounded development-only
 [token-footprint measurement](sprints/2026-10-17-token-footprint.md), following

@@ -12,8 +12,11 @@ field, state or error code changes, and neither does a configuration field, a
 setup outcome, an exit status or a Doctor check. Since 0.23.1 the repository
 changes only the version, the dependency pins and lockfile, one test helper
 and its tests, and documents. One low-severity advisory without a fixed SDK
-release remains (see "Changed"). See the
-[acceptance record](docs/acceptance.md#v0232-pre-release-acceptance).
+release remains (see "Changed"). The release candidate passed three targeted
+live checks with real providers on the packed tarball: a read-only turn with
+an external MCP tool, a coding turn on a container writer with collection, and
+an abort next to a running session. No Level 3 cycle ran on Pi SDK 1.8.0. See
+the [acceptance record](docs/acceptance.md#v0232-pre-release-acceptance).
 **Upgrade note:** as for every release, run the repository step of each
 container repository with `--apply` before the client targets, as described in
 [Installation](docs/installation.md#upgrade). Close the client sessions first:
@@ -40,9 +43,10 @@ same steps. This release changes no stored format of Pi Session MCP.
     the reserved MCP tool names and the public `AssistantMessage` type are
     unchanged, and the root exports only gain `SHELL_COMMAND_ENV_VAR` and the
     type `ShellConfig`. Pi's MCP client learns the stateless MCP revision
-    `2026-07-28` but still opens every connection with `initialize`, so the
-    external MCP servers of read-only profiles are spoken to as before. The
-    breaking changes of 1.8.0 do not reach this server: `getShellConfig()`
+    `2026-07-28`. Embedded sessions do not load that client: the external MCP
+    servers of read-only profiles stay on the MCP SDK client
+    (`@modelcontextprotocol/client` 2.3.1, unchanged), which opens every
+    connection with `initialize`. The breaking changes of 1.8.0 do not reach this server: `getShellConfig()`
     changes on Windows only, `SessionManager.open()` is not used (sessions use
     `SessionManager.inMemory`), and the renamed OpenRouter image API
     (`openrouter-images` becomes `openrouter-chat-images` for chat-completions

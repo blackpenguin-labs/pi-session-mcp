@@ -2699,6 +2699,102 @@ image) reported `writer_accepted` from 09:48 to 09:51 UTC. Client-target
 all 14 writers. Doctor reported no error, only `workspace_mode_unset` for one
 workspace without a mode.
 
+### v0.23.2 pre-release acceptance
+
+`v0.23.2` was checked on 2026-12-06 from 15:29 to 15:40 UTC on its release
+candidate `4ada592`, in the release worktree on Linux 7.3 (`x64`) with Node.js
+`26.14.0`, npm `12.2.3`, Git `2.56.1`, Codex CLI `0.171.0` and Claude Code
+`2.1.337`. Level 1 passed except `npm audit`, Level 2 passed in the working
+tree and for the packed tarball, each with delivery off and with delivery on,
+and three targeted live checks with real providers passed on the packed
+tarball. There is no Level 3 cycle on Pi SDK `1.8.0`. A review by another model
+family led to two wording fixes in the roadmap commit; the rebased candidate
+`bc91441` differs from `4ada592` only in two documents, and its `dist/` is the
+same. The later commits change only this record, the [evaluation
+record](evaluation/release-0.23.2-2026-12-06/README.md), the changelog, the
+roadmap and the README status text, which the package contains. Level 1 and the
+packed-tarball Level 2 are therefore repeated on the head commit of the pull
+request, and the pull request names that head, their results, the `dist/`
+digest and the tarball checksum. The evaluation record holds the commands with
+their exit codes.
+
+The release `0.23.2` ships what `main` holds after `v0.23.1`: Pi SDK `1.7.0`
+and the lockfile patch of `ws`
+([#325](https://github.com/plagor44-ux/pi-session-mcp/pull/325)), the fixed
+test helper of [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322)
+([#326](https://github.com/plagor44-ux/pi-session-mcp/pull/326)) and the
+post-release records of `0.23.1`
+([#323](https://github.com/plagor44-ux/pi-session-mcp/pull/323)). Its own pull
+request, on the branch `chore/release-0.23.2` on top of `main` at `bc7f5ca`,
+adds the roadmap entries for Sprint 30, `0.23.0` and `0.23.1`, the move to Pi
+SDK `1.8.0`, the version commit and the record commits. The public MCP
+contract is unchanged, which
+[ADR 0003](adr/0003-post-mvp-maintenance.md) accepts as a patch.
+
+- Public contract: `git diff v0.23.1 4ada592 -- src scripts skills` is empty.
+  A `tools/list` comparison of the installed `0.23.1` and the candidate
+  returned the same eight tools with definitions equal except for the version
+  constant.
+- Level 1 in the release worktree of the candidate, after `npm ci`:
+  typecheck, `build:cli`, the strict test run (203 files, 5498 passed, 15
+  skipped) and `build` exited with `0`, and so did `git diff --check`.
+  - `npm audit` and `npm audit --omit=dev` both exited with `1` and reported
+    the low advisory
+    [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w)
+    in `minimatch` `11.0.9`, which `@earendil-works/pi-coding-agent` `1.8.0`
+    requires; no SDK release with a fixed `minimatch` exists, and the fix that
+    npm offers installs `pi-coding-agent` `1.7.0`, which `1.8.0` replaces to
+    close six advisories. Level 1 and the release precondition require 0
+    vulnerabilities; the changelog names the advisory and why no override is
+    set, and whether it blocks the release is the maintainer's decision.
+  - Doctor reported `packageVersion` `0.23.2`. It exited with `2` because no
+    configuration was set (`config_missing`); every other check was `ok`.
+- Level 2 in the working tree: 160 of 160 checks passed with delivery off and
+  228 of 228 with `--events spool`.
+- Packed-tarball Level 2, packed in a fresh clone of the candidate and
+  installed into a fresh prefix: 160 of 160 with delivery off and 228 of 228
+  with `--events spool`. The global install resolves the eight
+  `@earendil-works` packages at `1.8.0`, `minimatch` at `11.0.9` and
+  `cross-spawn` at `7.1.2`. Each of the four runs exited with `0`, covered the
+  four targets, and reported the real registrations unchanged, no leftover
+  process, the leak check passed and the build unchanged. The prefix, the
+  clone and the tarball were removed.
+- Targeted live checks on the packed tarball, with a scripted MCP client, a
+  temporary configuration, synthetic repositories and no credential in any
+  configuration or record
+  ([details](evaluation/release-0.23.2-2026-12-06/README.md#targeted-live-checks)):
+  - A read-only turn on `openai` `gpt-6-luna` read a random token from the
+    workspace and called a granted tool of an external stdio MCP server; the
+    answer held both values, and the server's own log shows exactly one call.
+  - A coding turn on `deepseek` `deepseek-flash` on a newly provisioned
+    container writer committed a small function with its tests. The writer
+    reported `writer_uncollected` before and `writer_collected` after the
+    collection, the collected ref held the reported commit, and the
+    controller's oracle on a clean extract passed, with nine value and error
+    cases and three killed mutants. `--finish` reset the writer to
+    `writer_clean`.
+  - An abort of a coding turn on that writer while a 90-second shell command
+    ran, next to a running read-only turn: the abort returned with the session
+    `idle`, the command was gone at the first check 513 ms later, the turn read
+    `aborted`, the other turn completed with the expected answer, a follow-up
+    turn in the aborted session completed, and the writer held no change
+    afterwards. A first attempt is void, because the harness left out the
+    variable that the read-only profile's `envFrom` reads.
+  - Before and after, the real configuration, its execution modes and routing
+    files, the setup ownership state, the Claude Code and Codex registrations
+    and the real writer set were the same; the test writer was removed.
+
+Not established for `0.23.2`: a Level 3 cycle on Pi SDK `1.8.0` and any live
+turn through Claude Code or Codex with this build; the remaining SDK changes
+against a real provider, among them the provider retries and the
+DeepSeek and Codex fixes of `1.8.0`; an abort during a coding session's `read`
+against a real provider; a profile with `maxOutputTokens` against a real
+provider; tier routing with real routed starts; a provider store with a stored
+key; the Claude Code wake; review snapshots and two writers in parallel; an
+upgrade from `0.23.1` with rollback in a temporary installation; the server
+host; macOS outside CI; and the published-release Level 2 and the upgrades of
+the real installations, which follow after publishing.
+
 ### v0.23.1 post-release evidence
 
 Recorded for the published release `0.23.1`, released on 2026-11-22.
