@@ -333,6 +333,43 @@ mean they are implemented or that their gates passed.
   the last learning refresh in `pi-session-mcp-routing status`
   ([#303](https://github.com/plagor44-ux/pi-session-mcp/issues/303)) and
   records the post-release evidence of 0.22.1. Open: #144, #221.
+- 2026-11-17: [Sprint 30](sprints/2026-11-17-s30-release-0.22.2.md) prepares
+  patch release 0.22.2 for Sprint 29 in its own draft pull request on
+  `chore/release-0.22.2` (unreleased). Level 2 passes in the working tree and
+  for the packed tarball. The first full Level 3 cycle on a release candidate
+  since 0.16.1 reaches all ten tasks and every live criterion. Targeted live
+  checks on the packed tarball cover two writers in parallel with a
+  cross-family review on a review snapshot, an abort next to a running
+  session, history after real turns, routing status and refresh, and an
+  upgrade from 0.22.1 to the candidate and back (records in
+  [Acceptance](acceptance.md#v0222-pre-release-acceptance)). `npm audit`
+  reports a development-only advisory without a fixed version, so the Level 1
+  audit criterion and the release precondition are not met; the maintainer
+  decides. The sprint file proposes #221 before #144 and lists the open
+  proofs for 1.0. Open: #144, #221.
+- 2026-11-18: patch release 0.22.2 ships Sprint 29 (records in
+  [Acceptance](acceptance.md#v0222-post-release-evidence)), with the
+  development-only advisory on record as the maintainer decided. Level 2
+  passes from a fresh clone of the tag and from the published npm package, and
+  both installations are upgraded with the steps used for 0.22.1, after
+  Doctor had named `package_version` as the reason of every writer's
+  `writer_not_ready`. Open: #144, #221.
+- 2026-11-22: minor release 0.23.0 moves the Pi SDK family from 1.5.2 to
+  1.6.0 with an unchanged MCP contract (records in
+  [Acceptance](acceptance.md#v0230-post-release-evidence)). Patch release
+  0.23.1 ships a read-only check for container writers,
+  `pi-session-mcp-setup --writer <name> --inspect`
+  ([#317](https://github.com/plagor44-ux/pi-session-mcp/issues/317)), one
+  finding per violated rule of a refused guided answers file
+  ([#318](https://github.com/plagor44-ux/pi-session-mcp/issues/318)) and a
+  preview of what a guided dry run would change
+  ([#319](https://github.com/plagor44-ux/pi-session-mcp/issues/319)) (records
+  in [Acceptance](acceptance.md#v0231-post-release-evidence)). `--remove`
+  keeps its semantics: it runs at once, and `--inspect` is the check before
+  it. Neither release ran a Level 3 cycle or a targeted live check on a
+  provider with Pi SDK 1.6.0. A test of the 0.23.1 candidate failed once in a full run; the cause
+  is tracked in [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322).
+  Open: #144, #221, #322.
 
 The explicit 2026-10-17 user request adds a bounded development-only
 [token-footprint measurement](sprints/2026-10-17-token-footprint.md), following
