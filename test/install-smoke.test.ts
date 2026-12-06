@@ -10,6 +10,7 @@ import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
+import { waitUntilDead } from "./process-liveness.js";
 import { removeTemporaryRoots, temporaryRoot } from "./temporary-roots.js";
 
 const REPOSITORY = fileURLToPath(new URL("..", import.meta.url));
@@ -92,21 +93,6 @@ function runSmoke(args: readonly string[], mode?: string, extraEnv: Record<strin
       resolve({ code: error ? (typeof error.code === "number" ? error.code : null) : 0, stdout, stderr });
     });
   });
-}
-
-// A killed orphan can linger as a zombie until its new parent reaps it; that is not alive.
-async function isAlive(pid: number): Promise<boolean> {
-  try {
-    process.kill(pid, 0);
-  } catch {
-    return false;
-  }
-  try {
-    const stat = await readFile(`/proc/${pid}/stat`, "utf8");
-    return stat.slice(stat.lastIndexOf(")") + 2, stat.lastIndexOf(")") + 3) !== "Z";
-  } catch {
-    return true;
-  }
 }
 
 function singleLine(run: SmokeRun): { ok: boolean; code: string; version: string | null } {
@@ -241,8 +227,8 @@ describe("install smoke", () => {
     expect(singleLine(run)).toEqual({ ok: true, code: "smoke_passed", version: VERSION });
     const holder = Number((await readFile(pidFile, "utf8")).trim());
     expect(Number.isInteger(holder) && holder > 0).toBe(true);
-    for (let attempt = 0; attempt < 30 && await isAlive(holder); attempt += 1) await new Promise((done) => setTimeout(done, 100));
-    expect(await isAlive(holder)).toBe(false);
+    // The first observation of death is final; see test/process-liveness.ts (#322).
+    expect(await waitUntilDead(holder)).toBe(true);
   }, 15_000);
 
   it("fails with a usage error without --package-root", async () => {
