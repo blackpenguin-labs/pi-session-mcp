@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+## 0.23.2 — 2026-12-06
+
+Patch release: the Pi SDK family moves from 1.6.0 to 1.8.0, which closes six
+advisories in the production install path, and a race in a test helper is
+fixed. The public MCP contract is unchanged, so
+[ADR 0003](docs/adr/0003-post-mvp-maintenance.md) allows a patch: no tool,
+field, state or error code changes, and neither does a configuration field, a
+setup outcome, an exit status or a Doctor check. Since 0.23.1 the repository
+changes only the version, the dependency pins and lockfile, one test helper
+and its tests, and documents. One low-severity advisory without a fixed SDK
+release remains (see "Changed"). See the
+[acceptance record](docs/acceptance.md#v0232-pre-release-acceptance).
+**Upgrade note:** as for every release, run the repository step of each
+container repository with `--apply` before the client targets, as described in
+[Installation](docs/installation.md#upgrade). Close the client sessions first:
+the update applies to server processes started after the upgrade. The
+controller skills are unchanged. **Rollback note:** reinstall 0.23.1 with the
+same steps. This release changes no stored format of Pi Session MCP.
+
 ### Changed
 
 - Updated the eight Pi SDK family dependencies from 1.6.0 to 1.8.0, by way of
