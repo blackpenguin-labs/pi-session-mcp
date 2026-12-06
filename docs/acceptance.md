@@ -857,7 +857,8 @@ package, the two installations were upgraded, and two read-only checks ran on
 them: `--writer <name> --inspect` on every writer (all `writer_clean`) and
 `--guided --answers` with three refused answers files (exit status `64` each);
 see the [post-release evidence](#v0231-post-release-evidence). That test
-failure is not explained and is tracked in
+failure is attributed to a race in the test's own `isAlive` helper, which was
+reproduced after the release and fixed in the tests; see
 [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322).
 
 Release notes state which levels were run for a release and what was not
@@ -2918,6 +2919,13 @@ carries only the version commit and the record commits.
     [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322). An
     earlier version of this record called the failure a timeout after 30 polls
     and the test timing-sensitive under load; both statements are withdrawn.
+    The text above states what was known at the time of the run. After the
+    release the race was reproduced and the helper fixed in the tests: a
+    killed orphan stays a zombie until its new parent reaps it, and when the
+    reap fell between the helper's signal check and its read of
+    `/proc/<pid>/stat`, the failed read counted as alive. The failure of the
+    test itself was not reproduced; see
+    [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322).
   - `npm audit` and `npm audit --omit=dev` both exited with `0` and reported 0
     vulnerabilities.
   - Doctor reported `packageVersion` `0.23.1`. It exited with `2` because no

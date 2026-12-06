@@ -34,6 +34,23 @@
   [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322). None of it
   is a Level 3 cycle.
 
+### Fixed
+
+- `test/install-smoke.test.ts`, "ends promptly and kills a descendant that
+  holds the server's pipes", could fail in a full run although the smoke had
+  passed ([#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322)).
+  Its `isAlive` helper checked `kill(pid, 0)`, then read `/proc/<pid>/stat`,
+  and counted a failed read as alive. A killed orphan stays a zombie until its
+  new parent reaps it; when the reap fell between the two calls, the helper
+  reported the process alive one call after it had reported it dead. The
+  helper moves to `test/process-liveness.ts`: after a failed stat read it asks
+  `kill(pid, 0)` again, which fails once the process is reaped; where no stat
+  entry can be read for a live process (macOS, or a `/proc` of another PID
+  namespace), that signal check decides as before. The test takes the first
+  observation of death as final. The helper has its own tests, which replay
+  the race with a fake probe. Tests only; no change to the server, the smoke
+  script or the MCP contract.
+
 ## 0.23.1 — 2026-11-22
 
 Patch release: the setup CLI gains a read-only check for container writers and

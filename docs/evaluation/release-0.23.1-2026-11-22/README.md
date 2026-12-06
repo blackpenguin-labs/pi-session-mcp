@@ -81,7 +81,13 @@ uses. The checkout held only the version changes after the runs, and
   [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322). An earlier
   version of this record called the failure a timeout after 30 polls and the
   test timing-sensitive under load; both statements are withdrawn. The record
-  keeps the failure because the first run was red.
+  keeps the failure because the first run was red. This paragraph states what
+  was known at the time of the run. After the release the race was reproduced
+  and the helper fixed in the tests: a killed orphan stays a zombie until its
+  new parent reaps it, and when the reap fell between the helper's signal
+  check and its read of `/proc/<pid>/stat`, the failed read counted as alive.
+  The failure of the test itself was not reproduced; see
+  [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322).
 - Doctor's exit status `2` is the one that the records of `0.22.2` and
   `0.23.0` report for a run without a configuration.
 - The full run includes `test/writer-lifecycle.podman.test.ts` and
