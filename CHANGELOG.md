@@ -2,25 +2,81 @@
 
 ## Unreleased
 
+## 0.23.2 — 2026-12-06
+
+Patch release: the Pi SDK family moves from 1.6.0 to 1.8.0, which closes six
+advisories in the production install path, and a race in a test helper is
+fixed. The public MCP contract is unchanged, so
+[ADR 0003](docs/adr/0003-post-mvp-maintenance.md) allows a patch: no tool,
+field, state or error code changes, and neither does a configuration field, a
+setup outcome, an exit status or a Doctor check. Since 0.23.1 the repository
+changes only the version, the dependency pins and lockfile, one test helper
+and its tests, and documents. One low-severity advisory without a fixed SDK
+release remains (see "Changed"). The release candidate passed three targeted
+live checks with real providers on the packed tarball: a read-only turn with
+an external MCP tool, a coding turn on a container writer with collection, and
+an abort next to a running session. No Level 3 cycle ran on Pi SDK 1.8.0. See
+the [acceptance record](docs/acceptance.md#v0232-pre-release-acceptance).
+**Upgrade note:** as for every release, run the repository step of each
+container repository with `--apply` before the client targets, as described in
+[Installation](docs/installation.md#upgrade). Close the client sessions first:
+the update applies to server processes started after the upgrade. The
+controller skills are unchanged. **Rollback note:** reinstall 0.23.1 with the
+same steps. This release changes no stored format of Pi Session MCP.
+
 ### Changed
 
-- Updated the eight Pi SDK family dependencies from 1.6.0 to 1.7.0. The
-  upstream 1.7.0 canary passed typecheck and SDK-facing tests on the 1.6.0
-  sources; it did not test this lockfile. Published package inspection found
-  the root coding-agent declarations, read/grep/ls/find implementations and
-  operation declarations, prompt dispositions, stop reasons, provider key
-  lookup and MCP reserved names unchanged. The SDK replaces the old cache-miss
-  notice setting with four disabled-by-default notices and removes install
-  telemetry and its setting and environment variable. Upstream also replaces
-  retired Mistral and Qwen models, changes some provider defaults, extends
-  retry handling and adds provider response events for failed attempts;
-  profiles name their models explicitly. Level 3 on 1.7.0 has not run.
+- Updated the eight Pi SDK family dependencies from 1.6.0 to 1.8.0, by way of
+  1.7.0, which no release shipped.
+  - 1.7.0: the upstream 1.7.0 canary passed typecheck and SDK-facing tests on
+    the 1.6.0 sources; it did not test this lockfile. Published package
+    inspection found the root coding-agent declarations, read/grep/ls/find
+    implementations and operation declarations, prompt dispositions, stop
+    reasons, provider key lookup and MCP reserved names unchanged. The SDK
+    replaces the old cache-miss notice setting with four disabled-by-default
+    notices and removes install telemetry and its setting and environment
+    variable. Upstream also replaces retired Mistral and Qwen models, changes
+    some provider defaults, extends retry handling and adds provider response
+    events for failed attempts; profiles name their models explicitly.
+  - 1.8.0: the canary passed typecheck and the SDK-facing tests on the 1.7.0
+    sources (24 files, 583 tests). Compared with 1.7.0, the settings defaults,
+    the reserved MCP tool names and the public `AssistantMessage` type are
+    unchanged, and the root exports only gain `SHELL_COMMAND_ENV_VAR` and the
+    type `ShellConfig`. Pi's MCP client learns the stateless MCP revision
+    `2026-07-28`. Embedded sessions do not load that client: the external MCP
+    servers of read-only profiles stay on the MCP SDK client
+    (`@modelcontextprotocol/client` 2.3.1, unchanged), which opens every
+    connection with `initialize`. The breaking changes of 1.8.0 do not reach this server: `getShellConfig()`
+    changes on Windows only, `SessionManager.open()` is not used (sessions use
+    `SessionManager.inMemory`), and the renamed OpenRouter image API
+    (`openrouter-images` becomes `openrouter-chat-images` for chat-completions
+    image models) concerns only an operator's own `models.json` entries.
+    Upstream also retries more provider errors (Google `MALFORMED_RESPONSE`,
+    Amazon Bedrock throttling and gateway `upstream_error`), sends DeepSeek
+    prompt updates in the form each model expects, and stops OpenAI Codex
+    WebSocket sessions from resending the whole history every turn.
+  - Pi SDK 1.8.0 pins `cross-spawn` 7.1.2 and `minimatch` 11.0.9 exactly.
+    This closes the six advisories that `npm audit` reported on the 1.7.0
+    lockfile, all in the production install path: for `cross-spawn`
+    [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m),
+    [GHSA-m6qr-m48x-3xhh](https://github.com/advisories/GHSA-m6qr-m48x-3xhh)
+    and [GHSA-w3gc-668g-rf8f](https://github.com/advisories/GHSA-w3gc-668g-rf8f),
+    and for `minimatch`
+    [GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw),
+    [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4)
+    and [GHSA-hqmv-qgp3-jx75](https://github.com/advisories/GHSA-hqmv-qgp3-jx75).
+  - One low-severity advisory remains in the production install path:
+    [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w),
+    published on 2026-12-04, affects `minimatch` 11.0.6 to 11.0.9 and is fixed
+    in 11.0.10. `npm audit` reports it for `minimatch` and its parent
+    `pi-coding-agent`. No Pi SDK release after 1.8.0 exists yet. The advisory
+    needs a caller that passes an options object with a `__proto__` key to
+    `minimatch()`; the SDK passes only fixed options objects. No npm override
+    is set, because an override would not reach `npm install -g
+    pi-session-mcp` (see [Releasing](docs/releasing.md#overrides-and-what-they-reach)).
 - Updated the lockfile resolution of `ws` from 8.21.3 to 8.23.1 for
   [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
-  On 2026-12-03 both lockfile-only audits reported four affected packages:
-  the SDK's exact `cross-spawn` and `minimatch` pins and their SDK parents,
-  also reported on the `main` lockfile. The `ws` advisory was absent from
-  the updated lockfile audit. The npm package does not ship the lockfile.
+  The npm package does not ship the lockfile.
 
 - Acceptance records only, no runtime change: the
   [post-release evidence of 0.23.1](docs/acceptance.md#v0231-post-release-evidence)
