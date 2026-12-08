@@ -62,9 +62,13 @@ on. It starts on these events:
 | Push of a release tag `v*` | Full matrix on the tagged commit | None: every run completes |
 | Manual run (`workflow_dispatch`) on any branch or tag | Full matrix on that ref | None: every run completes |
 
+The job `Secret scan (gitleaks)` runs beside the matrix on every one of these
+events. It scans the whole Git history, every branch and tag, with the rules in
+`.gitleaks.toml`, which allowlists only reviewed synthetic test values.
+
 The required check `verify` has `if: always()`: it is not skipped when the
-matrix fails or a started run is cancelled, and it passes only when every
-platform passed. A skipped job would count as a passed required check. A
+matrix or the secret scan fails or a started run is cancelled, and it passes
+only when every platform and the secret scan passed. A skipped job would count as a passed required check. A
 cancelled run can therefore leave a failed `verify` on the commit that was
 replaced; the pull request is judged by the run of its newest commit. A run
 that is cancelled before any of its jobs started has not been observed with
