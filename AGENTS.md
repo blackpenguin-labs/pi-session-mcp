@@ -8,6 +8,10 @@
   file in another directory or with another suffix does not run.
 - Issues and pull requests follow the templates in `.github/`. In a pull
   request, report only checks you actually ran, with their results.
+- Every issue form ends with the organization's agent assignment section
+  (`Agent`, `Model`, `Effort`, `Host`; contract: `docs/agent-assignment.md` in
+  `blackpenguin-labs/.github`). The `agent-labels` workflow turns it into
+  `harness:*`, `effort:*` and `host:*` labels.
 - Run the targeted tests for the files you change. A worker that was given one
   bounded task stops there and reports each command with its exit code.
   Whoever integrates the change, the controlling agent or you when you work
