@@ -1,7 +1,7 @@
 # Pi skills in execution profiles
 
 Status: decided in [ADR 0007](adr/0007-profile-skill-selection.md), issue
-[#46](https://github.com/plagor44-ux/pi-session-mcp/issues/46).
+[#46](https://github.com/blackpenguin-labs/pi-session-mcp/issues/46).
 
 A Pi skill is a `SKILL.md` file with instructions that Pi lists to the model in
 its system prompt. The model may read the file when a task matches the skill's
@@ -139,7 +139,7 @@ a coding profile for a container repository with `container_profile_unsupported`
 when it selects a `builtin:` skill that the package does not ship, or one that
 has an override, instead of letting the writer load the shipped text in place of
 yours or fail at session start
-([#135](https://github.com/plagor44-ux/pi-session-mcp/issues/135)). An override
+([#135](https://github.com/blackpenguin-labs/pi-session-mcp/issues/135)). An override
 of a skill that no selected coding profile chooses does not matter to the
 writer. Keep customized skills on profiles that run on the host.
 

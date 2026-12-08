@@ -1,7 +1,7 @@
 # Turn-deadline prototype
 
 This provider-free experiment for
-[issue #212](https://github.com/plagor44-ux/pi-session-mcp/issues/212)
+[issue #212](https://github.com/blackpenguin-labs/pi-session-mcp/issues/212)
 supports [ADR 0017](../../adr/0017-turn-duration-limit.md). A
 development-only `DeadlineSupervisor` (`eval/turn-deadline/supervisor.ts`)
 wraps the real `SessionRegistry` from outside: it arms one monotonic deadline

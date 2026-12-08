@@ -28,9 +28,9 @@ Branch: `fix/s12-audit-findings`, one pull request, no release.
 
 | Id | Issue | Reproduction by the controller | Result |
 | --- | --- | --- | --- |
-| F1 | [#192](https://github.com/plagor44-ux/pi-session-mcp/issues/192) | Synthetic workspace whose `AGENTS.md` links to an outside marker file; `PI_CODING_AGENT_DIR` isolated; faux provider | Confined `read` refuses; `getAgentsFiles()` contains the marker; the real `SdkPiSessionAdapter` sends it as `project_instructions` to the faux provider. Confirmed. |
-| F2 | [#193](https://github.com/plagor44-ux/pi-session-mcp/issues/193) | Real Git; boundary scripts run by an injected runner | Detached `HEAD` commit, clean tree: remove before collect `writer_uncollected`; collect `nothing_to_collect`, 0 refs, digest stored; commit absent from the operator checkout; finish `writer_reset`; remove `writer_removed`. Feature-branch counterproof exports the commit. Confirmed; not yet a Podman result. |
-| F3 | [#194](https://github.com/plagor44-ux/pi-session-mcp/issues/194) | Real relay over stdio, fake writer server fixture | Identical profiles admitted; model drift refused with `settingsChanged`; host `skills: ["pi-session-implementation"]` against inner `skills: []` admitted. Confirmed. |
+| F1 | [#192](https://github.com/blackpenguin-labs/pi-session-mcp/issues/192) | Synthetic workspace whose `AGENTS.md` links to an outside marker file; `PI_CODING_AGENT_DIR` isolated; faux provider | Confined `read` refuses; `getAgentsFiles()` contains the marker; the real `SdkPiSessionAdapter` sends it as `project_instructions` to the faux provider. Confirmed. |
+| F2 | [#193](https://github.com/blackpenguin-labs/pi-session-mcp/issues/193) | Real Git; boundary scripts run by an injected runner | Detached `HEAD` commit, clean tree: remove before collect `writer_uncollected`; collect `nothing_to_collect`, 0 refs, digest stored; commit absent from the operator checkout; finish `writer_reset`; remove `writer_removed`. Feature-branch counterproof exports the commit. Confirmed; not yet a Podman result. |
+| F3 | [#194](https://github.com/blackpenguin-labs/pi-session-mcp/issues/194) | Real relay over stdio, fake writer server fixture | Identical profiles admitted; model drift refused with `settingsChanged`; host `skills: ["pi-session-implementation"]` against inner `skills: []` admitted. Confirmed. |
 
 ## Decisions taken at planning
 
@@ -133,7 +133,7 @@ Recorded as work lands on the branch.
   the reachability gate now also runs on `nothing_to_collect`. Recorded as
   limits, not changed: an index-only staged change that the worktree reverted
   (pre-existing; fixed later in
-  [#200](https://github.com/plagor44-ux/pi-session-mcp/issues/200), see
+  [#200](https://github.com/blackpenguin-labs/pi-session-mcp/issues/200), see
   [Sprint 13](2026-10-30-s13-index-only-work.md)), a base name of 192 to 200 characters (fails closed), and a
   runner that reports a fetch it did not do (outside the threat model).
 - Final integration review (Sonnet 5.5, read-only, on `896e29d`):
@@ -164,7 +164,7 @@ is a semver-major downgrade. No override and no `npm audit fix --force`.
 
 Kept open: #79 (Sprint 8 steps 5 to 7 are not done), #120 and #144 (no macOS
 claim). The sandbox resource limits of ADR 0013 are the follow-up issue
-[#195](https://github.com/plagor44-ux/pi-session-mcp/issues/195), not part of
+[#195](https://github.com/blackpenguin-labs/pi-session-mcp/issues/195), not part of
 this sprint.
 
 Follow-up (2026-10-30): #195 is worked in

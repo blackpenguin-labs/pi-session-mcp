@@ -1,7 +1,7 @@
 # ADR 0012: One registration with a leased writer pool
 
 **Status:** Accepted (2026-10-28, maintainer decision); implemented in
-[#157](https://github.com/plagor44-ux/pi-session-mcp/issues/157) and released
+[#157](https://github.com/blackpenguin-labs/pi-session-mcp/issues/157) and released
 in 0.12.0. Amends
 [ADR 0002](0002-embedded-pi-sdk.md) (container sessions are relayed to a Pi
 session in a writer process; host sessions stay embedded),
@@ -116,7 +116,7 @@ acceptance and every provisioning reconciliation or recovery path run under the
 same fence for the whole operation, not after a separate busy check. A setup
 operation that cannot get the fence reports `writer_busy`.
 
-**Amendment (read-only inspection, [#317](https://github.com/plagor44-ux/pi-session-mcp/issues/317)).**
+**Amendment (read-only inspection, [#317](https://github.com/blackpenguin-labs/pi-session-mcp/issues/317)).**
 `--writer <name> --inspect` is the one setup operation on a writer clone that
 mutates nothing. It still takes the fence and the setup lock: the inspection
 runs a contained Git over the clone, and a session that writes at the same time

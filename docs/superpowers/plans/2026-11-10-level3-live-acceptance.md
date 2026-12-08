@@ -10,9 +10,9 @@ on the published `v0.20.0`. The records are the
 later run that uses a real client, a provider, a budget or a persistent
 installation needs its own maintainer approval before it starts.
 
-**Issues:** [#277](https://github.com/plagor44-ux/pi-session-mcp/issues/277)
+**Issues:** [#277](https://github.com/blackpenguin-labs/pi-session-mcp/issues/277)
 (Level 3 cycle) and, separately,
-[#278](https://github.com/plagor44-ux/pi-session-mcp/issues/278) (provider
+[#278](https://github.com/blackpenguin-labs/pi-session-mcp/issues/278) (provider
 credentials against a real provider).
 
 **Authority:** [Acceptance](../../acceptance.md), sections

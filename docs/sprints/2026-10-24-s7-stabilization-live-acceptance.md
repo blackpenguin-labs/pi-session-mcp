@@ -13,7 +13,7 @@ Pi model turns. It does not change the MCP contract and adds no minor version.
 
 | Goal | Content |
 | --- | --- |
-| A | Fix [#118](https://github.com/plagor44-ux/pi-session-mcp/issues/118): the Linux process table counted a zombie thread-group leader with live threads as gone. |
+| A | Fix [#118](https://github.com/blackpenguin-labs/pi-session-mcp/issues/118): the Linux process table counted a zombie thread-group leader with live threads as gone. |
 | B | Reconcile roadmap, sprint files, implementation plans and trackers with the delivered releases. |
 | C | Accept the integrated candidate with real Claude Code and Codex controllers and real Pi worker turns. |
 | D | Check the normal setup and hook path and an automated container writer with event delivery. |
@@ -138,7 +138,7 @@ Candidate `6651a47`; the package version string stays `0.11.2`.
 | #118 reproduction on `f69c40f` | reproduced: `groupState` reported `gone` while an independent oracle saw a live thread with four descriptors and the kernel `flock` still held |
 | #118 fix and tests | implemented; the new tests fail on `f69c40f` (9 failures, the live test among them) and pass on the candidate; the same oracle reports `alive` while the lock is held and `gone` after exit |
 | Independent review | two reviews of the integrated state (Claude Opus 5.5 subagent, Pi `review-grok`): no blocking finding; the Low findings and one nit were fixed |
-| Level 1 | green except `npm audit`: `undici` 8.10.2 pinned by Pi SDK 1.4.0 ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)); `zod` and the development-path advisories were patched |
+| Level 1 | green except `npm audit`: `undici` 8.10.2 pinned by Pi SDK 1.4.0 ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)); `zod` and the development-path advisories were patched |
 | Level 2 | passed: working tree and packed tarball, delivery off (160/160) and spool (228/228) |
 | Level 3 | 10 of 10 tasks passed with every oracle check; gate not met only because Level 1 is not green (#120) |
 | E1 setup path wake | passed |
@@ -148,7 +148,7 @@ Candidate `6651a47`; the package version string stays `0.11.2`.
 | E5 Codex fallback | passed |
 | E6 VS Code | the wake was observed in the integrator's VS Code extension session on the published 0.11.2 only; the candidate was not loaded there; hook pickup by a running VS Code session not checked (procedure in the evidence) |
 | E6b hook pickup, CLI stream-json | picked up without restart |
-| Container writer with delivery | provisioning needed a second apply after one undiagnosable `writer_acceptance_failed` ([#121](https://github.com/plagor44-ux/pi-session-mcp/issues/121)); delegation, wake, collect, review, finish and remove passed; boundary and crafted-event checks passed provider-free; the forged event during a real controller turn was not run (harness defect, rerun and start limit used) |
+| Container writer with delivery | provisioning needed a second apply after one undiagnosable `writer_acceptance_failed` ([#121](https://github.com/blackpenguin-labs/pi-session-mcp/issues/121)); delegation, wake, collect, review, finish and remove passed; boundary and crafted-event checks passed provider-free; the forged event during a real controller turn was not run (harness defect, rerun and start limit used) |
 
 Delegations for development and review, counted apart from the acceptance
 matrix:

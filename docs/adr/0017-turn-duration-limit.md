@@ -2,7 +2,7 @@
 
 **Status:** Accepted (2026-10-31, maintainer decision), after two
 independent reviews and two revisions; implemented under issue
-[#212](https://github.com/plagor44-ux/pi-session-mcp/issues/212).
+[#212](https://github.com/blackpenguin-labs/pi-session-mcp/issues/212).
 
 - Planning basis: branch `feat/s17-design-evaluations` on main `41ae199`,
   published 0.14.3.

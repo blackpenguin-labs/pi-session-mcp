@@ -7,9 +7,9 @@ under Consequences that OAuth enrollment is out of scope.
 
 - Amends the SDK exceptions in `AGENTS.md` (#142, #199) with one more narrow
   `ModelRuntime` use, and the install rule for an owner-operated key prompt.
-- Implements [#265](https://github.com/plagor44-ux/pi-session-mcp/issues/265);
-  frames [#266](https://github.com/plagor44-ux/pi-session-mcp/issues/266) and
-  [#267](https://github.com/plagor44-ux/pi-session-mcp/issues/267).
+- Implements [#265](https://github.com/blackpenguin-labs/pi-session-mcp/issues/265);
+  frames [#266](https://github.com/blackpenguin-labs/pi-session-mcp/issues/266) and
+  [#267](https://github.com/blackpenguin-labs/pi-session-mcp/issues/267).
 
 ## Context
 

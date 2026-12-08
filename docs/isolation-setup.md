@@ -45,7 +45,7 @@ it participates in settings drift, not the acceptance fingerprint.
 - Linux with usable **rootless** Podman, Node.js 22.19.0 or newer and Git.
   macOS is not supported: the setup reports `platform_unsupported` even with a
   Podman machine (evaluation in
-  [#144](https://github.com/plagor44-ux/pi-session-mcp/issues/144)).
+  [#144](https://github.com/blackpenguin-labs/pi-session-mcp/issues/144)).
   Follow your distribution's packaging and the
   [Podman rootless tutorial](https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md).
   User namespaces and subordinate UID/GID ranges must be configured. Do not
@@ -108,12 +108,12 @@ list and providers in its state, and the whole rendered writer configuration
 with each selected profile's model, thinking level and skills and the event
 delivery. A difference reports `writer_settings_changed` and leaves the writer
 as it is
-([#134](https://github.com/plagor44-ux/pi-session-mcp/issues/134)). On
+([#134](https://github.com/blackpenguin-labs/pi-session-mcp/issues/134)). On
 apply the check runs before the mode is written, so a kept writer with a
 difference refuses the mode change itself: the modes file stays unchanged
 and no kept writer is changed; a surplus writer of a smaller count may already
 have been fenced
-([#163](https://github.com/plagor44-ux/pi-session-mcp/issues/163));
+([#163](https://github.com/blackpenguin-labs/pi-session-mcp/issues/163));
 reconciliation repeats the check under each writer's lease. The same
 holds for the other findings of this check: `podman_unavailable` when Podman
 cannot be asked, `image_unavailable` when Podman answers but cannot resolve the

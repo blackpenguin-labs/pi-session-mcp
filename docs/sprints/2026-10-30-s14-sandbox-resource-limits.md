@@ -4,7 +4,7 @@ Planning basis: main `7b8e5c801ed5ab05b8b94a9fe751b8b825ab0a3a` (merge of PR
 #205), published 0.14.2 (annotated tag object
 `488459ded623ed52cf8b3a139b1ad0f265b3d2a2`), 2026-10-30. Entry: the open
 published-release Level 2 of 0.14.2 and issue
-[#195](https://github.com/plagor44-ux/pi-session-mcp/issues/195), recorded as
+[#195](https://github.com/blackpenguin-labs/pi-session-mcp/issues/195), recorded as
 a residual in [ADR 0013](../adr/0013-hardened-read-only-profiles.md) and in
 [Sprint 12](2026-10-29-s12-audit-fixes.md). This file records the work as it
 landed; it claims nothing that its progress log does not state with evidence.

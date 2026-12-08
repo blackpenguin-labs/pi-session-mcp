@@ -6,13 +6,13 @@ PR #256, tag `v0.19.0`), published 0.19.0, installed 0.18.0, 2026-11-07.
 Entry: the maintainer's work order of 2026-11-07 to continue with the open
 issues. Three audit findings on 0.19.0 were open:
 
-- [#257](https://github.com/plagor44-ux/pi-session-mcp/issues/257) (P1):
+- [#257](https://github.com/blackpenguin-labs/pi-session-mcp/issues/257) (P1):
   collection certified a nested Git repository as collected, and non-discard
   cleanup then deleted its only copy.
-- [#258](https://github.com/plagor44-ux/pi-session-mcp/issues/258) (P2):
+- [#258](https://github.com/blackpenguin-labs/pi-session-mcp/issues/258) (P2):
   `pi-session-mcp-history prune` never removed sessions that reconciliation
   marked `incomplete` after a server crash.
-- [#259](https://github.com/plagor44-ux/pi-session-mcp/issues/259) (P3):
+- [#259](https://github.com/blackpenguin-labs/pi-session-mcp/issues/259) (P3):
   persistence, installation and ADR status statements contradicted the shipped
   session history and the release record.
 

@@ -83,5 +83,5 @@ it("resolves every relative inline link, reference definition and anchor of the 
 it("names the package version in the README's version line and release link", () => {
   const readme = read("README.md");
   expect(readme).toContain(`The package version is **${version}**.`);
-  expect(readme).toContain(`https://github.com/plagor44-ux/pi-session-mcp/releases/tag/v${version})`);
+  expect(readme).toContain(`https://github.com/blackpenguin-labs/pi-session-mcp/releases/tag/v${version})`);
 });

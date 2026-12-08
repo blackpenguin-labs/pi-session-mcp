@@ -2,7 +2,7 @@
 
 **Status:** Accepted (2026-10-31, maintainer decision), after two
 independent reviews and two revisions; implemented under issue
-[#213](https://github.com/plagor44-ux/pi-session-mcp/issues/213), with the
+[#213](https://github.com/blackpenguin-labs/pi-session-mcp/issues/213), with the
 host-Git capability probe of the amendment below.
 
 - Planning basis: branch `feat/s17-design-evaluations` on main `41ae199`,
@@ -338,7 +338,7 @@ Status after acceptance (Sprint 18, #222):
 
 ## Amendment: read-only inspection
 
-`pi-session-mcp-setup --writer <name> --inspect` ([#317](https://github.com/plagor44-ux/pi-session-mcp/issues/317),
+`pi-session-mcp-setup --writer <name> --inspect` ([#317](https://github.com/blackpenguin-labs/pi-session-mcp/issues/317),
 [ADR 0012](0012-leased-writer-pool.md) amendment) reports whether a clone holds
 work that only it has, using the same inspection that refuses reset, recreate,
 finish and remove. Like recovery it never reads or writes `state.collected`'s

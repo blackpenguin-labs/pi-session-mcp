@@ -17,11 +17,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/plagor44-ux/pi-session-mcp.git"
+    "url": "git+https://github.com/blackpenguin-labs/pi-session-mcp.git"
   },
-  "homepage": "https://github.com/plagor44-ux/pi-session-mcp#readme",
+  "homepage": "https://github.com/blackpenguin-labs/pi-session-mcp#readme",
   "bugs": {
-    "url": "https://github.com/plagor44-ux/pi-session-mcp/issues"
+    "url": "https://github.com/blackpenguin-labs/pi-session-mcp/issues"
   },
   "type": "module",
   "bin": {

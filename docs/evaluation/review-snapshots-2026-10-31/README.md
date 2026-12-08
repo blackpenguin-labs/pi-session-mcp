@@ -1,6 +1,6 @@
 # Synthetic review snapshot proof
 
-This provider-free experiment for [issue #209](https://github.com/plagor44-ux/pi-session-mcp/issues/209) exercises a possible read-only review snapshot using real Git objects and detached linked worktrees. It binds a selected base, head and tree, reads the selected head with the built package's actual confined `read` tool, and checks that subsequent operator edits do not change that view. Verification detects changes to the snapshot (including ignored files and index flags), a moved head, a tree mismatch, missing objects and gitlinks, without writing Git metadata. The script creates only synthetic repositories and cleans its temporary root on exit.
+This provider-free experiment for [issue #209](https://github.com/blackpenguin-labs/pi-session-mcp/issues/209) exercises a possible read-only review snapshot using real Git objects and detached linked worktrees. It binds a selected base, head and tree, reads the selected head with the built package's actual confined `read` tool, and checks that subsequent operator edits do not change that view. Verification detects changes to the snapshot (including ignored files and index flags), a moved head, a tree mismatch, missing objects and gitlinks, without writing Git metadata. The script creates only synthetic repositories and cleans its temporary root on exit.
 
 Run from the repository root:
 

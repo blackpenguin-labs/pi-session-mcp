@@ -8,7 +8,7 @@
 
 **Tech Stack:** Node.js >= 22.19, TypeScript strict ESM, zod, Vitest, `@modelcontextprotocol/client` 2.3.1 package-root exports, rootless Podman, util-linux `flock`.
 
-**Spec:** [ADR 0012](../../adr/0012-leased-writer-pool.md), issue [#157](https://github.com/plagor44-ux/pi-session-mcp/issues/157).
+**Spec:** [ADR 0012](../../adr/0012-leased-writer-pool.md), issue [#157](https://github.com/blackpenguin-labs/pi-session-mcp/issues/157).
 
 ## Global Constraints
 

@@ -495,12 +495,12 @@ tested, install from a release tag instead.
 ### From a release tag
 
 Pick a tag from the
-[releases page](https://github.com/plagor44-ux/pi-session-mcp/releases), clone
+[releases page](https://github.com/blackpenguin-labs/pi-session-mcp/releases), clone
 exactly that tag into a directory of its own, and build it:
 
 ```bash
 INSTALL_DIR="$HOME/.local/share/pi-session-mcp/releases/<tag>"
-git clone --branch <tag> --depth 1 https://github.com/plagor44-ux/pi-session-mcp.git "$INSTALL_DIR"
+git clone --branch <tag> --depth 1 https://github.com/blackpenguin-labs/pi-session-mcp.git "$INSTALL_DIR"
 cd "$INSTALL_DIR"
 git describe --tags --exact-match
 npm ci
@@ -1244,7 +1244,7 @@ repository step between the install and the client targets:
    recreate need no reconnect.
    On 0.12.0, client-target verify fails with `mcp_failed` once a container
    workspace exists
-   ([#160](https://github.com/plagor44-ux/pi-session-mcp/issues/160)); 0.12.1
+   ([#160](https://github.com/blackpenguin-labs/pi-session-mcp/issues/160)); 0.12.1
    fixes it.
 4. Migration keeps each clone, so a writer migrated from a release before
    0.12.0 has no commit identity yet, and Doctor reports
@@ -1277,13 +1277,13 @@ The repository step does not count another repository's writers that are not
 ready yet, so the repositories can be accepted one after the other. Releases
 before this fix did, so with two or more container repositories no repository
 step could pass after an upgrade to such a release
-([#148](https://github.com/plagor44-ux/pi-session-mcp/issues/148)). If that
+([#148](https://github.com/blackpenguin-labs/pi-session-mcp/issues/148)). If that
 happens, install the previous version again: its writers are still accepted
 for it.
 
 Releases up to 0.11.4 accepted only writers whose phase was not ready, so a
 ready writer stayed `writer_not_ready` after the upgrade
-([#130](https://github.com/plagor44-ux/pi-session-mcp/issues/130)). With such a
+([#130](https://github.com/blackpenguin-labs/pi-session-mcp/issues/130)). With such a
 release on the new side, collect the writer's work, check it with
 `--writer <name> --inspect`, `--writer <name> --remove` it (at once, with no
 dry run), and provision it again.
@@ -1298,7 +1298,7 @@ export PI_SESSION_MCP_CONFIG="$HOME/.config/pi-session-mcp/pi-session-mcp.json"
 OLD_DIR="$HOME/.local/share/pi-session-mcp/releases/<old-tag>"
 NEW_DIR="$HOME/.local/share/pi-session-mcp/releases/<new-tag>"
 
-git clone --branch <new-tag> --depth 1 https://github.com/plagor44-ux/pi-session-mcp.git "$NEW_DIR"
+git clone --branch <new-tag> --depth 1 https://github.com/blackpenguin-labs/pi-session-mcp.git "$NEW_DIR"
 (cd "$NEW_DIR" && npm ci && npm run build && npm run build:cli && npm run --silent doctor)
 
 (cd "$OLD_DIR" && npm run --silent setup -- --remove --target claude-code:user:pi-session-mcp)

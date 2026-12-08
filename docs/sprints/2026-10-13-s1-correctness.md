@@ -1,8 +1,8 @@
 # Sprint 1: correctness
 
 Base: main `3e360dd672cbffcce2913a5cf9f6333a0262f077` (after docs PR #58).
-Date: 2026-10-13. Tracking: [#59](https://github.com/plagor44-ux/pi-session-mcp/issues/59)
-(R01) and [#56](https://github.com/plagor44-ux/pi-session-mcp/issues/56) (R02).
+Date: 2026-10-13. Tracking: [#59](https://github.com/blackpenguin-labs/pi-session-mcp/issues/59)
+(R01) and [#56](https://github.com/blackpenguin-labs/pi-session-mcp/issues/56) (R02).
 Integration branch: `fix/59-56-s1-correctness`. Runtime candidate (the last
 commit that changes `src/` or `test/`):
 `fa32c22b573ff0bb0b920813bd9520bb79b025f4`. Later commits on the branch change
@@ -21,10 +21,10 @@ check has already passed.
 In scope:
 
 - R01: skill recovery must not delete operator content in the transaction's
-  trash ([#59](https://github.com/plagor44-ux/pi-session-mcp/issues/59)).
+  trash ([#59](https://github.com/blackpenguin-labs/pi-session-mcp/issues/59)).
 - R02: `--verify` must report the client and inspection failures it currently
   reduces to `registration_not_equivalent`
-  ([#56](https://github.com/plagor44-ux/pi-session-mcp/issues/56)).
+  ([#56](https://github.com/blackpenguin-labs/pi-session-mcp/issues/56)).
 - R03: the native Linux quality gate for the integrated candidate.
 - R19: carry the v0.8.1 post-release evidence from the release notes into
   [acceptance](../acceptance.md).
@@ -59,8 +59,8 @@ integrator combines them. No merge, tag or publication is part of this sprint.
 
 | Task | Issue | Owners | Branch / worktree | Depends on | Status |
 | --- | --- | --- | --- | --- | --- |
-| R01 recovery retains unprovable trash | [#59](https://github.com/plagor44-ux/pi-session-mcp/issues/59) | Strand A implements `src/setup-skills.ts` and the existing recovery tests; strand C writes the counterexamples in `test/setup-skills-trash-preservation.test.ts` | `s1/a-recovery` (worktree a-recovery); `s1/c-trash-tests` | None | verified (native Linux; final-head CI pending) |
-| R02 verify diagnostics | [#56](https://github.com/plagor44-ux/pi-session-mcp/issues/56) | Strand B implements `src/setup.ts`; strand D writes the counterexamples in `test/setup-verify-diagnostics.test.ts` | `s1/b-verify` (worktree b-verify); `s1/d-verify-tests` | None | verified (native Linux and real clients; final-head CI pending) |
+| R01 recovery retains unprovable trash | [#59](https://github.com/blackpenguin-labs/pi-session-mcp/issues/59) | Strand A implements `src/setup-skills.ts` and the existing recovery tests; strand C writes the counterexamples in `test/setup-skills-trash-preservation.test.ts` | `s1/a-recovery` (worktree a-recovery); `s1/c-trash-tests` | None | verified (native Linux; final-head CI pending) |
+| R02 verify diagnostics | [#56](https://github.com/blackpenguin-labs/pi-session-mcp/issues/56) | Strand B implements `src/setup.ts`; strand D writes the counterexamples in `test/setup-verify-diagnostics.test.ts` | `s1/b-verify` (worktree b-verify); `s1/d-verify-tests` | None | verified (native Linux and real clients; final-head CI pending) |
 | R03 native QA gate | None | Strand E prepares native QA readiness and later reviews read-only; the integrator runs the gate | Runs on the integrated candidate (branch `fix/59-56-s1-correctness`) | Integrated candidate of R01 and R02 | verified (native Linux) |
 | R19 v0.8.1 evidence carry-over | None | Strand F (documentation) | `s1/f-docs` (worktree f-docs) | None | verified |
 
@@ -287,7 +287,7 @@ runtime diff `3e360dd..fa32c22`:
 
 | Finding | Severity | Resolution |
 | --- | --- | --- |
-| A dry-run still announces `skill_recovery_planned` where apply retains an intermediate; more reachable now that a partial trash is retained | minor | Pre-existing and documented. Not fixed in this sprint: a fix needs one read-only classification shared by dry-run and recovery. Tracked as [#60](https://github.com/plagor44-ux/pi-session-mcp/issues/60) and linked from the documentation. |
+| A dry-run still announces `skill_recovery_planned` where apply retains an intermediate; more reachable now that a partial trash is retained | minor | Pre-existing and documented. Not fixed in this sprint: a fix needs one read-only classification shared by dry-run and recovery. Tracked as [#60](https://github.com/blackpenguin-labs/pi-session-mcp/issues/60) and linked from the documentation. |
 | An empty trash directory is retained and must be deleted by hand | nit | Kept deliberately: it is a partial tree under this sprint's contract, and the documentation names the case. |
 | The documentation described the old structural trash deletion | minor | The reviewer saw the base documentation; the documentation commit replaces it. |
 | The v2 fingerprint covers regular files, not empty directories or file modes | observation | Documented: such a difference inside an otherwise complete trash does not prevent deletion, and no file content is lost. |
@@ -305,7 +305,7 @@ Sprint 1 does not close these. They stay open:
   result belongs to the pull request; recording it here would need another
   push and another CI run.
 - The maintainer's merge decision.
-- [#60](https://github.com/plagor44-ux/pi-session-mcp/issues/60): dry-run
+- [#60](https://github.com/blackpenguin-labs/pi-session-mcp/issues/60): dry-run
   prediction of a retained intermediate.
 - Current macOS Level 2 on real hardware with both clients (R10). The new
   #59 and #56 behavior is covered on macOS only by CI.
@@ -336,16 +336,16 @@ Added on 2026-10-13 after the merge. The sections above are the record as of
 the exit gate and are not rewritten; where they say that final-head CI and the
 merge are pending, this section supersedes them.
 
-- Merge: pull request [#61](https://github.com/plagor44-ux/pi-session-mcp/pull/61)
+- Merge: pull request [#61](https://github.com/blackpenguin-labs/pi-session-mcp/pull/61)
   was merged on 2026-10-13 as `b145f8c32cca76d23628ac8830069cee5ccbaece`.
 - Final-head CI on the pull request head `186186d`: run `38389636823`
   (`pull_request`) and run `38389630496` (`push`) both succeeded on
   `ubuntu-latest`, `macos-15`, `macos-26` and the `verify` job.
 - CI on main: run `38402514112` on `b145f8c` succeeded on the same matrix.
-- Issues: [#59](https://github.com/plagor44-ux/pi-session-mcp/issues/59) (R01)
-  and [#56](https://github.com/plagor44-ux/pi-session-mcp/issues/56) (R02) were
+- Issues: [#59](https://github.com/blackpenguin-labs/pi-session-mcp/issues/59) (R01)
+  and [#56](https://github.com/blackpenguin-labs/pi-session-mcp/issues/56) (R02) were
   closed as completed by the merge.
-- Carried into Sprint 2: [#60](https://github.com/plagor44-ux/pi-session-mcp/issues/60),
+- Carried into Sprint 2: [#60](https://github.com/blackpenguin-labs/pi-session-mcp/issues/60),
   the dry-run prediction of a retained intermediate, is still open. The other
   open gates above (R05 to R11 and, from Sprint 2, R16, R20, R22 and R23)
   are not closed by this merge; they belong to the later sprints in the

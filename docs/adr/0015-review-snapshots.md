@@ -2,9 +2,9 @@
 
 **Status:** Accepted (2026-10-31, maintainer decision): option C with the
 detect-not-prevent contract of section 3. Implemented in
-[#217](https://github.com/plagor44-ux/pi-session-mcp/issues/217), shipped in
+[#217](https://github.com/blackpenguin-labs/pi-session-mcp/issues/217), shipped in
 0.15.0 (Linux only; macOS support is open in
-[#221](https://github.com/plagor44-ux/pi-session-mcp/issues/221));
+[#221](https://github.com/blackpenguin-labs/pi-session-mcp/issues/221));
 see "Implementation notes" at the end for the decisions this ADR left open
 and two deviations. Issue
 #209. Planning basis: main `2a483c7d19cda65c32de5df781819eb5333b9694`,
@@ -336,7 +336,7 @@ the same frozen commit runs separately for Claude Code and Codex.
   limited to snapshot verification.
 - Out of scope: reviews of live writer clones, automatic merging, arbitrary
   paths, remote review, session persistence, OS-level immutability.
-- Bounded follow-up: [#217](https://github.com/plagor44-ux/pi-session-mcp/issues/217) implements sections 1 to 5
+- Bounded follow-up: [#217](https://github.com/blackpenguin-labs/pi-session-mcp/issues/217) implements sections 1 to 5
   with provider-free unit and real-Git tests (including the recovery with an existing and a missing worktree, the refusal of smudge-only and worktree-conditional filters,
   fencing and post-turn cases), Doctor checks, the skill update, the Level 2
   setup acceptance and the two real-controller review checks, in one minor

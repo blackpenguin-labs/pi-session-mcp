@@ -5,13 +5,13 @@ Planning basis: main `b0a1535` (the merge of PR #225), installed 0.14.3,
 
 Entry: the three follow-up issues of Sprint 17 and two maintainer decisions.
 
-- [#224](https://github.com/plagor44-ux/pi-session-mcp/issues/224):
+- [#224](https://github.com/blackpenguin-labs/pi-session-mcp/issues/224):
   `pi_session_abort` on a snapshot session can answer `abort_timeout` after a
   successful abort.
-- [#222](https://github.com/plagor44-ux/pi-session-mcp/issues/222): quote
+- [#222](https://github.com/blackpenguin-labs/pi-session-mcp/issues/222): quote
   `safe.directory` in the writer boundary and decide about clone filter or
   include configuration after a live check.
-- [#223](https://github.com/plagor44-ux/pi-session-mcp/issues/223):
+- [#223](https://github.com/blackpenguin-labs/pi-session-mcp/issues/223):
   controller skill wording for `NEEDS_CONTEXT` and the commit hash.
 - Maintainer decisions on 2026-10-31: accept
   [ADR 0016](../adr/0016-writer-recovery-export.md) (#213) and

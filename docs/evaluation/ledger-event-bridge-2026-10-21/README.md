@@ -3,7 +3,7 @@
 Date: 2026-10-21. Base main `0922d98f0fb33d3c493dc428dfef932443bfa4fa`, package
 0.10.0, Pi SDK 1.3.0, MCP SDK 2.3.1, Claude Code CLI 2.1.303 (VS Code extension
 2.1.304), Codex 0.162.1, Node 26.11.1, Linux. Tracking:
-[#104](https://github.com/plagor44-ux/pi-session-mcp/issues/104); sprint file:
+[#104](https://github.com/blackpenguin-labs/pi-session-mcp/issues/104); sprint file:
 [Sprint 6](../../sprints/2026-10-21-s6-ledger-event-bridge.md).
 
 Companion files: [pre-registration](pre-registration.md) (fixed before any
@@ -45,7 +45,7 @@ therefore recommended **not to build it now**. On 2026-10-21 the maintainer
 decided otherwise, for reaction time:
 [ADR 0011](../../adr/0011-turn-events-and-controller-wake.md) is accepted for
 items 1–3 (implementation in
-[#108](https://github.com/plagor44-ux/pi-session-mcp/issues/108)). The request
+[#108](https://github.com/blackpenguin-labs/pi-session-mcp/issues/108)). The request
 saving that the model predicts for long turns is still unmeasured.
 
 - **File ledger:** not recommended as a product feature. It helps a human

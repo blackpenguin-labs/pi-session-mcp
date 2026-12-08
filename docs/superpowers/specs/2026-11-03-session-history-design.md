@@ -4,7 +4,7 @@ Date: 2026-11-03. Status: ready for planning. The operator accepted the
 direction on 2026-11-03 ("passt erstmal alles") and answered the three open
 questions from the builder check on 2026-11-04 (see "Operator decisions after
 the builder check").
-Tracking: [#215](https://github.com/plagor44-ux/pi-session-mcp/issues/215).
+Tracking: [#215](https://github.com/blackpenguin-labs/pi-session-mcp/issues/215).
 Planning basis: main `ecdbadf` (PR #249 merged), published 0.17.0, Pi SDK
 `@earendil-works/pi-coding-agent` 1.5.0.
 

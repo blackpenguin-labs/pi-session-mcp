@@ -1,8 +1,8 @@
 # ADR 0018: Read-only Go module cache in the sandboxed shell
 
 **Status:** Accepted (2026-11-02, maintainer decision); implemented under
-issue [#243](https://github.com/plagor44-ux/pi-session-mcp/issues/243) in
-pull request [#247](https://github.com/plagor44-ux/pi-session-mcp/pull/247)
+issue [#243](https://github.com/blackpenguin-labs/pi-session-mcp/issues/243) in
+pull request [#247](https://github.com/blackpenguin-labs/pi-session-mcp/pull/247)
 and shipped in 0.17.0.
 
 - Planning basis: main `6c533ac` (published 0.16.1).

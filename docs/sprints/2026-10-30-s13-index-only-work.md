@@ -2,7 +2,7 @@
 
 Planning basis: main `7752d3f1555d19fed06f43c0e046da07017a3320` (merge of PR
 #197), published 0.14.1, 2026-10-30. Entry: issue
-[#200](https://github.com/plagor44-ux/pi-session-mcp/issues/200), recorded as
+[#200](https://github.com/blackpenguin-labs/pi-session-mcp/issues/200), recorded as
 an unchanged limit in [Sprint 12](2026-10-29-s12-audit-fixes.md), and the
 published-release Level 2 of 0.14.1 that was still open. This file records the
 work as it landed; it claims nothing that its progress log does not state with
@@ -105,7 +105,7 @@ had one implementer, and `test/writer-collect-real-git.test.ts` one author.
 - R1 (`review-glm`, 4m59s, on the integrated diff): `NON_BLOCKING_ONLY`, no
   finding in the new lines.
   - Confirmed and filed as
-    [#202](https://github.com/plagor44-ux/pi-session-mcp/issues/202): a stash
+    [#202](https://github.com/blackpenguin-labs/pi-session-mcp/issues/202): a stash
     entry is not exported, yet collection records a digest and remove without
     `--discard` then deletes it; reproduced by the controller with the real-Git
     harness (`nothing_to_collect`, `writer_removed`, blob absent). Pre-existing.

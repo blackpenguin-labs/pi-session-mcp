@@ -1,7 +1,7 @@
 # Sprint 3: live usage acceptance
 
 Base: main `0aae6390c539e1d70138f1efaf297e6193a2b497` (the merge of Sprint 2,
-[#69](https://github.com/plagor44-ux/pi-session-mcp/pull/69)). Date: 2026-10-13.
+[#69](https://github.com/blackpenguin-labs/pi-session-mcp/pull/69)). Date: 2026-10-13.
 Planning sources: the [roadmap](../roadmap.md) and the
 [post-0.8.1 audit](../reviews/2026-10-13-post-0.8.1-audit.md) (R05–R11 and the
 Sprint 3 exit gate).
@@ -47,8 +47,8 @@ happened and did not meet its criteria; it stays on record).
 
 | Task | Issue | How | Status |
 | --- | --- | --- | --- |
-| Harness tests time out on macOS (main CI after #69) | [#70](https://github.com/plagor44-ux/pi-session-mcp/issues/70) | One fixture build per case | implemented; the pull request CI on macOS decides |
-| R08 three sessions with a read-only reviewer | [#71](https://github.com/plagor44-ux/pi-session-mcp/issues/71) | `trio` scenario of the multi-session harness, then one live run per controller | partially verified: Codex passed; Claude Code failed on timing only ([#74](https://github.com/plagor44-ux/pi-session-mcp/issues/74)) |
+| Harness tests time out on macOS (main CI after #69) | [#70](https://github.com/blackpenguin-labs/pi-session-mcp/issues/70) | One fixture build per case | implemented; the pull request CI on macOS decides |
+| R08 three sessions with a read-only reviewer | [#71](https://github.com/blackpenguin-labs/pi-session-mcp/issues/71) | `trio` scenario of the multi-session harness, then one live run per controller | partially verified: Codex passed; Claude Code failed on timing only ([#74](https://github.com/blackpenguin-labs/pi-session-mcp/issues/74)) |
 | R05 / R09 ten-task Level 3 cycle | None (acceptance) | Private per-cycle driver, as [acceptance](../acceptance.md#level-3-live-two-client-acceptance) prescribes; pre-registered | verified (10/10, all gate conditions) |
 | R06 new Codex abort run | None (acceptance) | Multi-session harness at the base commit, `abort` scenario, Codex | verified |
 | R07 Codex discovery of the setup-installed skill | None (acceptance) | One real Codex run in an isolated home | verified |
@@ -56,7 +56,7 @@ happened and did not meet its criteria; it stays on record).
 
 ## Main CI on the Sprint 2 merge
 
-The main CI run [38442206975](https://github.com/plagor44-ux/pi-session-mcp/actions/runs/38442206975)
+The main CI run [38442206975](https://github.com/blackpenguin-labs/pi-session-mcp/actions/runs/38442206975)
 on `0aae639` failed on `macos-15` only: one harness test timed out after
 5684 ms against the default 5000 ms. The merge tree equals the pull-request
 head `fb40f99`, whose CI passed on all platforms, and the test needs under
@@ -183,7 +183,7 @@ UTC.
 
 The failure is a timing outcome of the scenario design, not a session-control
 defect; it stays on record and was not repeated, as decided for this sprint.
-Follow-up: [#74](https://github.com/plagor44-ux/pi-session-mcp/issues/74).
+Follow-up: [#74](https://github.com/blackpenguin-labs/pi-session-mcp/issues/74).
 Three concurrent sessions, a read-only reviewer of a frozen result and a
 neighbor abort are therefore accepted for Codex; for Claude Code everything
 except the reviewer still running at the abort is shown.
@@ -220,7 +220,7 @@ started session, with an ok result.
 
 - This sprint's pull request CI (Linux, macOS 15, macOS 26), which also shows
   whether #70 removed the `macos-15` timeout, and the maintainer's merge.
-- [#74](https://github.com/plagor44-ux/pi-session-mcp/issues/74): the `trio`
+- [#74](https://github.com/blackpenguin-labs/pi-session-mcp/issues/74): the `trio`
   timing with Claude Code as controller (entry condition in the issue).
 - R10 and R11 on the work Mac ([runbook](#appendix-macos-runbook-r10-r11)).
 - R22 (external ChatGPT project instructions) stays blocked on an operator
@@ -234,18 +234,18 @@ candidate. It carries #59, #56 and #60, which the published 0.8.1 does not
 have (0.8.1 still deletes a partial trash), and the #62 skill change; the MCP
 contract is unchanged. Merge, tag and publication stay maintainer decisions.
 Then Sprint 4 decides from the evidence of Sprints 1–3 and the
-[Sprint 4 decision inputs](https://github.com/plagor44-ux/pi-session-mcp/pull/73)
+[Sprint 4 decision inputs](https://github.com/blackpenguin-labs/pi-session-mcp/pull/73)
 prepared in parallel.
 
 ## Closure
 
 Sprint 3 closed on 2026-10-13. Pull request
-[#75](https://github.com/plagor44-ux/pi-session-mcp/pull/75) was merged as
+[#75](https://github.com/blackpenguin-labs/pi-session-mcp/pull/75) was merged as
 `f636e6e` after its final-head CI passed on Linux, macOS 15 and macOS 26 (run
 `38462141219`); the CI run on main (`38465781209`) passed on the same
 matrix, so #70 holds on main too. The merge closed #70 and #71 as completed.
 The Sprint 4 decision inputs
-([#73](https://github.com/plagor44-ux/pi-session-mcp/pull/73), #72) followed
+([#73](https://github.com/blackpenguin-labs/pi-session-mcp/pull/73), #72) followed
 as `166ffef`, also with green CI on main. Open from this sprint: #74, R10 and
 R11 on the work Mac, and R22. The 0.8.2 release is prepared in its own pull
 request.

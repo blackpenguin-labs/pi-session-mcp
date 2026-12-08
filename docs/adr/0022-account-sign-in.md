@@ -7,7 +7,7 @@ this document on 2026-11-11.
 - Amends [ADR 0021](0021-provider-credentials.md), whose consequences keep
   OAuth enrollment out of scope, and the `AGENTS.md` rules listed under
   [Rule changes](#rule-changes).
-- Implements [#290](https://github.com/plagor44-ux/pi-session-mcp/issues/290).
+- Implements [#290](https://github.com/blackpenguin-labs/pi-session-mcp/issues/290).
 
 ## Context
 

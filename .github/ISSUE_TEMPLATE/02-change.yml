@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Write this as a task spec that a coding agent can carry out and a reviewer can check: problem, proposal, acceptance criteria, scope and how to verify it. Leave out what the code or [AGENTS.md](https://github.com/plagor44-ux/pi-session-mcp/blob/main/AGENTS.md) already says.
+        Write this as a task spec that a coding agent can carry out and a reviewer can check: problem, proposal, acceptance criteria, scope and how to verify it. Leave out what the code or [AGENTS.md](https://github.com/blackpenguin-labs/pi-session-mcp/blob/main/AGENTS.md) already says.
 
         Changes to the product boundary (local stdio, in-memory state, one trusted local MCP peer) or to a security promise need an ADR in `docs/adr/` before implementation.
   - type: textarea

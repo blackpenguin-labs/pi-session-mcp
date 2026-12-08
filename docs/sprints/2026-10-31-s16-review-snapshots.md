@@ -1,7 +1,7 @@
 # Sprint 16: verified read-only review snapshots
 
 Planning basis: main `21d1d95` (ADR 0015 accepted, PR #218), 2026-10-31.
-Entry: [#217](https://github.com/plagor44-ux/pi-session-mcp/issues/217),
+Entry: [#217](https://github.com/blackpenguin-labs/pi-session-mcp/issues/217),
 the implementation of [ADR 0015](../adr/0015-review-snapshots.md) sections
 1 to 5 in one minor release. This file records the work as it landed; it
 claims nothing that its progress log does not state with evidence.

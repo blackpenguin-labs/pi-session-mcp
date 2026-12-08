@@ -1,8 +1,8 @@
 # Plan: turn events and Claude Code controller wake (ADR 0011, release 0.11.0)
 
 Status as of 2026-10-24: **implemented and released.** The plan was approved and
-implemented for [#108](https://github.com/plagor44-ux/pi-session-mcp/issues/108)
-in [#110](https://github.com/plagor44-ux/pi-session-mcp/pull/110) (Linux only)
+implemented for [#108](https://github.com/blackpenguin-labs/pi-session-mcp/issues/108)
+in [#110](https://github.com/blackpenguin-labs/pi-session-mcp/pull/110) (Linux only)
 and shipped as 0.11.0 on 2026-10-22. Follow-up releases: 0.11.1 (#113, delivery
 stays inactive without `XDG_RUNTIME_DIR`, see the ADR 0011 amendment of
 2026-10-22) and 0.11.2 (#109 and #117, unrelated to this feature). The

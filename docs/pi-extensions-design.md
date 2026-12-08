@@ -1,7 +1,7 @@
 # Pi extensions design
 
 Status: approved by the owner on 2026-10-11 for implementation. Tracking issue:
-[#34](https://github.com/plagor44-ux/pi-session-mcp/issues/34).
+[#34](https://github.com/blackpenguin-labs/pi-session-mcp/issues/34).
 
 > **Amended by [ADR 0007](adr/0007-profile-skill-selection.md).** This design
 > assumed that `noSkills` and the other `no*` options keep skills, prompt
@@ -40,7 +40,7 @@ Success means:
 - Version ranges or "latest". A version is pinned exactly.
 - Pi's built-in extensions (`mcp`, `codemode`, `tool-search`, `llama.cpp`).
   pi-session-mcp keeps its own `mcpServers` bridge. Re-checked against Pi SDK
-  1.4.0 for [#115](https://github.com/plagor44-ux/pi-session-mcp/issues/115):
+  1.4.0 for [#115](https://github.com/blackpenguin-labs/pi-session-mcp/issues/115):
   - **Not loaded.** Only the Pi CLI passes its `builtInExtensions` to the
     resource loader. `createAgentSession` and `createAgentSessionServices` add
     them only when `extensionFactories` names them, which this server never

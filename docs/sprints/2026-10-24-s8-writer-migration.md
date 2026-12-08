@@ -1,8 +1,8 @@
 # Sprint 8: migrate productive coding to container writers
 
 Planning basis: main `47b8d26` (Sprint 7 merged), installed release 0.11.2.
-Tracking: [#79](https://github.com/plagor44-ux/pi-session-mcp/issues/79),
-prerequisite [#121](https://github.com/plagor44-ux/pi-session-mcp/issues/121).
+Tracking: [#79](https://github.com/blackpenguin-labs/pi-session-mcp/issues/79),
+prerequisite [#121](https://github.com/blackpenguin-labs/pi-session-mcp/issues/121).
 
 Status: **in progress** — steps 1–4 are done (pilot `pi-session-mcp`,
 `node-app`, the operator images, go-app) and steps 5–7 are open; see
@@ -166,7 +166,7 @@ restarted afterwards.
   no worktree of it remains with unintegrated commits.
 - Doctor reports no `unset` warning for the repository.
 
-Known risk: [#121](https://github.com/plagor44-ux/pi-session-mcp/issues/121).
+Known risk: [#121](https://github.com/blackpenguin-labs/pi-session-mcp/issues/121).
 A first acceptance can fail once. With step 0 the failure names its cause; one
 repeated `--apply` is allowed. A second failure stops that repository.
 
@@ -206,7 +206,7 @@ as the built-in image, a check script and a README.
 - Limits that bear on step 5:
   - after the pynode-app backend sync the uv cache holds about 483 MB of the
     512 MB `/tmp`, and it is empty after every container start
-    ([#151](https://github.com/plagor44-ux/pi-session-mcp/issues/151) proposes
+    ([#151](https://github.com/blackpenguin-labs/pi-session-mcp/issues/151) proposes
     a `--cache uv`);
   - pynode-app's backend tests need a test Postgres on `127.0.0.1:5544`,
     which a writer does not have, and the image has no `tesseract`. A
