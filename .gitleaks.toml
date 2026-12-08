@@ -1,0 +1,46 @@
+# gitleaks configuration for the CI job `secrets` (.github/workflows/ci.yml), which scans the
+# whole history. The default rules stay active, plus one rule against personal home paths.
+#
+# An allowlist entry is added only for a reviewed false positive, as narrow as it can be: one
+# rule, the file it occurs in AND a regex for the exact synthetic value (`condition = "AND"`),
+# with a description of why it is harmless. .gitleaksignore stays empty and `gitleaks:allow`
+# comments are ignored. A real secret is never allowlisted: rotate it, then remove it.
+
+title = "pi-session-mcp"
+
+[extend]
+useDefault = true
+
+# Tracked files contain no operator-specific paths (AGENTS.md); tests use short placeholders.
+[[rules]]
+id = "home-directory-path"
+description = "Absolute path into a personal home directory"
+# The finding is the user name (group 1): the default global allowlist ignores secrets that are
+# whole paths below /home or /Users, so the rule must not report the path itself.
+regex = '''(?:/home|/Users)/([A-Za-z][A-Za-z0-9._-]{1,31})/'''
+secretGroup = 1
+keywords = ["/home/", "/users/"]
+[[rules.allowlists]]
+description = "Placeholder user names that tests and docs use instead of a real account."
+regexes = ['''^(user|someone|op|operator|runner|example|evil|go|sentinel-path)$''']
+
+[[allowlists]]
+description = "Synthetic AWS-shaped redaction sentinel in a history recorder test; not a key."
+targetRules = ["aws-access-token"]
+condition = "AND"
+paths = ['''^test/history-recorder\.test\.ts$''']
+regexes = ['''^AKIAABCDEFGHIJKLMNOP$''']
+
+[[allowlists]]
+description = "Synthetic OpenSSH key sentinel (body 'SENTINELPEMBODYLINE2') for the redaction tests; not a key."
+targetRules = ["private-key"]
+condition = "AND"
+paths = ['''^test/history-(sentinels|redact\.test)\.ts$''']
+regexes = ['''SENTINELPEMBODYLINE2''']
+
+[[allowlists]]
+description = "Synthetic boundary key in the ablation-wave redaction tests; not a key."
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^test/extension-ablation-wave(-evidence-isolation)?\.test\.ts$''']
+regexes = ['''^sk-test-boundary-secret-0123456789$''']

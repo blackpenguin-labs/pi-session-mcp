@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Changed
+
+- CI scans the whole Git history for secrets with gitleaks 8.30.0 (job
+  `Secret scan (gitleaks)`, checksum-verified binary, rules in
+  `.gitleaks.toml`: the default rules plus one against personal home paths;
+  the allowlist names only reviewed synthetic test values by rule, file and
+  exact value). The required check `verify` now also needs that job.
+- Dependabot checks the root `package.json` and the workflow actions weekly,
+  one grouped pull request per ecosystem (`.github/dependabot.yml`).
+- Every workflow action is pinned to a full commit SHA with its tag in a
+  comment, on the same major versions as before. Workflow, configuration and
+  documentation only; no change to the package or the MCP tools.
+
 ## 0.23.2 — 2026-12-06
 
 Patch release: the Pi SDK family moves from 1.6.0 to 1.8.0, which closes six

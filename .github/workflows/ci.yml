@@ -30,8 +30,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22.19.0
           cache: npm
@@ -55,16 +55,46 @@ jobs:
       - name: Install smoke
         run: node scripts/install-smoke.mjs --package-root "$RUNNER_TEMP/smoke-prefix/lib/node_modules/pi-session-mcp"
 
+  # gitleaks over the whole history, every branch and tag, with the rules in
+  # .gitleaks.toml. The binary is downloaded from the release page and checked
+  # against its SHA-256 before it runs. .gitleaksignore must stay empty and
+  # `gitleaks:allow` comments do not count: a real finding is rotated, never
+  # silenced by fingerprint or inline comment.
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install checksum-verified gitleaks and scan the history
+        env:
+          GITLEAKS_VERSION: 8.30.0
+          GITLEAKS_SHA256: 79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e
+        run: |
+          set -euo pipefail
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}" \
+            --output "${RUNNER_TEMP}/${archive}"
+          printf '%s  %s\n' "$GITLEAKS_SHA256" "${RUNNER_TEMP}/${archive}" | sha256sum --check --strict
+          tar -xzf "${RUNNER_TEMP}/${archive}" -C "$RUNNER_TEMP" gitleaks
+          test ! -s .gitleaksignore
+          "${RUNNER_TEMP}/gitleaks" git --redact --no-banner --ignore-gitleaks-allow --log-opts="--all" --config .gitleaks.toml .
+
   # The "Protect main" ruleset requires a check named "verify"; it passes only
-  # when every platform in the matrix passed. Keep `always()`: a skipped job
-  # counts as a passed required check, so this job must also run, and fail, when
-  # the matrix failed or the run was cancelled.
+  # when every platform in the matrix and the secret scan passed. Keep
+  # `always()`: a skipped job counts as a passed required check, so this job must
+  # also run, and fail, when a needed job failed or the run was cancelled.
   verify:
-    needs: test
+    needs: [test, secrets]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - env:
-          RESULT: ${{ needs.test.result }}
-        run: test "$RESULT" = success
+          TEST_RESULT: ${{ needs.test.result }}
+          SECRETS_RESULT: ${{ needs.secrets.result }}
+        run: test "$TEST_RESULT" = success && test "$SECRETS_RESULT" = success
