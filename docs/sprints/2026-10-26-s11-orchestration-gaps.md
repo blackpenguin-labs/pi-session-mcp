@@ -21,13 +21,13 @@ not state with evidence.
 
 | Id | Task | Route | Change area |
 | --- | --- | --- | --- |
-| T1 | [#141](https://github.com/plagor44-ux/pi-session-mcp/issues/141): Doctor reports coding profiles a container writer would refuse, with one rule set shared with `renderContainedConfig` | `pi-session-mcp-w1`, `code` | `src/doctor.ts`, `src/writer-lifecycle.ts`, tests, docs |
+| T1 | [#141](https://github.com/blackpenguin-labs/pi-session-mcp/issues/141): Doctor reports coding profiles a container writer would refuse, with one rule set shared with `renderContainedConfig` | `pi-session-mcp-w1`, `code` | `src/doctor.ts`, `src/writer-lifecycle.ts`, tests, docs |
 | T2 | K8: wake after `PostToolUseFailure` | controller analysis | this file |
 | T3 | Records: v0.11.6 post-release state, S10-4 writer rollout, roadmap | controller | `docs/` |
 | T4 | K3 and K9: compaction context hook and verification `Stop` gate on the evaluation ledger, outside the package (D1) | `pi-session-mcp-w2`, `code` | `eval/bridge/`, tests, evaluation README |
 | T5 | K7: provider-free probe whether a subagent's sessions and wakes reach the right context | after T1, `pi-session-mcp-w1` | `eval/bridge/` |
 | T6 | K5 written into the controller skill with this sprint's review numbers | controller | `skills/pi-session-orchestration/` |
-| T7 | [#142](https://github.com/plagor44-ux/pi-session-mcp/issues/142): container writers fail OAuth turns in the five minutes before the token expires; warm up the host login before the SDK's window | after T1 or T4, a writer with `code` | `src/writer-credentials.ts`, `src/writer-launch.ts`, tests, docs |
+| T7 | [#142](https://github.com/blackpenguin-labs/pi-session-mcp/issues/142): container writers fail OAuth turns in the five minutes before the token expires; warm up the host login before the SDK's window | after T1 or T4, a writer with `code` | `src/writer-credentials.ts`, `src/writer-launch.ts`, tests, docs |
 | M2 | Migration step 2: `node-app`, four writers, retire `node-app-w1`–`node-app-w4` | controller and operator | operator configuration |
 | L4 | One live pair with a turn of several minutes and the wake | controller | evaluation record |
 

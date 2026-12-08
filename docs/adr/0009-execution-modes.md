@@ -106,7 +106,7 @@ This decision does not itself bump the package version or authorize publication.
    package version, image ID, Podman version, network and cache.
 6. **Credential lifetime.** Launcher checks every 60 seconds. Only selected
    OAuth tokens expired or within 2 minutes of expiry (raised to 10 minutes
-   in [#142](https://github.com/plagor44-ux/pi-session-mcp/issues/142), see
+   in [#142](https://github.com/blackpenguin-labs/pi-session-mcp/issues/142), see
    [Execution modes](../execution-modes.md)) trigger host login warmup (invalid/missing expiry also triggers it); measured warmup refreshes
    expired/almost expired tokens only. It then re-copies credentials, with
    OAuth refresh tokens emptied. Direct verify disables refresh with

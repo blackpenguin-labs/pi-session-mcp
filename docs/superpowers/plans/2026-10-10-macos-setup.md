@@ -6,7 +6,7 @@
 >
 > | Plan tasks | Delivered by | State |
 > | --- | --- | --- |
-> | 1-8: platform module, runner, launcher and guardian, ownership store, platform-neutral tests, signal and ownership integration tests, server stdin-EOF lifecycle, CI on Linux and macOS, documentation, [ADR 0005](../../adr/0005-macos-setup-platform.md) and the agent rule | [#33](https://github.com/plagor44-ux/pi-session-mcp/pull/33), merged 2026-10-11; issue [#32](https://github.com/plagor44-ux/pi-session-mcp/issues/32) closed as completed | Delivered; the audit's reconciliation maps tasks 1-8 to #33 as a whole and does not assign single tasks to single commits |
+> | 1-8: platform module, runner, launcher and guardian, ownership store, platform-neutral tests, signal and ownership integration tests, server stdin-EOF lifecycle, CI on Linux and macOS, documentation, [ADR 0005](../../adr/0005-macos-setup-platform.md) and the agent rule | [#33](https://github.com/blackpenguin-labs/pi-session-mcp/pull/33), merged 2026-10-11; issue [#32](https://github.com/blackpenguin-labs/pi-session-mcp/issues/32) closed as completed | Delivered; the audit's reconciliation maps tasks 1-8 to #33 as a whole and does not assign single tasks to single commits |
 >
 > Actual remainder: real Codex acceptance on a Mac (Codex was not installed on
 > the Mac of the recorded run), the current 0.8.x skill paths on macOS, which CI

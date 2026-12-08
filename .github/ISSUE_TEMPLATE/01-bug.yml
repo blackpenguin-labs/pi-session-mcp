@@ -7,7 +7,7 @@ body:
       value: |
         This issue may be worked on by a coding agent. Write it as a task: say what is wrong, what correct looks like, and how to check it.
 
-        Never include credentials, prompts, transcripts, absolute local paths or raw provider errors. Replace real values with placeholders such as `<alias>` or `<path>`. Suspected vulnerabilities go through [private reporting](https://github.com/plagor44-ux/pi-session-mcp/security/advisories/new), not here.
+        Never include credentials, prompts, transcripts, absolute local paths or raw provider errors. Replace real values with placeholders such as `<alias>` or `<path>`. Suspected vulnerabilities go through [private reporting](https://github.com/blackpenguin-labs/pi-session-mcp/security/advisories/new), not here.
   - type: dropdown
     id: area
     attributes:

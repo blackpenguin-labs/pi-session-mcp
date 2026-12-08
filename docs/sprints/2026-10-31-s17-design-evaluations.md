@@ -4,13 +4,13 @@ Planning basis: main `41ae199` (0.14.3), 2026-10-31.
 
 Entry: four development ideas, not incidents:
 
-- [#210](https://github.com/plagor44-ux/pi-session-mcp/issues/210):
+- [#210](https://github.com/blackpenguin-labs/pi-session-mcp/issues/210):
   structured worker reports;
-- [#212](https://github.com/plagor44-ux/pi-session-mcp/issues/212): a
+- [#212](https://github.com/blackpenguin-labs/pi-session-mcp/issues/212): a
   per-profile maximum turn duration;
-- [#213](https://github.com/plagor44-ux/pi-session-mcp/issues/213): recovery
+- [#213](https://github.com/blackpenguin-labs/pi-session-mcp/issues/213): recovery
   of a writer with an unmerged index;
-- [#214](https://github.com/plagor44-ux/pi-session-mcp/issues/214): worker
+- [#214](https://github.com/blackpenguin-labs/pi-session-mcp/issues/214): worker
   questions.
 
 A reasoned defer or reject counts as a full result.
@@ -158,14 +158,14 @@ Node `v26.12.1`, Git `2.56.0`.
 
 ## Follow-up issues
 
-- [#222](https://github.com/plagor44-ux/pi-session-mcp/issues/222): quote
+- [#222](https://github.com/blackpenguin-labs/pi-session-mcp/issues/222): quote
   `safe.directory=*` in `BOUNDARY_GIT`, and refuse a writer clone whose
   configuration defines a filter driver or an include. First, verify whether
   a worker can write those keys (ADR 0016 section 7).
-- [#223](https://github.com/plagor44-ux/pi-session-mcp/issues/223): in the
+- [#223](https://github.com/blackpenguin-labs/pi-session-mcp/issues/223): in the
   controller skill, bound `NEEDS_CONTEXT` rounds, rule out stale answers, and
   ask for the bare commit hash (#214 and #210).
-- [#224](https://github.com/plagor44-ux/pi-session-mcp/issues/224):
+- [#224](https://github.com/blackpenguin-labs/pi-session-mcp/issues/224):
   `pi_session_abort` on a snapshot session can answer `abort_timeout` after
   a successful abort. The lease check counts against the abort deadline;
   this was found in the ADR 0017 re-review.

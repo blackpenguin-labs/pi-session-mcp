@@ -1,7 +1,7 @@
 # Writer recovery export prototype
 
 This is the provider-free experiment for
-[issue #213](https://github.com/plagor44-ux/pi-session-mcp/issues/213). It
+[issue #213](https://github.com/blackpenguin-labs/pi-session-mcp/issues/213). It
 supports [ADR 0016](../../adr/0016-writer-recovery-export.md).
 
 The development-only `recoverWriter` (`eval/recovery/recover.ts`) does five

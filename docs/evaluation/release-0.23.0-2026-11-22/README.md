@@ -18,12 +18,12 @@ describes. The summary is in the
 
 - `c5859ec` is the version commit `chore(release): 0.23.0` of the branch
   `chore/release-0.23.0`, on top of `main` at `f47ca69` (merge of the Pi SDK
-  update, [#314](https://github.com/plagor44-ux/pi-session-mcp/pull/314)). The
+  update, [#314](https://github.com/blackpenguin-labs/pi-session-mcp/pull/314)). The
   commits after it change only this record, the acceptance record and the
   README status text.
 - Since `v0.22.2`, `main` changed twelve files: the README header, logo and
   social preview image
-  ([#313](https://github.com/plagor44-ux/pi-session-mcp/pull/313)), the Pi SDK
+  ([#313](https://github.com/blackpenguin-labs/pi-session-mcp/pull/313)), the Pi SDK
   pins and the lockfile, the changelog, the README, the pinned version named in
   the architecture and tool contract documents and in ADR 0022, and the
   amendment to ADR 0013 that records the abort handling of `read` under Pi SDK

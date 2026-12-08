@@ -1,9 +1,9 @@
 # Review snapshot acceptance on Linux
 
 This record covers the acceptance steps of
-[#217](https://github.com/plagor44-ux/pi-session-mcp/issues/217) that were not
+[#217](https://github.com/blackpenguin-labs/pi-session-mcp/issues/217) that were not
 run before PR #219 merged, tracked as
-[#220](https://github.com/plagor44-ux/pi-session-mcp/issues/220). It follows
+[#220](https://github.com/blackpenguin-labs/pi-session-mcp/issues/220). It follows
 [ADR 0015](../../adr/0015-review-snapshots.md) and
 [Execution modes](../../execution-modes.md#review-snapshots).
 

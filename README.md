@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-[![CI](https://github.com/plagor44-ux/pi-session-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/plagor44-ux/pi-session-mcp/actions/workflows/ci.yml)
+[![CI](https://github.com/blackpenguin-labs/pi-session-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/blackpenguin-labs/pi-session-mcp/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/pi-session-mcp)](https://www.npmjs.com/package/pi-session-mcp)
 [![Node.js](https://img.shields.io/node/v/pi-session-mcp)](https://nodejs.org)
 [![License: MIT](https://img.shields.io/npm/l/pi-session-mcp)](LICENSE)
@@ -69,12 +69,12 @@ It is not the right tool when you want to work with Pi yourself (run Pi directly
 On Linux or macOS with Node.js 22.19.0 or newer, download the installer of the latest release and check it:
 
 ```sh
-base=https://github.com/plagor44-ux/pi-session-mcp/releases/latest/download
+base=https://github.com/blackpenguin-labs/pi-session-mcp/releases/latest/download
 curl -fsSLO "$base/install.sh" && curl -fsSLO "$base/install.sh.sha256" &&
   sha256sum -c install.sh.sha256
 ```
 
-On macOS, use `shasum -a 256 -c install.sh.sha256` instead of `sha256sum -c install.sh.sha256`. For a fixed version, replace `latest/download` with `download/v<version>`. This README describes [v0.23.2](https://github.com/plagor44-ux/pi-session-mcp/releases/tag/v0.23.2).
+On macOS, use `shasum -a 256 -c install.sh.sha256` instead of `sha256sum -c install.sh.sha256`. For a fixed version, replace `latest/download` with `download/v<version>`. This README describes [v0.23.2](https://github.com/blackpenguin-labs/pi-session-mcp/releases/tag/v0.23.2).
 
 The checksum comes from the same release as the script. A match shows that the two files belong together, which catches a damaged or incomplete download. It does not prove who published the script, because whoever can replace one file can replace both. Read `install.sh` before you run it. It is short: it checks the platform and the Node.js version, runs `npm install -g pi-session-mcp@<version>` with the version written in the script unless that version is installed already, and starts `pi-session-mcp-setup --guided --apply`. It refuses to upgrade a different installed version.
 

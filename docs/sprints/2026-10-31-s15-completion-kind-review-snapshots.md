@@ -2,10 +2,10 @@
 
 Planning basis: main `2a483c7d19cda65c32de5df781819eb5333b9694`, published
 0.14.3, 2026-10-31. Entry: the evaluation issues
-[#211](https://github.com/plagor44-ux/pi-session-mcp/issues/211) (a completed
+[#211](https://github.com/blackpenguin-labs/pi-session-mcp/issues/211) (a completed
 turn does not say whether the model stopped on its own, hit its output limit or
 ended on a tool call) and
-[#209](https://github.com/plagor44-ux/pi-session-mcp/issues/209) (a read-only
+[#209](https://github.com/blackpenguin-labs/pi-session-mcp/issues/209) (a read-only
 reviewer cannot be bound to the commit under review). This file records the
 work as it landed; it claims nothing that its progress log does not state with
 evidence.
@@ -114,7 +114,7 @@ change, wrote the follow-up commits and is the only editor of the records.
   it; the ADR is renamed "Verified read-only review snapshots" and states the
   contract in its status block. The maintainer then accepted ADR 0015 with
   that detect-not-prevent contract; implementation is
-  [#217](https://github.com/plagor44-ux/pi-session-mcp/issues/217).
+  [#217](https://github.com/blackpenguin-labs/pi-session-mcp/issues/217).
 - Writers: both collected, their refs compared with the integrated commits
   (identical content) and finished (`writer_reset`); the collected refs were
   deleted afterwards.

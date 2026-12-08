@@ -817,7 +817,7 @@ upgrade: Codex passed all three scenarios, two of them on a further prepared
 run. It is not a Level 3 cycle either; see the
 [post-release evidence](#v0201-post-release-evidence).
 On the same day the targeted check of
-[#278](https://github.com/plagor44-ux/pi-session-mcp/issues/278) ran on the
+[#278](https://github.com/blackpenguin-labs/pi-session-mcp/issues/278) ran on the
 published `0.20.1` with one provider and a dedicated test key: real turns
 with a stored key passed on a built-in and on an operator-defined provider,
 in a container writer and on a configuration that the guided installer wrote
@@ -826,7 +826,7 @@ profiles; see
 [its record](#provider-credentials-against-a-real-provider-278). It is not a
 Level 3 cycle either.
 On 2026-11-12 the targeted check of
-[#290](https://github.com/plagor44-ux/pi-session-mcp/issues/290) ran on the
+[#290](https://github.com/blackpenguin-labs/pi-session-mcp/issues/290) ran on the
 unreleased branch `feat/provider-sign-in`: with only the npm package and no
 separate Pi, the owner signed in to `openai-codex` through
 `pi-session-mcp-provider auth login`, a real probe turn passed, and after the
@@ -859,7 +859,7 @@ them: `--writer <name> --inspect` on every writer (all `writer_clean`) and
 see the [post-release evidence](#v0231-post-release-evidence). That test
 failure is attributed to a race in the test's own `isAlive` helper, which was
 reproduced after the release and fixed in the tests; see
-[#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322).
+[#322](https://github.com/blackpenguin-labs/pi-session-mcp/issues/322).
 
 Release notes state which levels were run for a release and what was not
 covered. Pi Session MCP has passed all three levels in earlier private cycles. On
@@ -1296,9 +1296,9 @@ the local runs.
   (head `a2dc018a22ffa8dd8ff6af5d358f4f57cf7db845`) was merged as
   `f9e4b6711e9ca0419b2325bec8d6c350ebead5f5`.
 - CI: #48 and #49 passed on Linux, macOS 15 and macOS 26. The
-  [merged-main run](https://github.com/plagor44-ux/pi-session-mcp/actions/runs/38226706157)
+  [merged-main run](https://github.com/blackpenguin-labs/pi-session-mcp/actions/runs/38226706157)
   and the
-  [tag run](https://github.com/plagor44-ux/pi-session-mcp/actions/runs/38226900880)
+  [tag run](https://github.com/blackpenguin-labs/pi-session-mcp/actions/runs/38226900880)
   are on record.
 - Level 1 on a fresh clone of the tag, with Node.js `26.11.1` and npm
   `12.2.0`: every command exited with `0`.
@@ -1497,7 +1497,7 @@ release candidate `baa6406` on Linux (`x64`), with Node.js `26.11.1`, Codex CLI
 ### v0.8.1 post-release evidence carried over from the release notes
 
 The post-release results of `v0.8.1` were recorded in the [v0.8.1 release
-notes](https://github.com/plagor44-ux/pi-session-mcp/releases/tag/v0.8.1),
+notes](https://github.com/blackpenguin-labs/pi-session-mcp/releases/tag/v0.8.1),
 published on 2026-10-12 (22:06 UTC), and were carried over into this document
 on 2026-10-13 as roadmap item R19. This is a historical record taken from
 those notes: the checks were not rerun for it, and every item below keeps the
@@ -1595,7 +1595,7 @@ The published-release acceptance of `v0.8.2` ran on 2026-10-15 from 15:36 UTC
 on Linux (`x64`) with Node.js `26.11.1`, npm `12.2.0`, Codex CLI `0.162.1` and
 Claude Code `2.1.299`. It **failed** for the installed npm package; the tag
 passed. The failure is recorded as it happened and is tracked as
-[#78](https://github.com/plagor44-ux/pi-session-mcp/issues/78).
+[#78](https://github.com/blackpenguin-labs/pi-session-mcp/issues/78).
 
 Tag binding: a fresh clone of the annotated tag `v0.8.2` (tag object
 `d068067539a5cf86917e0be08014c9535dce0cc2`) peels to
@@ -2379,7 +2379,7 @@ Details, bindings and every failed attempt are in the
 
 - Level 1: all commands exit 0 except `npm audit`, which reports `undici`
   8.10.2 pinned by the Pi SDK
-  ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+  ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 - Level 2: working tree and packed tarball, 160 of 160 checks with delivery off
   and 228 of 228 with `--events spool`.
 - Level 3 with Claude Code 2.1.308 and Codex 0.162.1, worker routes
@@ -2396,7 +2396,7 @@ Details, bindings and every failed attempt are in the
 - Container writer with delivery: delegation, wake, collect, finish and remove
   passed, and the boundary and crafted-event checks passed provider-free. The
   first acceptance failed once without a diagnosable cause
-  ([#121](https://github.com/plagor44-ux/pi-session-mcp/issues/121)). A forged
+  ([#121](https://github.com/blackpenguin-labs/pi-session-mcp/issues/121)). A forged
   event during a real controller turn was not run.
 
 ### v0.11.3 pre-release acceptance
@@ -2418,7 +2418,7 @@ acceptance changed (#121).
   - `npm audit` and `npm audit --omit=dev` exited with `1`. Both name only
     `undici` 8.10.2 (GHSA-4qv8-2p9j-2685, GHSA-f72v-6w45-q472,
     GHSA-xjj6-f33q-929c) and `@earendil-works/pi-coding-agent` 1.4.0, which
-    pins it ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    pins it ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
     The release precondition of 0 vulnerabilities is therefore not met. The
     maintainer decided on 2026-10-25 to release with this finding stated.
   - `npm pack --dry-run` listed 958 files.
@@ -2440,8 +2440,8 @@ acceptance changed (#121).
   process remained, the built files were unchanged, and the path-leak check
   passed. The tarball and the prefix were removed.
 - #118 and #121 were reviewed independently before their merge
-  ([#122](https://github.com/plagor44-ux/pi-session-mcp/pull/122),
-  [#123](https://github.com/plagor44-ux/pi-session-mcp/pull/123)).
+  ([#122](https://github.com/blackpenguin-labs/pi-session-mcp/pull/122),
+  [#123](https://github.com/blackpenguin-labs/pi-session-mcp/pull/123)).
 
 Not established for `0.11.3`:
 - any live run of the released package (Level 3 or a real model);
@@ -2462,7 +2462,7 @@ tree and for the packed tarball, each with delivery off and with delivery on.
 Level 1 passed except `npm audit`.
 
 The patch ships the Sprint 8 pilot fixes #125, #126 and #127
-([#128](https://github.com/plagor44-ux/pi-session-mcp/pull/128)). It does not
+([#128](https://github.com/blackpenguin-labs/pi-session-mcp/pull/128)). It does not
 change the MCP contract or any setup report code.
 
 - Level 1 on the release branch: every command exited with `0`, except
@@ -2472,7 +2472,7 @@ change the MCP contract or any setup report code.
   - `npm audit` and `npm audit --omit=dev` exited with `1` and name only the
     known `undici` finding (GHSA-4qv8-2p9j-2685, GHSA-f72v-6w45-q472,
     GHSA-xjj6-f33q-929c) through `@earendil-works/pi-coding-agent` 1.4.0
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)). The
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)). The
     maintainer decided on 2026-10-25 to release with this finding stated.
   - `npm pack --dry-run` listed 958 files.
   - Doctor reported `packageVersion` `0.11.4`. It exited with `2` because no
@@ -2496,7 +2496,7 @@ change the MCP contract or any setup report code.
   (`test/fixtures/client-contracts/claude-code-2.1.310.json`); only the version
   line differs from 2.1.296.
 - #125, #126 and #127 were reviewed independently before their merge
-  ([#128](https://github.com/plagor44-ux/pi-session-mcp/pull/128)).
+  ([#128](https://github.com/blackpenguin-labs/pi-session-mcp/pull/128)).
 
 Not established for `0.11.4`:
 - any live run of the released package (Level 3 or a real model);
@@ -2530,7 +2530,7 @@ gate blocks, findings with target `client: "doctor"`; Doctor gains the warning
   - `npm audit` exited with `1` and names only the known `undici` finding
     (GHSA-4qv8-2p9j-2685, GHSA-f72v-6w45-q472, GHSA-xjj6-f33q-929c) through
     `@earendil-works/pi-coding-agent` 1.4.0, still the latest SDK release
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 961 files (tarball shasum
     `5eb2b382fc1b45880fc67952f4f86af42e162eae`); nothing under `eval/` is
     packed.
@@ -2720,11 +2720,11 @@ their exit codes.
 
 The release `0.23.2` ships what `main` holds after `v0.23.1`: Pi SDK `1.7.0`
 and the lockfile patch of `ws`
-([#325](https://github.com/plagor44-ux/pi-session-mcp/pull/325)), the fixed
-test helper of [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322)
-([#326](https://github.com/plagor44-ux/pi-session-mcp/pull/326)) and the
+([#325](https://github.com/blackpenguin-labs/pi-session-mcp/pull/325)), the fixed
+test helper of [#322](https://github.com/blackpenguin-labs/pi-session-mcp/issues/322)
+([#326](https://github.com/blackpenguin-labs/pi-session-mcp/pull/326)) and the
 post-release records of `0.23.1`
-([#323](https://github.com/plagor44-ux/pi-session-mcp/pull/323)). Its own pull
+([#323](https://github.com/blackpenguin-labs/pi-session-mcp/pull/323)). Its own pull
 request, on the branch `chore/release-0.23.2` on top of `main` at `bc7f5ca`,
 adds the roadmap entries for Sprint 30, `0.23.0` and `0.23.1`, the move to Pi
 SDK `1.8.0`, the version commit and the record commits. The public MCP
@@ -2829,7 +2829,7 @@ ubuntu-latest, macos-15 and macos-26, and `verify`), CodeQL passed on it (run
   and the one red test run of the pre-release Level 1. The notes describe that
   run as looking timing-sensitive under load; the
   [corrected pre-release record](#v0231-pre-release-acceptance) and
-  [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322) supersede
+  [#322](https://github.com/blackpenguin-labs/pi-session-mcp/issues/322) supersede
   that reading, and the release was not edited.
 
 Runs of the published release, with Codex CLI `0.171.0` and Claude Code
@@ -2841,7 +2841,7 @@ Runs of the published release, with Codex CLI `0.171.0` and Claude Code
   `NODE_OPTIONS=--unhandled-rejections=strict`, exited with `0` (202 files,
   5483 passed, 15 skipped, with no failure; the `install-smoke` test that
   failed in the first pre-release run passed, a single passing run that does
-  not settle its cause, see [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322)).
+  not settle its cause, see [#322](https://github.com/blackpenguin-labs/pi-session-mcp/issues/322)).
   `npm audit` and `npm audit --omit=dev` exited with `0` and reported 0
   vulnerabilities, and Doctor reported `packageVersion` `0.23.1`; it exited
   with `2` only for `config_missing`, as in the pre-release record. The
@@ -2975,14 +2975,14 @@ their exit codes.
 
 The release `0.23.1` ships what `main` holds after `v0.23.0`: the writer image
 guides and the README section for coding agents
-([#316](https://github.com/plagor44-ux/pi-session-mcp/pull/316), documentation
+([#316](https://github.com/blackpenguin-labs/pi-session-mcp/pull/316), documentation
 only) and the setup CLI changes of
-[#320](https://github.com/plagor44-ux/pi-session-mcp/pull/320): the read-only
-`--writer <name> --inspect` ([#317](https://github.com/plagor44-ux/pi-session-mcp/issues/317)),
+[#320](https://github.com/blackpenguin-labs/pi-session-mcp/pull/320): the read-only
+`--writer <name> --inspect` ([#317](https://github.com/blackpenguin-labs/pi-session-mcp/issues/317)),
 per-rule findings for `answers_invalid` and the new `answers_unreadable`
-([#318](https://github.com/plagor44-ux/pi-session-mcp/issues/318)) and the
+([#318](https://github.com/blackpenguin-labs/pi-session-mcp/issues/318)) and the
 path-free change preview of the guided dry run
-([#319](https://github.com/plagor44-ux/pi-session-mcp/issues/319)). The
+([#319](https://github.com/blackpenguin-labs/pi-session-mcp/issues/319)). The
 maintainer decided on a patch release; the public MCP contract is unchanged,
 which [ADR 0003](adr/0003-post-mvp-maintenance.md) accepts. The exit status of
 `--guided --answers` changes from `1` to `64` for `answers_invalid` and
@@ -3012,7 +3012,7 @@ carries only the version commit and the record commits.
     likely one is a race in the test's own `isAlive` helper, which can report a
     process that it has seen dead as alive again; this is a hypothesis, not a
     result, and nothing has been fixed. It is tracked in
-    [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322). An
+    [#322](https://github.com/blackpenguin-labs/pi-session-mcp/issues/322). An
     earlier version of this record called the failure a timeout after 30 polls
     and the test timing-sensitive under load; both statements are withdrawn.
     The text above states what was known at the time of the run. After the
@@ -3021,7 +3021,7 @@ carries only the version commit and the record commits.
     reap fell between the helper's signal check and its read of
     `/proc/<pid>/stat`, the failed read counted as alive. The failure of the
     test itself was not reproduced; see
-    [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322).
+    [#322](https://github.com/blackpenguin-labs/pi-session-mcp/issues/322).
   - `npm audit` and `npm audit --omit=dev` both exited with `0` and reported 0
     vulnerabilities.
   - Doctor reported `packageVersion` `0.23.1`. It exited with `2` because no
@@ -3151,9 +3151,9 @@ their exit codes.
 
 The release `0.23.0` ships what `main` holds after `v0.22.2`: the move of the
 Pi SDK family from `1.5.2` to `1.6.0`
-([#314](https://github.com/plagor44-ux/pi-session-mcp/pull/314), with the
+([#314](https://github.com/blackpenguin-labs/pi-session-mcp/pull/314), with the
 changelog's account of the upstream changes), the README header and logo
-([#313](https://github.com/plagor44-ux/pi-session-mcp/pull/313)) and an
+([#313](https://github.com/blackpenguin-labs/pi-session-mcp/pull/313)) and an
 amendment to ADR 0013 on the abort handling of `read`. The maintainer decided
 on a minor release; the public MCP contract is unchanged, which
 [ADR 0003](adr/0003-post-mvp-maintenance.md) would accept as a patch. Its own
@@ -3241,11 +3241,11 @@ head commit of the pull request, and the pull request names their results, the
 
 The patch release `0.22.2` ships what `main` holds after `v0.22.1`, all from
 PR #311: the fix of
-[#310](https://github.com/plagor44-ux/pi-session-mcp/issues/310), with which
+[#310](https://github.com/blackpenguin-labs/pi-session-mcp/issues/310), with which
 session history tests a tool call's own path in time that grows no faster
 than the path's length, the `lastRefreshAt` of `pi-session-mcp-routing status`
 and the recorded time of a refresh by hand
-([#303](https://github.com/plagor44-ux/pi-session-mcp/issues/303)), the
+([#303](https://github.com/blackpenguin-labs/pi-session-mcp/issues/303)), the
 [post-release evidence of `0.22.1`](#v0221-post-release-evidence) and a
 status correction in ADR 0013. Its own pull request, on the branch
 `chore/release-0.22.2` on top of `main` at `51b3c1a`, carries only the version
@@ -3371,7 +3371,7 @@ alerts #1 to #30 and Dependabot alert #20 are closed as fixed.
   files for private names, hosts, a home path and names from the operator's
   own setup found no line that the package `0.22.0` did not hold. The seven
   lines of `0.22.0` that
-  [#307](https://github.com/plagor44-ux/pi-session-mcp/issues/307) replaced
+  [#307](https://github.com/blackpenguin-labs/pi-session-mcp/issues/307) replaced
   with placeholders are gone. The other matches are file names of the
   repository, and two image names and a workspace alias that evaluation
   records describe. The first read of the registry, 44 seconds after the
@@ -3380,9 +3380,9 @@ alerts #1 to #30 and Dependabot alert #20 are closed as fixed.
   were repeated on their own from 13:03 UTC, and the figures here are from
   that repetition.
 - The advisories
-  [GHSA-76c6-qhp2-5xrf](https://github.com/plagor44-ux/pi-session-mcp/security/advisories/GHSA-76c6-qhp2-5xrf)
+  [GHSA-76c6-qhp2-5xrf](https://github.com/blackpenguin-labs/pi-session-mcp/security/advisories/GHSA-76c6-qhp2-5xrf)
   and
-  [GHSA-8p9f-wjqf-8jg3](https://github.com/plagor44-ux/pi-session-mcp/security/advisories/GHSA-8p9f-wjqf-8jg3)
+  [GHSA-8p9f-wjqf-8jg3](https://github.com/blackpenguin-labs/pi-session-mcp/security/advisories/GHSA-8p9f-wjqf-8jg3)
   were published at 13:05 UTC. Each names `>= 0.18.0, < 0.22.1` as affected
   and `0.22.1` as patched, without a CVE.
 - GitHub release `v0.22.1`, published at 13:05 UTC and marked latest, with
@@ -3510,10 +3510,10 @@ candidate. The later commit changes only this record.
 
 The patch release `0.22.1` ships what `main` holds after `v0.22.0`, all from
 PR #308: the fix of
-[#298](https://github.com/plagor44-ux/pi-session-mcp/issues/298), with which
+[#298](https://github.com/blackpenguin-labs/pi-session-mcp/issues/298), with which
 an abort while a coding session's `read` opens its file no longer ends the
 server, the placeholders of
-[#307](https://github.com/plagor44-ux/pi-session-mcp/issues/307) and the
+[#307](https://github.com/blackpenguin-labs/pi-session-mcp/issues/307) and the
 [post-release evidence of `0.22.0`](#v0220-post-release-evidence). Its own
 pull request, on the branch `chore/release-0.22.1` on top of `main` at
 `d043849`, adds two fixes of the session history redaction, for the keys of
@@ -3603,7 +3603,7 @@ each in its first attempt.
   files for private names, hosts, a home path and names from the operator's
   own setup found only the seven lines in six records that the
   [pre-release acceptance](#v0220-pre-release-acceptance) describes. Since
-  [#307](https://github.com/plagor44-ux/pi-session-mcp/issues/307) the
+  [#307](https://github.com/blackpenguin-labs/pi-session-mcp/issues/307) the
   tracked files use placeholders there; the package `0.22.0` keeps the lines.
 - GitHub release `v0.22.0`, published at 17:09 UTC and marked latest, with
   `install.sh` and `install.sh.sha256`. Both were downloaded through
@@ -4012,7 +4012,7 @@ and the upgrades, which follow after publishing.
 Recorded on 2026-11-12 between 05:09 and 05:20 UTC for the unreleased branch
 `feat/provider-sign-in` ([ADR 0022](adr/0022-account-sign-in.md)) on its
 commit `17972364997d877c02ee8a31f51b9aa0ded8e5e5`. This is the targeted live
-check of [#290](https://github.com/plagor44-ux/pi-session-mcp/issues/290)
+check of [#290](https://github.com/blackpenguin-labs/pi-session-mcp/issues/290)
 with one provider, one sign-in method and the owner's own account. It is not
 a Level 3 cycle, involves no client and says nothing about other providers or
 methods. The implementation plan fixed the steps and their expected outcomes
@@ -4224,7 +4224,7 @@ Recorded on 2026-11-11 between 12:10 and 13:59 UTC for the published package
 `gitHead` `a8c1d5dc6c6db602d3a631e79eeb58271675fd94`, Pi SDK `1.5.2`) and the
 release's `install.sh`, whose SHA-256 matched the published
 `install.sh.sha256`. This is the targeted check of
-[#278](https://github.com/plagor44-ux/pi-session-mcp/issues/278) with one
+[#278](https://github.com/blackpenguin-labs/pi-session-mcp/issues/278) with one
 provider and one dedicated test key. It is not a Level 3 cycle, involves no
 client and says nothing about other providers.
 
@@ -4435,7 +4435,7 @@ over the sorted per-file SHA-256 list); the candidate was built with Node.js
 Not established for `0.20.1`: a Level 3 cycle on the release; a turn against a
 real provider with a stored key, a full interactive `sh install.sh` run with
 the key step on a PTY and a writer turn against an operator-defined provider
-([#278](https://github.com/plagor44-ux/pi-session-mcp/issues/278)), as for
+([#278](https://github.com/blackpenguin-labs/pi-session-mcp/issues/278)), as for
 `0.20.0`; a Codex controller with the changed controller skill, because the
 multi-session harness refused Codex on `93980d9`
 ([record](evaluation/multi-session-2026-11-10/README.md)); the Claude Code
@@ -5194,7 +5194,7 @@ first attempt failed one test on `macos-26` at the 5,000 ms test timeout
 ("reports a complete recovery and earlier incomplete slots through setup" in
 `test/setup-writer-recover.test.ts`, 5,050 ms; 2,988 ms on the merge-commit
 run) and the verify job that depends on it; the rerun of the failed jobs
-passed ([#240](https://github.com/plagor44-ux/pi-session-mcp/issues/240)).
+passed ([#240](https://github.com/blackpenguin-labs/pi-session-mcp/issues/240)).
 The package was published from a fresh clone of the tag, so the npm package
 records `gitHead` `7c28a4b`.
 
@@ -5207,7 +5207,7 @@ Runs on a fresh clone of the tag on 2026-11-01 from 22:10 to 22:14 UTC:
   4478 passed and 15 skipped: "kills the whole process group on timeout" in
   `test/extension-ablation-oracles.test.ts` ended at the 5,000 ms test
   timeout under full-suite load and passed 5 of 5 isolated runs on the same
-  commit ([#240](https://github.com/plagor44-ux/pi-session-mcp/issues/240)).
+  commit ([#240](https://github.com/blackpenguin-labs/pi-session-mcp/issues/240)).
   `npm audit` and `npm audit --omit=dev` exited with `1` and name only the
   nested `minimatch` 10.2.6 (GHSA-g3hv-75wg-m249) through
   `@earendil-works/pi-coding-agent` 1.4.0. Level 1 is therefore not
@@ -5226,7 +5226,7 @@ prefix: the install smoke reported `smoke_passed` with version `0.16.0`, and
 Level 2 passed 160 of 160 with delivery off and 228 of 228 with
 `--events spool`. That global install resolves `undici` `8.10.2` under the
 SDK, as documented in [Releasing](releasing.md)
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)). Clients:
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)). Clients:
 Codex CLI `0.166.0` and Claude Code `2.1.316`.
 
 Installations, upgraded on 2026-11-02 following
@@ -5296,7 +5296,7 @@ version commit.
   with version `0.16.0`. The global install resolves `undici` `8.10.2` under
   the SDK, as documented in [Releasing](releasing.md): the override does not
   reach `npm install -g`
-  ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+  ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 - In every Level 2 run the built files and the real client registrations were
   unchanged, no process remained and the leak check passed. The disposable
   prefixes and the candidate clone were removed.
@@ -5327,7 +5327,7 @@ Runs on a fresh clone of the tag on 2026-11-01 from 17:58 to 18:00 UTC:
   and `npm audit --omit=dev` exited with `1` with the findings known from the
   pre-release acceptance, all through `@earendil-works/pi-coding-agent` 1.4.0:
   `undici` 8.10.2
-  ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)) and the
+  ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)) and the
   nested `minimatch` 10.2.6 (GHSA-g3hv-75wg-m249). Level 1 is therefore not
   unrestricted. Doctor reported `packageVersion` `0.15.2` and exited with `2`
   because no configuration was set (`config_missing`).
@@ -5362,7 +5362,7 @@ Doctor, then client-target `--apply` and `--verify` and
   passed for `claude-code:user:pi-session-mcp` (`mcp_verified`, both
   `skill_verified`, `hook_verified`) and `codex:user:pi-session-mcp`
   (`mcp_verified`, both `skill_verified`), which confirms the fix of
-  [#235](https://github.com/plagor44-ux/pi-session-mcp/issues/235) with the
+  [#235](https://github.com/blackpenguin-labs/pi-session-mcp/issues/235) with the
   snapshot workspace configured. `--writer <name> --verify` reported
   `mcp_verified` for all 18 writers. Eight idle client server processes were
   running; no writer container ran and no Pi session was open.
@@ -5401,7 +5401,7 @@ candidate is `main` at `65dff40` plus the version commit.
     known `undici` 8.10.2 finding and the nested `minimatch` 10.2.6
     (GHSA-g3hv-75wg-m249), both through `@earendil-works/pi-coding-agent`
     1.4.0, still the latest SDK release
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 974 files (tarball shasum
     `99a90bebee6996e398eb1e5a7c8358a3eaef9c67`). A scan of the unpacked files
     for private names, hosts and the maintainer's home path found none.
@@ -5447,7 +5447,7 @@ clone of the merge commit.
   and `npm audit --omit=dev` exited with `1` with the findings known from the
   pre-release acceptance, all through `@earendil-works/pi-coding-agent` 1.4.0:
   `undici` 8.10.2
-  ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)) and the
+  ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)) and the
   nested `minimatch` 10.2.6 (GHSA-g3hv-75wg-m249). Level 1 is therefore not
   unrestricted. Doctor reported `packageVersion` `0.15.1` and exited with `2`
   because no configuration was set (`config_missing`).
@@ -5481,7 +5481,7 @@ every writer.
   `hook_added`. `--verify` failed for `claude-code:user:pi-session-mcp` and
   `codex:user:pi-session-mcp` with `mcp_failed`, while the skills and the hook
   verified: the verifier rejected the `snapshot` workspace in the
-  capabilities ([#235](https://github.com/plagor44-ux/pi-session-mcp/issues/235)).
+  capabilities ([#235](https://github.com/blackpenguin-labs/pi-session-mcp/issues/235)).
   The direct handshake reported `initialize` and `tools/list` and failed only
   the capabilities check.
 - `--writer <name> --verify` reported `mcp_verified` for all 18 writers.
@@ -5515,7 +5515,7 @@ commit.
     known `undici` 8.10.2 finding and the nested `minimatch` 10.2.6
     (GHSA-g3hv-75wg-m249), both through `@earendil-works/pi-coding-agent`
     1.4.0, still the latest SDK release
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 974 files (tarball shasum
     `e7dd40f65bfa095c2f6ad3a740c1b4feec15c5ae`). A scan of the unpacked files
     for private names, hosts and the maintainer's home path found none.
@@ -5561,7 +5561,7 @@ All runs below took place on 2026-11-01 from 08:36 to 08:40 UTC.
   and `npm audit --omit=dev` exited with `1` with the findings known from the
   pre-release acceptance, all through `@earendil-works/pi-coding-agent` 1.4.0:
   `undici` 8.10.2
-  ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)) and the
+  ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)) and the
   nested `minimatch` 10.2.6 (GHSA-g3hv-75wg-m249). Level 1 is therefore not
   unrestricted. Doctor reported `packageVersion` `0.15.0` and exited with `2`
   because no configuration was set (`config_missing`).
@@ -5628,7 +5628,7 @@ version commit.
     known `undici` 8.10.2 finding and the nested `minimatch` 10.2.6
     (GHSA-g3hv-75wg-m249), both through `@earendil-works/pi-coding-agent`
     1.4.0, the latest SDK release
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 973 files (tarball shasum
     `f01e9b10e2c0cce2f210b28f789e7e689a6873f5`). A scan of the unpacked files
     for private names, hosts and the maintainer's home path found none.
@@ -5648,7 +5648,7 @@ version commit.
 
 Not established for `0.15.0`: a Level 3 cycle on the release candidate, the
 snapshot setup acceptance and real-controller reviews
-([#220](https://github.com/plagor44-ux/pi-session-mcp/issues/220)), which run
+([#220](https://github.com/blackpenguin-labs/pi-session-mcp/issues/220)), which run
 on the installed release, and the published-release Level 2 and upgrades,
 which follow after publishing.
 
@@ -5671,7 +5671,7 @@ records `gitHead` `2a483c7`.
   and `npm audit --omit=dev` exited with `1` and report three findings, all
   through `@earendil-works/pi-coding-agent` 1.4.0, still the newest SDK
   release: the known `undici` 8.10.2 finding with the same eight advisories
-  ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)), and,
+  ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)), and,
   new since the pre-release acceptance, the moderate advisory
   GHSA-g3hv-75wg-m249 for the SDK's nested `minimatch` 10.2.6 (affected below
   11.0.1, no fix available through the SDK). Level 1 is therefore not
@@ -5757,7 +5757,7 @@ repeated with 512.
   - `npm audit` and `npm audit --omit=dev` exited with `1` and name only the
     known `undici` 8.10.2 finding through `@earendil-works/pi-coding-agent`
     1.4.0, the latest SDK release
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 941 files (tarball shasum
     `0f53f0e12268be6efa21bd25b9c5f01c34a02db8`). A scan of the unpacked files
     for private names, hosts and the maintainer's home path found none.
@@ -5802,7 +5802,7 @@ records `gitHead` `7b8e5c8`.
   and `npm audit --omit=dev` exited with `1` and name only the known `undici`
   8.10.2 finding through `@earendil-works/pi-coding-agent` 1.4.0, still the
   newest SDK release, with the same eight advisories
-  ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)); Level 1
+  ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)); Level 1
   is therefore not unrestricted. Doctor reported `packageVersion` `0.14.2` and
   exited with `2` because no configuration was set (`config_missing`).
 - `pi-session-mcp@0.14.2` on npm: 940 files, shasum
@@ -5940,7 +5940,7 @@ and, for #202, the native Podman tests.
   - `npm audit` and `npm audit --omit=dev` exited with `1` and name only the
     known `undici` 8.10.2 finding through `@earendil-works/pi-coding-agent`
     1.4.0, the latest SDK release, with eight advisories
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 940 files (tarball shasum
     `775e6de2a6e810839ceb4d8518b8e7c93eae38f3`, identical in three packs). A
     scan of the unpacked files for private names, hosts and the maintainer's
@@ -6063,7 +6063,7 @@ including Level 3.
   - `npm audit` and `npm audit --omit=dev` exited with `1` and name only the
     known `undici` 8.10.2 finding through `@earendil-works/pi-coding-agent`
     1.4.0, the latest SDK release, with eight advisories
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 933 files (tarball shasum
     `47cf66a3856530112c11095d07cb05b7ab9892f4`, identical in three packs). A
     scan of the unpacked files for private names, hosts and the maintainer's
@@ -6104,7 +6104,7 @@ Recorded on 2026-10-29 and 2026-10-30 for the unreleased branch
   detached-HEAD case, which fails against the source of `9d9cf8c`. In the image,
   `core.useReplaceRefs=false` makes a graft-hidden detached commit visible
   again. Correction (2026-11-01,
-  [#228](https://github.com/plagor44-ux/pi-session-mcp/issues/228)): this
+  [#228](https://github.com/blackpenguin-labs/pi-session-mcp/issues/228)): this
   holds for replace refs, not for the legacy graft file. With
   `core.useReplaceRefs=false` a line in `.git/info/grafts` still hides the
   commit; only `GIT_GRAFT_FILE=/dev/null` restores it.
@@ -6261,7 +6261,7 @@ with the same number of checks; every result below is from that candidate.
   - `npm audit` and `npm audit --omit=dev` exited with `1` and name only the
     known `undici` 8.10.2 finding through `@earendil-works/pi-coding-agent`
     1.4.0, the latest SDK release, with eight advisories
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 932 files (tarball shasum
     `4eb9b77c9484292a8533c6be0fda44ac18656787`, identical in three packs). A
     scan of the unpacked files for private names, hosts and the maintainer's
@@ -6315,7 +6315,7 @@ reports its own code on its target instead of `writer_reconcile_failed`.
     136 files, 3948 passed and 14 skipped, and no unhandled error.
   - `npm audit --omit=dev` exited with `1` and names only the known `undici`
     finding through `@earendil-works/pi-coding-agent` 1.4.0, now with eight
-    advisories ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    advisories ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
     `npm audit` also named `@hono/node-server` 2.1.1 in the development path
     (GHSA-rmxm-3fg6-px4f), patched in the lockfile afterwards as above.
   - `npm pack` listed 922 files (tarball shasum
@@ -6365,7 +6365,7 @@ profile field and capabilities field `shell`, start error
     125 files, 3936 passed and 14 skipped, and no unhandled error.
   - `npm audit` and `npm audit --omit=dev` exited with `1` and name only the
     known `undici` finding through `@earendil-works/pi-coding-agent` 1.4.0
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 916 files (tarball shasum
     `1259d57d2d59099ad72e796609ecab3d581e9b06`, identical in two packs). A scan
     of the packed files for private names, hosts and paths found none; its only
@@ -6476,12 +6476,12 @@ Findings from these checks:
 - Reset and finish keep Git-ignored files in the clone, as designed: `.venv`
   from the first session was still present in the third, after the finish.
   The opt-in `--clean all` removes them
-  ([#162](https://github.com/plagor44-ux/pi-session-mcp/issues/162)); it is
+  ([#162](https://github.com/blackpenguin-labs/pi-session-mcp/issues/162)); it is
   not part of the released `0.12.1`.
 - A provisioning command with changed settings reported `mode_applied` and
   recorded the new mode although every writer failed with
   `writer_settings_changed`; Doctor reported no mismatch
-  ([#163](https://github.com/plagor44-ux/pi-session-mcp/issues/163), open).
+  ([#163](https://github.com/blackpenguin-labs/pi-session-mcp/issues/163), open).
 
 Not established for `0.12.1`: a busy pool (`writer_unavailable`) and a `base`
 fix round in live use; Level 3; the macOS upgrade.
@@ -6506,7 +6506,7 @@ the setup report schema.
     no longer reads.
   - `npm audit` exited with `1` and names only the known `undici` finding
     through `@earendil-works/pi-coding-agent` 1.4.0
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 907 files (tarball shasum
     `f206e0eb0818342fb9e6a36c2c147fb690c515ce`); a scan of the packed files for
     private names, hosts and paths found none.
@@ -6583,7 +6583,7 @@ following [Installation](installation.md#container-writers):
   container remained.
 - `--apply` of both client targets passed, but `--verify` failed with
   `mcp_failed` on both:
-  [#160](https://github.com/plagor44-ux/pi-session-mcp/issues/160). A direct
+  [#160](https://github.com/blackpenguin-labs/pi-session-mcp/issues/160). A direct
   handshake with the installed server returned the eight tools and the
   capabilities, including `writers` and `defaultBase` for each container
   workspace; the 0.12.0 verifier rejected them. The fix, run with the real
@@ -6629,7 +6629,7 @@ contract as the changelog lists; the setup report keeps `schemaVersion` `1`.
     120 files, 3693 passed and 14 skipped, and no unhandled error.
   - `npm audit` exited with `1` and names only the known `undici` finding
     through `@earendil-works/pi-coding-agent` 1.4.0
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 907 files (tarball shasum
     `764e22c8373934ce339cfd76ea1e56b96006a34d`); nothing under
     `docs/superpowers/` is packed, and a scan of the packed files for private
@@ -6768,7 +6768,7 @@ the setup report schema.
     116 files, 3500 passed and 13 skipped, and no unhandled error.
   - `npm audit` exited with `1` and names only the known `undici` finding
     through `@earendil-works/pi-coding-agent` 1.4.0
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 967 files (tarball shasum
     `ccc9b1c4021cf2a4d02425592ff0b348987718ac`); nothing under `eval/` is
     packed.
@@ -6829,7 +6829,7 @@ Operator upgrade of the workstation, **failed and rolled back**:
   `node-app`; that repository's step failed the same way on
   the two `pi-session-mcp` writers. With two container repositories no
   repository step could pass, and Doctor blocks the client targets until the
-  writers are accepted ([#148](https://github.com/plagor44-ux/pi-session-mcp/issues/148)).
+  writers are accepted ([#148](https://github.com/blackpenguin-labs/pi-session-mcp/issues/148)).
 - Rollback: `0.11.6` was installed again. Doctor reported no error: the writers'
   acceptance was still current for `0.11.6`. Both client targets were applied
   and verified (`mcp_verified`, `skill_verified`, `hook_verified`), and
@@ -6861,7 +6861,7 @@ and AGENTS.md records.
   - `npm audit` exited with `1` and names only the known `undici` finding
     (GHSA-4qv8-2p9j-2685, GHSA-f72v-6w45-q472, GHSA-xjj6-f33q-929c) through
     `@earendil-works/pi-coding-agent` 1.4.0, still the latest SDK release
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 967 files (tarball shasum
     `f1b9d4a4faeaa6b19941348f6259e5e2d27d57e1`); nothing under `eval/` is
     packed.
@@ -6940,7 +6940,7 @@ Workstation state on 2026-10-26, recorded during Sprint 11:
   and Codex with the wake hook.
 - Two coding turns with an OAuth provider failed together in the minutes
   before the host token expired
-  ([#142](https://github.com/plagor44-ux/pi-session-mcp/issues/142)).
+  ([#142](https://github.com/blackpenguin-labs/pi-session-mcp/issues/142)).
 
 Not established for `0.11.6`:
 - any live run on Level 3;
@@ -6997,12 +6997,12 @@ following [Installation](installation.md#container-writers):
   `doctor_failed`. Doctor reported `extension_version_mismatch` for the two
   Cursor profiles, which this repository does not select: Pi had updated the
   unpinned `npm:pi-cursor-sdk` from `0.5.3` to `0.5.4` earlier that day
-  ([#137](https://github.com/plagor44-ux/pi-session-mcp/issues/137)). After
+  ([#137](https://github.com/blackpenguin-labs/pi-session-mcp/issues/137)). After
   `pi install npm:pi-cursor-sdk@0.5.3` the step reported `writer_accepted` for
   both ready pilot writers, without `--remove` and without a failure record,
   and `writer_registered` and `hook_already_equivalent` unchanged. This is the
   first upgrade that needed no removal
-  ([#130](https://github.com/plagor44-ux/pi-session-mcp/issues/130)). Whether a
+  ([#130](https://github.com/blackpenguin-labs/pi-session-mcp/issues/130)). Whether a
   host token was expired at that moment was not checked, so the case of #131
   itself was not reproduced.
 - Both client targets were applied again and verified (`mcp_verified`,
@@ -7019,8 +7019,8 @@ following [Installation](installation.md#container-writers):
 Pilot delegation on the upgraded writers:
 - Both writers were reset onto `a8f6397`. Each received one coding task with
   profile `code-deepseek`: a failing test for a newly found defect
-  ([#134](https://github.com/plagor44-ux/pi-session-mcp/issues/134) on
-  `pi-session-mcp-w1`, [#135](https://github.com/plagor44-ux/pi-session-mcp/issues/135)
+  ([#134](https://github.com/blackpenguin-labs/pi-session-mcp/issues/134) on
+  `pi-session-mcp-w1`, [#135](https://github.com/blackpenguin-labs/pi-session-mcp/issues/135)
   on `pi-session-mcp-w2`). The turns completed in 45 and 25 seconds; the
   controller was woken by turn events and did not poll. Usage was not
   reported, so the cost is unknown.
@@ -7031,7 +7031,7 @@ Pilot delegation on the upgraded writers:
 - The first coding starts failed with `local_authentication_missing`: the
   reset had run after the writer servers started and had replaced their
   projected credentials. A client reconnect of the writer servers resolved it
-  ([#136](https://github.com/plagor44-ux/pi-session-mcp/issues/136)).
+  ([#136](https://github.com/blackpenguin-labs/pi-session-mcp/issues/136)).
 
 Not established for `0.11.5`:
 - any live run on Level 3;
@@ -7080,9 +7080,9 @@ Real clients without a model (Level 2), with `scripts/setup-acceptance.mjs`:
 
 Operator upgrade: the workstation was upgraded from `0.11.3` to `0.11.4` on
 2026-10-25. Both pilot writers then stayed `writer_not_ready`
-([#130](https://github.com/plagor44-ux/pi-session-mcp/issues/130)) and were
+([#130](https://github.com/blackpenguin-labs/pi-session-mcp/issues/130)) and were
 removed and provisioned again; one acceptance failed once
-([#131](https://github.com/plagor44-ux/pi-session-mcp/issues/131)). The issues
+([#131](https://github.com/blackpenguin-labs/pi-session-mcp/issues/131)). The issues
 record the details; 0.11.5 fixes both.
 
 Not established for `0.11.4`:
@@ -7099,7 +7099,7 @@ tree and for the packed tarball, each with delivery off and with delivery on.
 Level 1 passed except `npm audit`.
 
 The patch ships the Sprint 8 upgrade fixes #130 and #131
-([#132](https://github.com/plagor44-ux/pi-session-mcp/pull/132)). It does not
+([#132](https://github.com/blackpenguin-labs/pi-session-mcp/pull/132)). It does not
 change the MCP contract. Setup reports the existing code `podman_unavailable`
 for a kept writer whose acceptance cannot be checked, and the acceptance
 failure record gains the field `changedDigestGroups`.
@@ -7111,7 +7111,7 @@ failure record gains the field `changedDigestGroups`.
   - `npm audit` and `npm audit --omit=dev` exited with `1` and name only the
     known `undici` finding (GHSA-4qv8-2p9j-2685, GHSA-f72v-6w45-q472,
     GHSA-xjj6-f33q-929c) through `@earendil-works/pi-coding-agent` 1.4.0
-    ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+    ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
   - `npm pack` listed 958 files.
   - Doctor reported `packageVersion` `0.11.5`. It exited with `2` because no
     configuration was set (`config_missing`).
@@ -7132,7 +7132,7 @@ failure record gains the field `changedDigestGroups`.
 - No client contract was recorded: the clients are the versions of the
   `0.11.4` record.
 - #130 and #131 were reviewed independently in
-  [#132](https://github.com/plagor44-ux/pi-session-mcp/pull/132); the review
+  [#132](https://github.com/blackpenguin-labs/pi-session-mcp/pull/132); the review
   follow-ups are part of the candidate.
 
 Not established for `0.11.5`:
@@ -7148,9 +7148,9 @@ publication, with both Level 2 variants.
 
 ## Sprint 1 correctness checks (2026-10-13)
 
-These checks belong to [#59](https://github.com/plagor44-ux/pi-session-mcp/issues/59)
+These checks belong to [#59](https://github.com/blackpenguin-labs/pi-session-mcp/issues/59)
 (recovery keeps unprovable trash) and
-[#56](https://github.com/plagor44-ux/pi-session-mcp/issues/56) (verify
+[#56](https://github.com/blackpenguin-labs/pi-session-mcp/issues/56) (verify
 diagnostics). They were run on 2026-10-13 against the Sprint 1 branch
 `fix/59-56-s1-correctness`, before merge and without a release. The
 [Sprint 1 file](sprints/2026-10-13-s1-correctness.md) holds the commands,
@@ -7195,7 +7195,7 @@ there), the final pull-request head's CI matrix, a real operating-system crash
 during a skill update (the interruption tests use a checkpoint and SIGKILL,
 the counterexamples a scripted checkpoint), and any model behavior. A dry-run
 of a pending recovery can still announce a recovery that apply retains; that
-is tracked as [#60](https://github.com/plagor44-ux/pi-session-mcp/issues/60).
+is tracked as [#60](https://github.com/blackpenguin-labs/pi-session-mcp/issues/60).
 Note added in Sprint 2: #60 changes this dry-run behavior; see the
 [Sprint 2 checks](#sprint-2-evidence-checks-2026-10-13). The Sprint 1 record
 above is unchanged.
@@ -7211,12 +7211,12 @@ Open gates that Sprint 1 does not close:
 
 ## Sprint 2 evidence checks (2026-10-13)
 
-These checks belong to [#60](https://github.com/plagor44-ux/pi-session-mcp/issues/60),
-[#62](https://github.com/plagor44-ux/pi-session-mcp/issues/62),
-[#63](https://github.com/plagor44-ux/pi-session-mcp/issues/63) and the harness
-issues [#66](https://github.com/plagor44-ux/pi-session-mcp/issues/66),
-[#67](https://github.com/plagor44-ux/pi-session-mcp/issues/67) and
-[#68](https://github.com/plagor44-ux/pi-session-mcp/issues/68). They ran on
+These checks belong to [#60](https://github.com/blackpenguin-labs/pi-session-mcp/issues/60),
+[#62](https://github.com/blackpenguin-labs/pi-session-mcp/issues/62),
+[#63](https://github.com/blackpenguin-labs/pi-session-mcp/issues/63) and the harness
+issues [#66](https://github.com/blackpenguin-labs/pi-session-mcp/issues/66),
+[#67](https://github.com/blackpenguin-labs/pi-session-mcp/issues/67) and
+[#68](https://github.com/blackpenguin-labs/pi-session-mcp/issues/68). They ran on
 2026-10-13 on branch `fix/s2-evidence`, before merge and without a release.
 The [Sprint 2 file](sprints/2026-10-13-s2-evidence.md) holds the commands,
 before-fix evidence, every gate run and the review rounds.
@@ -7281,7 +7281,7 @@ Targeted multi-session evidence (not Level 3), with
   fixture, a neighbor abort): Codex passed; Claude Code failed only
   `neighborsNotRunningDuringAbort`, because the read-only review finished 6.7 s
   before the abort. The failed run stays on record
-  ([#74](https://github.com/plagor44-ux/pi-session-mcp/issues/74)).
+  ([#74](https://github.com/blackpenguin-labs/pi-session-mcp/issues/74)).
 
 Real client discovery (R07): a real Codex run in an isolated home found the
 controller skill that setup had installed as a regular copy, named that copy's
@@ -7410,7 +7410,7 @@ of `pi-session-mcp@0.11.6` have the same digest.
 - Level 1 on that tree: `npm ci`, `npm run typecheck`, `npm run build` and
   `npm run build:cli` exited with `0`. `npm audit` reported two advisories (one
   moderate, one high) on `undici`; that is the open
-  [#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120), which the
+  [#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120), which the
   maintainer accepted for this release.
   - `npm test` in the `git archive` export reported 16 failed tests in 4 test
     files in the first run (`Tests  16 failed | 3186 passed | 250 skipped`). A

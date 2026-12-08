@@ -2,7 +2,7 @@
 
 Date: 2026-10-21. Base: main `0922d98f0fb33d3c493dc428dfef932443bfa4fa` (merge of
 PR #103), package 0.10.0, Pi SDK 1.3.0, MCP SDK 2.3.1. Tracking:
-[#104](https://github.com/plagor44-ux/pi-session-mcp/issues/104).
+[#104](https://github.com/blackpenguin-labs/pi-session-mcp/issues/104).
 
 A bounded, development-only evaluation added at the operator's explicit request
 of 2026-10-21. It does not replace the maintenance priorities: the isolation
@@ -85,7 +85,7 @@ See the [evaluation report](../evaluation/ledger-event-bridge-2026-10-21/README.
   Any further live run needs a new, explicit operator approval.
 - ADR 0011 was accepted by the maintainer on 2026-10-21, items 1–3. The
   implementation is
-  [#108](https://github.com/plagor44-ux/pi-session-mcp/issues/108), gated by
+  [#108](https://github.com/blackpenguin-labs/pi-session-mcp/issues/108), gated by
   approval of its plan.
 
 ## Closure (status as of 2026-10-24)
@@ -104,10 +104,10 @@ rewritten. What happened afterwards, kept apart:
    Item 4 (structured question channel) is not decided.
 3. **What shipped (outside this sprint).** The completion bridge only: opt-in
    spool delivery plus a setup-installed Claude Code wake hook, implemented in
-   [#110](https://github.com/plagor44-ux/pi-session-mcp/pull/110) for
-   [#108](https://github.com/plagor44-ux/pi-session-mcp/issues/108) and released
+   [#110](https://github.com/blackpenguin-labs/pi-session-mcp/pull/110) for
+   [#108](https://github.com/blackpenguin-labs/pi-session-mcp/issues/108) and released
    as 0.11.0 on 2026-10-22 (Linux only). Fixes: 0.11.1
-   ([#113](https://github.com/plagor44-ux/pi-session-mcp/issues/113), delivery
+   ([#113](https://github.com/blackpenguin-labs/pi-session-mcp/issues/113), delivery
    stays inactive without `XDG_RUNTIME_DIR`) and 0.11.2 (#109 and #117, not part
    of this feature). A file ledger and a supervisor are not product features;
    `eval/bridge/` stays an evaluation prototype. The token and cost saving for

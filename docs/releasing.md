@@ -40,7 +40,7 @@ The Pi SDK is pinned exactly, together with the SDK's internal
 (since 1.5.0), which `pi-ai` and `pi-agent-core` declare. Up to `1.2.0` they
 were declared with caret ranges, and npm does not ship our lockfile inside the
 package, so a consumer install resolved those ranges fresh. A newer family member could then break the pinned SDK, as in
-[#78](https://github.com/plagor44-ux/pi-session-mcp/issues/78), where
+[#78](https://github.com/blackpenguin-labs/pi-session-mcp/issues/78), where
 `pi-codemode` 1.2.0 removed an export that `pi-coding-agent` 1.1.0 imports.
 Since `1.3.0` the SDK pins its family exactly. We do not import the family
 members; they stay direct, exactly pinned dependencies as a guard, so that a
@@ -175,7 +175,7 @@ Patch transitive advisories in the lockfile only:
 ### Overrides and what they reach
 
 `package.json` carries no npm `overrides`. Until 0.16.0 it overrode `undici`
-to `8.12.3` ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)),
+to `8.12.3` ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)),
 because Pi SDK 1.4.0 pinned `undici` exactly at `8.10.2`, which has open
 advisories. Pi SDK 1.5.0 pins `undici` `8.12.3` itself, so the override was
 removed with the move to 1.5.0.
@@ -295,7 +295,7 @@ Then publish the npm package from a fresh clone of the tag, so that the
 package contains exactly the tagged sources:
 
 ```bash
-git clone --branch v<x.y.z> --depth 1 https://github.com/plagor44-ux/pi-session-mcp.git /tmp/pi-session-mcp-release
+git clone --branch v<x.y.z> --depth 1 https://github.com/blackpenguin-labs/pi-session-mcp.git /tmp/pi-session-mcp-release
 cd /tmp/pi-session-mcp-release
 npm ci
 npm publish --dry-run     # review the file list: dist/, .pi-session-mcp-cli/, scripts/doctor.mjs, docs/ without docs/superpowers/

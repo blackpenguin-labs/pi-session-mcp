@@ -1,7 +1,7 @@
 # NEEDS_CONTEXT route check with Claude Code and Codex
 
 This is the live check for
-[issue #214](https://github.com/plagor44-ux/pi-session-mcp/issues/214). The
+[issue #214](https://github.com/blackpenguin-labs/pi-session-mcp/issues/214). The
 question is whether a worker's question needs its own channel, or whether
 the existing route is enough: a `STATUS: NEEDS_CONTEXT` report, then the
 controller's answer as a follow-up prompt in the same session. The tasks,

@@ -8,7 +8,7 @@
 
 **Tech Stack:** Node.js >= 22.19 (`node:sqlite` `DatabaseSync`), TypeScript strict ESM, zod, Vitest, Pi SDK `@earendil-works/pi-coding-agent` 1.5.0 package-root exports (`SessionManager`, `ReadonlySessionManager.getHeader/getEntries/getEntryCount`), `@modelcontextprotocol/server` and `client` as already pinned.
 
-**Spec:** [docs/superpowers/specs/2026-11-03-session-history-design.md](../specs/2026-11-03-session-history-design.md) (calls 1–19), issue [#215](https://github.com/plagor44-ux/pi-session-mcp/issues/215).
+**Spec:** [docs/superpowers/specs/2026-11-03-session-history-design.md](../specs/2026-11-03-session-history-design.md) (calls 1–19), issue [#215](https://github.com/blackpenguin-labs/pi-session-mcp/issues/215).
 
 ## Global Constraints
 

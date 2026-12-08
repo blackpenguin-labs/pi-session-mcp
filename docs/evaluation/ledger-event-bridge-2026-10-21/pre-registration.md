@@ -1,7 +1,7 @@
 # Pre-registration: ledger, event bridge and controller rewake
 
 Fixed on 2026-10-21 before any comparative run of the
-[#104](https://github.com/plagor44-ux/pi-session-mcp/issues/104) evaluation.
+[#104](https://github.com/blackpenguin-labs/pi-session-mcp/issues/104) evaluation.
 Base main `0922d98`. Later changes to this file are listed under *Amendments*
 with their reason; the original text stays.
 

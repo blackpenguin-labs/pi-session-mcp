@@ -1,7 +1,7 @@
 # Worker report comparison: text contract and receipt
 
 This is the live comparison for
-[issue #210](https://github.com/plagor44-ux/pi-session-mcp/issues/210). The
+[issue #210](https://github.com/blackpenguin-labs/pi-session-mcp/issues/210). The
 procedure, cases, oracles and decision rule were fixed in advance in
 [the pre-registration](pre-registration.md), which also records two
 amendments. The count of earlier cases is in

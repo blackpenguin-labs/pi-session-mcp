@@ -6,7 +6,7 @@ body:
       value: |
         A maintenance task should be small enough for one focused pull request. If it changes behaviour, use a change proposal or a bug report instead.
 
-        Dependency pins, client contracts, audit advisories and releases follow [Releasing](https://github.com/plagor44-ux/pi-session-mcp/blob/main/docs/releasing.md).
+        Dependency pins, client contracts, audit advisories and releases follow [Releasing](https://github.com/blackpenguin-labs/pi-session-mcp/blob/main/docs/releasing.md).
   - type: dropdown
     id: kind
     attributes:

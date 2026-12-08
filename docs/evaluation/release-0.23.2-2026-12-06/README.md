@@ -20,16 +20,16 @@ it here would change the archive that it describes. The summary is in the
 
 - `4ada592` is the version commit `chore(release): 0.23.2` of the branch
   `chore/release-0.23.2`, on top of `main` at `bc7f5ca` (merge of
-  [#326](https://github.com/plagor44-ux/pi-session-mcp/pull/326)). Below it
+  [#326](https://github.com/blackpenguin-labs/pi-session-mcp/pull/326)). Below it
   are a roadmap commit (Sprint 30 and the `0.23.0` and `0.23.1` releases) and
   the SDK commit.
 - Since `v0.23.1`, `main` gained three merged pull requests:
-  [#323](https://github.com/plagor44-ux/pi-session-mcp/pull/323) (the
+  [#323](https://github.com/blackpenguin-labs/pi-session-mcp/pull/323) (the
   post-release records of `0.23.1`),
-  [#325](https://github.com/plagor44-ux/pi-session-mcp/pull/325) (Pi SDK
+  [#325](https://github.com/blackpenguin-labs/pi-session-mcp/pull/325) (Pi SDK
   `1.7.0`, which no release shipped, and the lockfile patch of `ws`) and
-  [#326](https://github.com/plagor44-ux/pi-session-mcp/pull/326) (the test
-  helper of [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322)).
+  [#326](https://github.com/blackpenguin-labs/pi-session-mcp/pull/326) (the test
+  helper of [#322](https://github.com/blackpenguin-labs/pi-session-mcp/issues/322)).
 - `git diff v0.23.1 4ada592 -- src scripts skills` is empty. A `tools/list`
   comparison of the installed `0.23.1` and the candidate under the same
   temporary configuration returned the same eight tools; their definitions are

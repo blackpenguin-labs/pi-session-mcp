@@ -87,14 +87,14 @@ same steps. This release changes no stored format of Pi Session MCP.
   refused answers files). The pre-release records of 0.23.1 no longer call the
   red `install-smoke` run a timeout after 30 polls under load: the cause is
   open and tracked in
-  [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322). None of it
+  [#322](https://github.com/blackpenguin-labs/pi-session-mcp/issues/322). None of it
   is a Level 3 cycle.
 
 ### Fixed
 
 - `test/install-smoke.test.ts`, "ends promptly and kills a descendant that
   holds the server's pipes", could fail in a full run although the smoke had
-  passed ([#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322)).
+  passed ([#322](https://github.com/blackpenguin-labs/pi-session-mcp/issues/322)).
   Its `isAlive` helper checked `kill(pid, 0)`, then read `/proc/<pid>/stat`,
   and counted a failed read as alive. A killed orphan stays a zombie until its
   new parent reaps it; when the reap fell between the two calls, the helper
@@ -131,7 +131,7 @@ This release changes no stored format of Pi Session MCP.
 
 - `pi-session-mcp-setup --writer <name> --inspect [--json]`: a read-only check
   for work that only a container writer's clone holds
-  ([#317](https://github.com/plagor44-ux/pi-session-mcp/issues/317)). It reports
+  ([#317](https://github.com/blackpenguin-labs/pi-session-mcp/issues/317)). It reports
   `writer_clean`, `writer_collected`, `writer_uncollected` or
   `writer_nested_repository` with path-free counters (commits, branches,
   stashes, unexported refs, tracked changes, untracked files, ignored files,
@@ -142,7 +142,7 @@ This release changes no stored format of Pi Session MCP.
   a finding; the MCP tool contract is unchanged.
 
 - Guided setup reports why an answers file was refused
-  ([#318](https://github.com/plagor44-ux/pi-session-mcp/issues/318)).
+  ([#318](https://github.com/blackpenguin-labs/pi-session-mcp/issues/318)).
   `answers_invalid` is followed by one finding per violated rule (at most 20),
   with the field path (field names and array indices only) as the alias of the
   target `guided/answers/<path>` and a rule code such as `missing_field`,
@@ -153,7 +153,7 @@ This release changes no stored format of Pi Session MCP.
   documents the complete answers format and every guided result code.
 
 - The guided dry run reports a path-free, value-free preview of what it would
-  change ([#319](https://github.com/plagor44-ux/pi-session-mcp/issues/319)):
+  change ([#319](https://github.com/blackpenguin-labs/pi-session-mcp/issues/319)):
   a top-level `changes` list in `--json` (and `change:` lines in the human
   report) with the file kind (`config`, `routing`, `modes`, `client`), the kind
   of change (`add`, `change`, `remove`) and a key path of field names and
@@ -204,7 +204,7 @@ alone would allow a patch, because the public MCP contract is unchanged: no
 tool, field, state or error code is new, and neither is a configuration
 field, a setup outcome or a Doctor check. Since 0.22.2 the repository changes
 only the dependency pins and lockfile, the documents named below, and the
-README header and logo ([#313](https://github.com/plagor44-ux/pi-session-mcp/pull/313));
+README header and logo ([#313](https://github.com/blackpenguin-labs/pi-session-mcp/pull/313));
 no source, test or script file changes. A live two-client cycle (Level 3) on
 Pi SDK 1.6.0 has not been run. See the
 [acceptance record](docs/acceptance.md#v0230-pre-release-acceptance).
@@ -245,7 +245,7 @@ same steps. This release changes no stored format of Pi Session MCP.
   a fresh connection); after an abort, the tool calls of a batch that had not
   started get an "Operation aborted" result instead of none; the SDK's `read`
   no longer passes the abort signal to its file stream, which fixes the
-  uncaught `AbortError` that [#298](https://github.com/plagor44-ux/pi-session-mcp/issues/298)
+  uncaught `AbortError` that [#298](https://github.com/blackpenguin-labs/pi-session-mcp/issues/298)
   works around (the server keeps its own `read` for coding sessions, see the
   [amendment to ADR 0013](docs/adr/0013-hardened-read-only-profiles.md#amendment-2026-11-22-abort-handling-of-read-under-pi-sdk-160));
   Qwen Token Plan providers read per-plan key variables first and keep the
@@ -255,11 +255,11 @@ same steps. This release changes no stored format of Pi Session MCP.
 
 Patch release: session history tests a tool call's own path, and the grep
 check its search root, in time that grows no faster than the path's length
-([#310](https://github.com/plagor44-ux/pi-session-mcp/issues/310)), so a
+([#310](https://github.com/blackpenguin-labs/pi-session-mcp/issues/310)), so a
 crafted path argument no longer holds the host server for seconds. The paths
 that history protects are the same as before. `pi-session-mcp-routing status`
 reports `lastRefreshAt`, and a refresh by hand now records its time
-([#303](https://github.com/plagor44-ux/pi-session-mcp/issues/303)). That field
+([#303](https://github.com/blackpenguin-labs/pi-session-mcp/issues/303)). That field
 is an additive change of the routing CLI's report only. The MCP tool contract
 is unchanged: no tool, field, state or error code is new, and neither is a
 configuration field, a setup outcome or a Doctor check. See the
@@ -282,7 +282,7 @@ reports none, and an npm installation contains no `picomatch`.
 
 - `pi-session-mcp-routing status` reports `lastRefreshAt`, the time of the
   last learning refresh, or `null` when none is recorded
-  ([#303](https://github.com/plagor44-ux/pi-session-mcp/issues/303)). The
+  ([#303](https://github.com/blackpenguin-labs/pi-session-mcp/issues/303)). The
   `samples` and `verdictCoverage` of the status count a recorded verdict only
   after the next refresh, and the report did not show when that was. A refresh
   by hand, `pi-session-mcp-routing refresh`, now records its time as the
@@ -310,7 +310,7 @@ reports none, and an npm installation contains no `picomatch`.
 
 - Session history tests a tool call's own path in time that grows no faster
   than the path's length, for every configured glob
-  ([#310](https://github.com/plagor44-ux/pi-session-mcp/issues/310)). For a
+  ([#310](https://github.com/blackpenguin-labs/pi-session-mcp/issues/310)). For a
   glob with a `**` before further steps, such as `**/config/**/secret*` or
   `clusters/**/secret*.yaml`, the test read the rest of the path again at each
   `/`, so a crafted path argument of 200,000 characters held the host server
@@ -336,7 +336,7 @@ reports none, and an npm installation contains no `picomatch`.
 
 Patch release: an abort while a coding session's `read` opens its file no
 longer ends the server
-([#298](https://github.com/plagor44-ux/pi-session-mcp/issues/298)), because
+([#298](https://github.com/blackpenguin-labs/pi-session-mcp/issues/298)), because
 coding sessions now get the server's own `read`. Session history redaction
 also covers the keys of stored objects, and it keeps the content of a
 protected file out when the file's path holds a line feed; entries recorded
@@ -359,7 +359,7 @@ This release changes no stored format of Pi Session MCP.
 
 - Documentation only, no runtime change: tracked records use placeholders
   instead of names from the operator's own setup
-  ([#307](https://github.com/plagor44-ux/pi-session-mcp/issues/307)), as
+  ([#307](https://github.com/blackpenguin-labs/pi-session-mcp/issues/307)), as
   AGENTS.md requires. Twelve lines in ten files named repositories, the
   distribution suffix of a recorded kernel release, the operator's memory tool
   or the operator's rule files; six of these files ship in the npm package.
@@ -384,7 +384,7 @@ This release changes no stored format of Pi Session MCP.
 ### Fixed
 
 - An abort while a coding session's `read` opens its file no longer ends the
-  server ([#298](https://github.com/plagor44-ux/pi-session-mcp/issues/298),
+  server ([#298](https://github.com/blackpenguin-labs/pi-session-mcp/issues/298),
   [ADR 0013](docs/adr/0013-hardened-read-only-profiles.md#amendment-2026-11-10-operations-hooks-under-pi-sdk-152)).
   Coding sessions used the SDK's own `read` with its default operations. When
   `pi_session_abort` or the turn deadline fired after the tool's own abort
@@ -457,7 +457,7 @@ the writers' `acceptance-record.json`; no other stored format changes.
 ### Added
 
 - Optional per-profile output token cap
-  ([#262](https://github.com/plagor44-ux/pi-session-mcp/issues/262)). An
+  ([#262](https://github.com/blackpenguin-labs/pi-session-mcp/issues/262)). An
   execution profile may set `maxOutputTokens`, a positive integer that lowers
   the model's output limit for the sessions of that profile; absent, the
   catalog limit is sent as before. The session's model carries the lower
@@ -483,7 +483,7 @@ the writers' `acceptance-record.json`; no other stored format changes.
 ### Changed
 
 - The sandboxed shell's memory limit is 2 GiB instead of 1 GiB
-  ([#301](https://github.com/plagor44-ux/pi-session-mcp/issues/301),
+  ([#301](https://github.com/blackpenguin-labs/pi-session-mcp/issues/301),
   [ADR 0013](docs/adr/0013-hardened-read-only-profiles.md#amendment-2026-11-13-memory-limit-of-2-gib)).
   This repository's own typecheck (`npx tsc --noEmit -p .`) exceeded 1 GiB, so
   a sandboxed reviewer could not run it. Each command's scope now has
@@ -492,7 +492,7 @@ the writers' `acceptance-record.json`; no other stored format changes.
   value exactly. One command can therefore use up to 2 GiB of the operator
   user's memory. No tool schema, error code or configuration field changes.
 - Read-only sessions stream `read` through a guarded hook
-  ([#273](https://github.com/plagor44-ux/pi-session-mcp/issues/273),
+  ([#273](https://github.com/blackpenguin-labs/pi-session-mcp/issues/273),
   [ADR 0013](docs/adr/0013-hardened-read-only-profiles.md)). The read
   confinement now provides `read.createReadStream`, so a text range that the
   SDK streams no longer loads the whole file through `readFile`; images and
@@ -524,7 +524,7 @@ the writers' `acceptance-record.json`; no other stored format changes.
 
 - Doctor, the provider discovery and the provider CLI no longer run a
   command-valued key from Pi's credential store
-  ([#304](https://github.com/plagor44-ux/pi-session-mcp/issues/304)). Doctor's
+  ([#304](https://github.com/blackpenguin-labs/pi-session-mcp/issues/304)). Doctor's
   `maxOutputTokens` comparison (#262), the `provider_store` check, the provider
   store's list of built-in providers, the writer launch's provider check and
   every `pi-session-mcp-provider` command except `list` restored Pi's catalog
@@ -540,7 +540,7 @@ the writers' `acceptance-record.json`; no other stored format changes.
   guide now say so instead of calling the resolution in-process.
 - Doctor names why a container writer is `writer_not_ready`, and its
   remediation works as printed
-  ([#299](https://github.com/plagor44-ux/pi-session-mcp/issues/299)). The
+  ([#299](https://github.com/blackpenguin-labs/pi-session-mcp/issues/299)). The
   check carries a sanitized `reason`, in JSON and next to the subject in human
   output: `not_provisioned`, `state_unreadable`, `state_invalid`,
   `not_accepted`, `runtime_unavailable`, `image_missing`, or the first
@@ -560,7 +560,7 @@ the writers' `acceptance-record.json`; no other stored format changes.
   Earlier releases ignore the record.
 - The repository step re-accepts writers without repeating the provisioning
   settings, and asks for a reconnect only when a running server holds stale
-  state ([#300](https://github.com/plagor44-ux/pi-session-mcp/issues/300)).
+  state ([#300](https://github.com/blackpenguin-labs/pi-session-mcp/issues/300)).
   `pi-session-mcp-setup --repo <alias> --apply` without `--mode` or container
   settings reuses every recorded setting of a repository already in mode
   `container`; `--base <branch>` may still set the default base, and a first
@@ -582,7 +582,7 @@ the writers' `acceptance-record.json`; no other stored format changes.
 
 Minor release by maintainer decision for
 [ADR 0022](docs/adr/0022-account-sign-in.md)
-([#290](https://github.com/plagor44-ux/pi-session-mcp/issues/290)): account
+([#290](https://github.com/blackpenguin-labs/pi-session-mcp/issues/290)): account
 sign-in through `pi-session-mcp-provider auth login` and `auth logout`, which
 an interactive guided installation offers. It also ships the guided-setup
 fixes for thinking levels and the key step (#288, #289) and the routing fixes
@@ -604,7 +604,7 @@ and Doctor warns with `skill_override_outdated`. **Rollback note:** reinstall
 ### Added
 
 - Account sign-in without operating Pi
-  ([#290](https://github.com/plagor44-ux/pi-session-mcp/issues/290),
+  ([#290](https://github.com/blackpenguin-labs/pi-session-mcp/issues/290),
   [ADR 0022](docs/adr/0022-account-sign-in.md)).
   `pi-session-mcp-provider auth login <provider> [--no-browser]` runs the
   bundled Pi CLI's own sign-in dialogue on the owner's terminal, so no
@@ -642,14 +642,14 @@ and Doctor warns with `skill_override_outdated`. **Rollback note:** reinstall
   [targeted provider-credential check](docs/acceptance.md#provider-credentials-against-a-real-provider-278)
   on the published `0.20.1` in a disposable environment with one provider and
   a dedicated test key
-  ([#278](https://github.com/plagor44-ux/pi-session-mcp/issues/278)). Real
+  ([#278](https://github.com/blackpenguin-labs/pi-session-mcp/issues/278)). Real
   turns with a stored key passed on a built-in and on an operator-defined
   provider, in a container writer and on a configuration that the guided
   installer wrote after its key step. That guided installation dropped both
   proposed coding profiles, because the thinking level it proposes for them
   is not available for that provider's models. It is not a Level 3 cycle.
 - The key step of guided setup explains itself
-  ([#289](https://github.com/plagor44-ux/pi-session-mcp/issues/289)). Before
+  ([#289](https://github.com/blackpenguin-labs/pi-session-mcp/issues/289)). Before
   its first question it says that the owner names providers one at a time and
   that an empty answer continues. `?` lists the provider IDs, an unknown ID is
   answered with the closest catalog IDs or the way to list them and never with
@@ -668,7 +668,7 @@ and Doctor warns with `skill_override_outdated`. **Rollback note:** reinstall
 ### Fixed
 
 - Guided setup proposes a thinking level that the model offers
-  ([#288](https://github.com/plagor44-ux/pi-session-mcp/issues/288)). It
+  ([#288](https://github.com/blackpenguin-labs/pi-session-mcp/issues/288)). It
   proposed `medium` for every coding profile, which Pi refuses at session
   start for a model that lacks it, so the probes dropped such profiles and the
   report named no cause. A proposal now takes the level Pi applies to the
@@ -690,7 +690,7 @@ and Doctor warns with `skill_override_outdated`. **Rollback note:** reinstall
   still stops the run first, with `container_profiles_empty`.
 - Routed `review` and `explore` starts on a container workspace choose among
   the tier's read-only profiles
-  ([#293](https://github.com/plagor44-ux/pi-session-mcp/issues/293)). The
+  ([#293](https://github.com/blackpenguin-labs/pi-session-mcp/issues/293)). The
   selection applied the workspace's selected profiles, which provision its
   writers and can only be coding profiles, to every role, so these starts
   always ended with `routing_no_candidate`, while an explicit read-only start
@@ -700,7 +700,7 @@ and Doctor warns with `skill_override_outdated`. **Rollback note:** reinstall
 - The seven routing start errors have rows in the
   [error table of the tool contract](docs/tool-contracts.md#deterministic-mcp-errors)
   and a class of their own, `Routing`, in the controller skill's start-error
-  reference ([#294](https://github.com/plagor44-ux/pi-session-mcp/issues/294)).
+  reference ([#294](https://github.com/blackpenguin-labs/pi-session-mcp/issues/294)).
   A controller that followed the skill treated them as unknown and could retry
   the same request. The class says to correct the request once or to start
   once with an explicit profile under the same workspace and family rules, and
@@ -711,7 +711,7 @@ and Doctor warns with `skill_override_outdated`. **Rollback note:** reinstall
 ## 0.20.1 — 2026-11-11
 
 Patch release: the Pi SDK update from 1.5.0 to 1.5.2
-([#270](https://github.com/plagor44-ux/pi-session-mcp/issues/270)), the
+([#270](https://github.com/blackpenguin-labs/pi-session-mcp/issues/270)), the
 documentation of the credential boundaries and the README onboarding (#275,
 #276), one report form in the bundled controller, implementation and review
 skills, and test and CI maintenance (#272). The MCP tool contract is
@@ -729,7 +729,7 @@ and Doctor warns with `skill_override_outdated`. **Rollback note:** reinstall
 ### Changed
 
 - Updated the Pi SDK family from 1.5.0 to 1.5.2
-  ([#270](https://github.com/plagor44-ux/pi-session-mcp/issues/270)):
+  ([#270](https://github.com/blackpenguin-labs/pi-session-mcp/issues/270)):
   `pi-coding-agent`, `pi-ai`, `pi-agent-core`, `pi-codemode`, `pi-mcp`,
   `pi-schema`, `pi-telemetry` and `pi-tui`. The canary for 1.5.2 failed on one
   test line: `GrepOperations.readFile` is optional since SDK 1.5.1 and no
@@ -764,7 +764,7 @@ and Doctor warns with `skill_override_outdated`. **Rollback note:** reinstall
 - The README, the project rules, the security policy, client setup, the
   installation guide, the tool contracts and the architecture document match
   the opt-in provider credentials of 0.20.0
-  ([#275](https://github.com/plagor44-ux/pi-session-mcp/issues/275)). They no
+  ([#275](https://github.com/blackpenguin-labs/pi-session-mcp/issues/275)). They no
   longer say that setup never asks for a credential, that Pi authentication is
   never stored, that the session history is the only persistent store, or that
   one `ModelRuntime` lives as long as the server process: since 0.20.0 each
@@ -780,7 +780,7 @@ and Doctor warns with `skill_override_outdated`. **Rollback note:** reinstall
   of the current version and the threat model, and with a copyable prompt for
   a second opinion from a read-only worker, its prerequisites and what the
   server does not guarantee
-  ([#276](https://github.com/plagor44-ux/pi-session-mcp/issues/276)). The
+  ([#276](https://github.com/blackpenguin-labs/pi-session-mcp/issues/276)). The
   Quick start separates the download and checksum from running the installer,
   says that a checksum from the same release is an integrity check and no
   proof of origin, describes what `install.sh` does, links the release of the
@@ -875,7 +875,7 @@ and Doctor warns with `skill_override_outdated`. **Rollback note:** reinstall
   made "ends a running command on abort and collects its scope" fail after its
   10 s wait. That happened in the first full run of the `v0.20.0` candidate
   and of the SDK 1.5.2 update, while the file passed on its own
-  ([#272](https://github.com/plagor44-ux/pi-session-mcp/issues/272)). In the
+  ([#272](https://github.com/blackpenguin-labs/pi-session-mcp/issues/272)). In the
   second run the one scope still listed belonged to another command: the user
   journal has it starting after the wait had begun. The aborted command's own
   scope was no longer listed. Tests only; no runtime or contract change.
@@ -1086,7 +1086,7 @@ built-in model catalog changes. An npm installation now resolves `undici`
 ### Security
 
 - Removed the npm `overrides` entry for `undici`
-  ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)). Pi SDK
+  ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)). Pi SDK
   1.5.0 pins `undici` 8.12.3 itself, so the override is no longer needed, and
   an npm installation now resolves 8.12.3 too (checked by packing the package
   and installing it globally into a temporary prefix). The SDK also moves
@@ -1101,7 +1101,7 @@ built-in model catalog changes. An npm installation now resolves `undici`
   process group on timeout" (`test/extension-ablation-oracles.test.ts`). Each
   ended once at the 5 s default under CI or full-suite load during the 0.16.0
   release and passed on rerun or in isolation
-  ([#240](https://github.com/plagor44-ux/pi-session-mcp/issues/240)). Tests
+  ([#240](https://github.com/blackpenguin-labs/pi-session-mcp/issues/240)). Tests
   only; no runtime or contract change.
 
 ## 0.16.0 — 2026-11-01
@@ -1121,12 +1121,12 @@ configuration is strict, so a configuration that sets `maxTurnSeconds` cannot
 be loaded by an older release. `npm audit` still reports the nested
 `minimatch` 10.2.6 (GHSA-g3hv-75wg-m249) through Pi SDK 1.4.0, and an npm
 installation still resolves `undici` 8.10.2 under the SDK (see Security
-below and [#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+below and [#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 ### Added
 
 - Optional per-profile turn deadline `maxTurnSeconds` (integer, 60 to 86,400)
-  ([#212](https://github.com/plagor44-ux/pi-session-mcp/issues/212),
+  ([#212](https://github.com/blackpenguin-labs/pi-session-mcp/issues/212),
   ADR 0017). The server that owns the Pi session arms one monotonic deadline
   per published turn and, on expiry, runs the same abort path as
   `pi_session_abort`; container writers enforce it inside the writer.
@@ -1138,7 +1138,7 @@ below and [#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
   the event spool are unchanged.
 - `pi-session-mcp-setup --writer <name> --recover [--apply]` exports the
   conflicted state of a writer clone with an unmerged index
-  ([#213](https://github.com/plagor44-ux/pi-session-mcp/issues/213),
+  ([#213](https://github.com/blackpenguin-labs/pi-session-mcp/issues/213),
   ADR 0016): index stages, a worktree commit and a manifest are imported
   create-only under `refs/recovery/writer-<name>/<slot>/` in the operator
   checkout. The clone, its index, refs and worktree and the writer state stay
@@ -1154,7 +1154,7 @@ below and [#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
 ### Security
 
 - `undici` is overridden from `8.10.2` to `8.12.3` under Pi SDK 1.4.0
-  ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)): in the
+  ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)): in the
   production dependency path, it fixes GHSA-4qv8-2p9j-2685,
   GHSA-f72v-6w45-q472, GHSA-xjj6-f33q-929c, GHSA-4w7w-5xrc-9h26,
   GHSA-2m5v-pch6-74hx, GHSA-qrxm-fqhp-jwvm, GHSA-9fm3-97px-rjf6 and
@@ -1177,13 +1177,13 @@ with `--apply` before the client targets, as described in
 [Installation](docs/installation.md#upgrade). `npm audit` still reports
 `undici` 8.10.2 and the nested `minimatch` 10.2.6 (GHSA-g3hv-75wg-m249), both
 through Pi SDK 1.4.0
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 ### Fixed
 
 - `pi-session-mcp-setup --verify --target <client-target>` accepts a
   configuration with a workspace in mode `snapshot`
-  ([#235](https://github.com/plagor44-ux/pi-session-mcp/issues/235)). The
+  ([#235](https://github.com/blackpenguin-labs/pi-session-mcp/issues/235)). The
   direct verifier rejected the `pi_capabilities_get` result for such a
   workspace and reported `mcp_failed`, although the server lists it as exactly
   `{"alias":…,"mode":"snapshot"}`. The verifier and the capabilities schema now
@@ -1201,12 +1201,12 @@ before the client targets, as described in
 [Installation](docs/installation.md#upgrade). `npm audit` still reports
 `undici` 8.10.2 and the nested `minimatch` 10.2.6 (GHSA-g3hv-75wg-m249), both
 through Pi SDK 1.4.0
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 ### Fixed
 
 - The writer boundary ignores a worker-written Git graft file
-  ([#228](https://github.com/plagor44-ux/pi-session-mcp/issues/228)). A line in
+  ([#228](https://github.com/blackpenguin-labs/pi-session-mcp/issues/228)). A line in
   `.git/info/grafts` could make a detached commit that no branch reaches look
   reachable, so collect did not export it as `<base>-detached` and a reset or
   finish discarded it. Every Git command of the throwaway-container scripts
@@ -1214,7 +1214,7 @@ through Pi SDK 1.4.0
   with `GIT_GRAFT_FILE=/dev/null`, next to the existing replace-ref
   neutralization from #193.
 - Index flags no longer hide work from writer inspect and collect
-  ([#231](https://github.com/plagor44-ux/pi-session-mcp/issues/231)). A worker
+  ([#231](https://github.com/blackpenguin-labs/pi-session-mcp/issues/231)). A worker
   could set `assume-unchanged` or `skip-worktree` on a tracked file it had edited,
   so `git add -A` on the temporary index copy skipped it, the writer looked
   clean, and a reset or finish discarded the edit without exporting it as
@@ -1226,7 +1226,7 @@ through Pi SDK 1.4.0
   blocks a discard, then clears both flags so that the checkout of the base
   succeeds.
 - Writer setup no longer fails closed on a slow host
-  ([#229](https://github.com/plagor44-ux/pi-session-mcp/issues/229)): the rootless
+  ([#229](https://github.com/blackpenguin-labs/pi-session-mcp/issues/229)): the rootless
   Podman probe is repeated once after a timeout, the Doctor gate of a writer
   step ignores another repository's `container_runtime_unavailable`, and
   mutating writer setup operations wait up to 120 seconds (was 30) for the
@@ -1244,14 +1244,14 @@ provisioning command of each container repository with `--apply` before the
 client targets, as described in [Installation](docs/installation.md#upgrade).
 `npm audit` still reports `undici` 8.10.2 and the nested `minimatch` 10.2.6
 (GHSA-g3hv-75wg-m249), both through Pi SDK 1.4.0, the latest SDK release
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 ### Added
 
 - Completed turns expose `completion` to distinguish normal stops, output limits,
   and tool use (#211). This additive public result field requires a minor release
   under ADR 0003.
-- Verified read-only review snapshots ([#217](https://github.com/plagor44-ux/pi-session-mcp/issues/217),
+- Verified read-only review snapshots ([#217](https://github.com/blackpenguin-labs/pi-session-mcp/issues/217),
   [ADR 0015](docs/adr/0015-review-snapshots.md)). A new execution mode
   `snapshot` with a `source` alias, set with
   `pi-session-mcp-setup --repo <alias> --mode snapshot --source <alias>`.
@@ -1274,14 +1274,14 @@ client targets, as described in [Installation](docs/installation.md#upgrade).
 
 - `pi_session_abort` reports `abort_timeout` only when the session's pending
   operation and the adapter abort did not finish within the abort deadline
-  ([#224](https://github.com/plagor44-ux/pi-session-mcp/issues/224)). Before,
+  ([#224](https://github.com/blackpenguin-labs/pi-session-mcp/issues/224)). Before,
   a successful abort on a snapshot session answered `abort_timeout` when the
   bounded post-turn snapshot verification took longer than the abort
   deadline. That verification now runs outside the abort deadline, bounded
   by its own 30,000 ms limit. The deadline still covers the wait for an in-progress
   prompt or close of the same session.
 - The writer boundary passes `safe.directory=*` to Git literally
-  ([#222](https://github.com/plagor44-ux/pi-session-mcp/issues/222)). The
+  ([#222](https://github.com/blackpenguin-labs/pi-session-mcp/issues/222)). The
   unquoted value was a shell glob in the throwaway-container scripts, so a
   worker-created file whose name matched it changed the argument. The
   observed effect was fail-closed. A live probe also confirmed that a worker
@@ -1290,10 +1290,10 @@ client targets, as described in [Installation](docs/installation.md#upgrade).
   refuses `commondir`, `gitdir` and `config.worktree`.
 - The controller skill bounds `NEEDS_CONTEXT` to two rounds per task, answers
   only a question that is still open, and asks workers for the bare commit
-  hash ([#223](https://github.com/plagor44-ux/pi-session-mcp/issues/223)).
+  hash ([#223](https://github.com/blackpenguin-labs/pi-session-mcp/issues/223)).
 - The controller skill now asks reviewers for the verdict tokens the review
   skill emits: `BLOCKING_FINDINGS`, `NON_BLOCKING_ONLY` or `NO_FINDINGS`
-  ([#210](https://github.com/plagor44-ux/pi-session-mcp/issues/210)). Before,
+  ([#210](https://github.com/blackpenguin-labs/pi-session-mcp/issues/210)). Before,
   it asked for `BLOCKING`, `NON_BLOCKING_ONLY` or `CLEAN`.
 
 ## 0.14.3 — 2026-10-30
@@ -1307,10 +1307,10 @@ start fails with `sandbox_unavailable` and Doctor reports it per workspace.
 Run Doctor after the upgrade. Commands in that shell are now limited to 1 GiB
 of memory without swap and 512 processes and threads.
 `npm audit` still reports `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest
-SDK release ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+SDK release ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 - The sandboxed read-only shell now has resource limits
-  ([#195](https://github.com/plagor44-ux/pi-session-mcp/issues/195),
+  ([#195](https://github.com/blackpenguin-labs/pi-session-mcp/issues/195),
   ADR 0013 amendment 2026-10-30). Every probe and command runs through
   `/usr/bin/systemd-run --user --scope` in its own transient scope with
   `memory.max` 1 GiB, `memory.swap.max` 0 and `pids.max` 512, and bubblewrap
@@ -1345,10 +1345,10 @@ the export names `<branch>-index` and `<base>-stash-<n>`, and the versioned
 collection digest means that a writer collected by 0.14.1 but not yet reset
 must be collected once more before `finish`, `reset`, `recreate` or `remove`.
 `npm audit` still reports `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest
-SDK release ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+SDK release ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 - Writer cleanup no longer loses work that exists only in a stash entry
-  ([#202](https://github.com/plagor44-ux/pi-session-mcp/issues/202)).
+  ([#202](https://github.com/blackpenguin-labs/pi-session-mcp/issues/202)).
   Collection exports every stash entry, including one without a reflog, as
   `<base>-stash-<n>` in `stash@{n}` order, and records a digest only when every
   stash commit exists in the operator checkout. Tags, notes, replace refs,
@@ -1361,7 +1361,7 @@ SDK release ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
   a ref's name is lost at cleanup. Ref names outside the branch export rules,
   such as a tag `pkg@1.0.0+build`, do not make inspection fail.
 - Writer cleanup no longer loses work that exists only in the clone's Git
-  index ([#200](https://github.com/plagor44-ux/pi-session-mcp/issues/200)).
+  index ([#200](https://github.com/blackpenguin-labs/pi-session-mcp/issues/200)).
   Inspection now also evaluates the original index tree on a temporary copy,
   so a staged change that the worktree reverted (`git status` `MM`) is neither
   baseline nor clean. Collection exports such a staged tree as an extra
@@ -1385,20 +1385,20 @@ SDK release ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
   recreate and launch; without a host file the copy is removed. Before, a model
   that only Pi's refreshed catalog offered failed with `probe_model_unknown` or
   `unknown_model`
-  ([#199](https://github.com/plagor44-ux/pi-session-mcp/issues/199)).
+  ([#199](https://github.com/blackpenguin-labs/pi-session-mcp/issues/199)).
 - `--writer <name> --remove`, provisioning restarts and recreation now remove a
   writer tree that contains read-only directories, such as the Go module cache
   of a writer with `--cache go`. Before, removal failed with
   `writer_operation_failed` after deleting `state.json`, which left a writer
   that setup could no longer address; `state.json` is now removed last
-  ([#198](https://github.com/plagor44-ux/pi-session-mcp/issues/198)).
+  ([#198](https://github.com/blackpenguin-labs/pi-session-mcp/issues/198)).
 
 ## 0.14.1 — 2026-10-30
 
 Patch release under ADR 0003 for Sprint 12. The MCP tool contract, result
 codes and configuration schema are unchanged. `npm audit` still reports
 `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest SDK release
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 Sprint 12 fixes three defects that an external audit of `9d9cf8c` reported and
 that were reproduced on that commit
@@ -1408,7 +1408,7 @@ contract, result codes and configuration schema are unchanged.
 - Read-only sessions no longer load Pi context files (`AGENTS.override.md`,
   `AGENTS.md`, `AGENTS.MD`, `CLAUDE.md`, `CLAUDE.MD`) from outside the
   workspace into the model context
-  ([#192](https://github.com/plagor44-ux/pi-session-mcp/issues/192)). Every
+  ([#192](https://github.com/blackpenguin-labs/pi-session-mcp/issues/192)). Every
   resource loader of a read-only profile keeps only files whose real path lies
   inside the workspace's real path, on every reload and before the first
   provider request, and reads them from that verified path. Behaviour change:
@@ -1422,7 +1422,7 @@ contract, result codes and configuration schema are unchanged.
   otherwise it reports `writer_collect_incomplete`. Before, such a commit was
   reported as `nothing_to_collect` and finish, reset, recreate and remove
   discarded it without `--discard`
-  ([#193](https://github.com/plagor44-ux/pi-session-mcp/issues/193)).
+  ([#193](https://github.com/blackpenguin-labs/pi-session-mcp/issues/193)).
   Clone-side Git, including the writer guard, now ignores replace refs, and a
   derived `-wip` or `-detached` name that conflicts with an exported branch
   path is refused instead of aborting the export.
@@ -1430,20 +1430,20 @@ contract, result codes and configuration schema are unchanged.
   profile with the host profile before it starts an inner session, including
   skills, extensions, granted extension tools and shell; a mismatch counts as
   `settingsChanged`. Before, a writer with a different skill selection was
-  admitted ([#194](https://github.com/plagor44-ux/pi-session-mcp/issues/194)).
+  admitted ([#194](https://github.com/blackpenguin-labs/pi-session-mcp/issues/194)).
 
 ## 0.14.0 — 2026-10-29
 
 Minor release under ADR 0003 for
 [ADR 0014](docs/adr/0014-profile-probe-and-model-catalog.md)
-([#139](https://github.com/plagor44-ux/pi-session-mcp/issues/139)):
+([#139](https://github.com/blackpenguin-labs/pi-session-mcp/issues/139)):
 agent-driven execution-profile setup. The MCP tool contract is unchanged. Setup
 gains `--list-models` and `--probe-profile`, setup installs a second controller
 skill, Doctor gains the check `skill_controller_selected`, and a configuration
 whose skill catalog names a controller skill no longer loads
-([#188](https://github.com/plagor44-ux/pi-session-mcp/issues/188)). `npm audit`
+([#188](https://github.com/blackpenguin-labs/pi-session-mcp/issues/188)). `npm audit`
 still reports `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest SDK release,
-with eight advisories ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+with eight advisories ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 Pre-release acceptance on the candidate: Level 1 except `npm audit`, and Level 2
 in the working tree and for the packed tarball, each with delivery off and on
@@ -1453,7 +1453,7 @@ agent-driven profile change end to end, a container writer acceptance of a new
 profile, and Level 3.
 
 Agent-driven execution-profile setup
-([#139](https://github.com/plagor44-ux/pi-session-mcp/issues/139),
+([#139](https://github.com/blackpenguin-labs/pi-session-mcp/issues/139),
 [ADR 0014](docs/adr/0014-profile-probe-and-model-catalog.md)):
 
 - `pi-session-mcp-setup --list-models` prints the provider and model ids Pi
@@ -1470,7 +1470,7 @@ Agent-driven execution-profile setup
   finding.
 
 Controller skills as worker skills
-([#188](https://github.com/plagor44-ux/pi-session-mcp/issues/188)):
+([#188](https://github.com/blackpenguin-labs/pi-session-mcp/issues/188)):
 
 - The configuration rejects the controller skills as worker skills: a
   `skillCatalog` value `builtin:pi-session-orchestration` or
@@ -1484,18 +1484,18 @@ Controller skills as worker skills
 
 Patch release under ADR 0003 with an unchanged MCP contract. It ships the
 fixes after 0.13.0: Doctor names where the configuration schema rejects a
-file ([#173](https://github.com/plagor44-ux/pi-session-mcp/issues/173)),
+file ([#173](https://github.com/blackpenguin-labs/pi-session-mcp/issues/173)),
 read-only confinement of Pi's agent directory
-([#177](https://github.com/plagor44-ux/pi-session-mcp/issues/177)), a writer
-added without `--base` ([#176](https://github.com/plagor44-ux/pi-session-mcp/issues/176)),
+([#177](https://github.com/blackpenguin-labs/pi-session-mcp/issues/177)), a writer
+added without `--base` ([#176](https://github.com/blackpenguin-labs/pi-session-mcp/issues/176)),
 stale waiter-lock reclamation in the wake hook
-([#179](https://github.com/plagor44-ux/pi-session-mcp/issues/179)) and
+([#179](https://github.com/blackpenguin-labs/pi-session-mcp/issues/179)) and
 per-writer reconcile failures
-([#180](https://github.com/plagor44-ux/pi-session-mcp/issues/180)). Setup
+([#180](https://github.com/blackpenguin-labs/pi-session-mcp/issues/180)). Setup
 reports change for a broken kept writer: it now carries its own code on its
 target instead of `writer_reconcile_failed`. `npm audit` still reports
 `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest SDK release, now with
-eight advisories ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+eight advisories ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 Upgrading follows [Installation](docs/installation.md#upgrade); writers must be
 accepted again after the upgrade, as after every release.
@@ -1510,14 +1510,14 @@ accepted again after the upgrade, as after every release.
   field name, and any other key that is not a valid alias, is shown as
   `<key>`, and values and messages are never reported. An error without a
   location keeps the subject `configuration`
-  ([#173](https://github.com/plagor44-ux/pi-session-mcp/issues/173)).
+  ([#173](https://github.com/blackpenguin-labs/pi-session-mcp/issues/173)).
 
 ### Added
 
 - Issue forms for bug reports, change proposals and maintenance tasks, and a
   pull request template, written so that a person or a coding agent can carry
   an issue out and a reviewer can check it
-  ([#178](https://github.com/plagor44-ux/pi-session-mcp/issues/178)).
+  ([#178](https://github.com/blackpenguin-labs/pi-session-mcp/issues/178)).
 
 ### Fixed
 
@@ -1528,46 +1528,46 @@ accepted again after the upgrade, as after every release.
   GHSA-xjj6-f33q-929c, GHSA-4w7w-5xrc-9h26, GHSA-2m5v-pch6-74hx,
   GHSA-qrxm-fqhp-jwvm, GHSA-9fm3-97px-rjf6, GHSA-55wc-3pg8-jfw6), so
   `npm audit` still reports it
-  ([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+  ([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 - Writer reconciliation reports a kept writer that fails, for example with
   a missing wrapper after a crash during provisioning, on that writer's
   target with its own code (`writer_state_invalid`) and still reconciles the
   other writers. Only failures of shared setup state (configuration,
   ownership) end the whole step with `writer_reconcile_failed`
-  ([#180](https://github.com/plagor44-ux/pi-session-mcp/issues/180)).
+  ([#180](https://github.com/blackpenguin-labs/pi-session-mcp/issues/180)).
 - Wake hook: reclaiming a stale waiter lock is serialized by an exclusive
   `<lock>.reclaim` guard, and the lock is judged again while holding it. Two
   waiters that both saw the same stale lock can no longer both take the turn
   and send a duplicate wake reminder
-  ([#179](https://github.com/plagor44-ux/pi-session-mcp/issues/179)).
+  ([#179](https://github.com/blackpenguin-labs/pi-session-mcp/issues/179)).
 - Read-only confinement protects Pi's agent directory (`~/.pi/agent`, or
   `PI_CODING_AGENT_DIR`) and, for a symlinked configuration file, its target's
   directory: a skill directory that equals or contains either contributes only
   the skill file as a read root. Before, a skill file placed directly in the
   agent directory made `auth.json` readable. The real file of a symlinked skill
   file is now a read root too, so the model can read a skill it was given
-  ([#177](https://github.com/plagor44-ux/pi-session-mcp/issues/177)).
+  ([#177](https://github.com/blackpenguin-labs/pi-session-mcp/issues/177)).
 - Setup provisions a writer added without `--base` (for example by raising
   `--writers`) on the workspace's recorded default base, as finish and recreate
   already did. Before, it landed on `origin/HEAD` and default starts never
   leased it. A recorded base that is the repository default still provisions
-  from `origin/HEAD` ([#176](https://github.com/plagor44-ux/pi-session-mcp/issues/176)).
+  from `origin/HEAD` ([#176](https://github.com/blackpenguin-labs/pi-session-mcp/issues/176)).
 
 ## 0.13.0 — 2026-10-28
 
 Minor release under ADR 0003 for
 [ADR 0013](docs/adr/0013-hardened-read-only-profiles.md)
-([#169](https://github.com/plagor44-ux/pi-session-mcp/issues/169)): hardened
+([#169](https://github.com/blackpenguin-labs/pi-session-mcp/issues/169)): hardened
 read-only profiles. The MCP contract changes: read-only tools are confined to
 the workspace and the selected skills' directories, profiles gain the optional
 `shell` field, capabilities report `shell`, and `pi_session_start` has the new
 error code `sandbox_unavailable`. It also ships the writer settings changes of
-[#162](https://github.com/plagor44-ux/pi-session-mcp/issues/162),
-[#163](https://github.com/plagor44-ux/pi-session-mcp/issues/163),
-[#165](https://github.com/plagor44-ux/pi-session-mcp/issues/165) and
-[#166](https://github.com/plagor44-ux/pi-session-mcp/issues/166). `npm audit`
+[#162](https://github.com/blackpenguin-labs/pi-session-mcp/issues/162),
+[#163](https://github.com/blackpenguin-labs/pi-session-mcp/issues/163),
+[#165](https://github.com/blackpenguin-labs/pi-session-mcp/issues/165) and
+[#166](https://github.com/blackpenguin-labs/pi-session-mcp/issues/166). `npm audit`
 still reports `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest SDK release
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 Upgrading follows [Installation](docs/installation.md#upgrade); writers must be
 accepted again after the upgrade, as after every release.
@@ -1581,7 +1581,7 @@ accepted again after the upgrade, as after every release.
   the allowed read roots`. Read-only workers that read files outside the
   workspace, Pi credentials included, can no longer do so. Coding profiles are
   unchanged ([ADR 0013](docs/adr/0013-hardened-read-only-profiles.md),
-  [#169](https://github.com/plagor44-ux/pi-session-mcp/issues/169)).
+  [#169](https://github.com/blackpenguin-labs/pi-session-mcp/issues/169)).
 
 ### Added
 
@@ -1599,23 +1599,23 @@ accepted again after the upgrade, as after every release.
   start request. A skill directory that equals or contains the operator's home,
   the configuration directory or `~/.pi` is no longer a read root, only its
   skill file is
-  ([#169](https://github.com/plagor44-ux/pi-session-mcp/issues/169)).
+  ([#169](https://github.com/blackpenguin-labs/pi-session-mcp/issues/169)).
 
 - Optional container resource settings `--cpus`, `--cpu-shares` and `--memory`,
   with host cgroup-controller preflight and fenced in-place writer updates
   without reprovisioning. A later mode request that omits a limit keeps it;
   `none` removes it
-  ([#166](https://github.com/plagor44-ux/pi-session-mcp/issues/166)).
+  ([#166](https://github.com/blackpenguin-labs/pi-session-mcp/issues/166)).
 
 - `--cache npm` mounts a private per-writer npm cache at `/pi/npm` with
   `npm_config_cache=/pi/npm/cache`, retained across reset, finish and recreate
   and removed with the writer
-  ([#165](https://github.com/plagor44-ux/pi-session-mcp/issues/165)).
+  ([#165](https://github.com/blackpenguin-labs/pi-session-mcp/issues/165)).
 
 - Opt-in container setting `--clean all` removes ignored files from writer
   clones on reset and finish while preserving the default dependency-cache
   behavior and per-writer caches outside the clone
-  ([#162](https://github.com/plagor44-ux/pi-session-mcp/issues/162)).
+  ([#162](https://github.com/blackpenguin-labs/pi-session-mcp/issues/162)).
 
 ### Fixed
 
@@ -1625,15 +1625,15 @@ accepted again after the upgrade, as after every release.
   unchanged and no kept writer is changed (a surplus writer of a smaller count
   may already have been fenced), so the recorded mode never drifts from
   what the writers run
-  ([#163](https://github.com/plagor44-ux/pi-session-mcp/issues/163)).
+  ([#163](https://github.com/blackpenguin-labs/pi-session-mcp/issues/163)).
 
 ## 0.12.1 — 2026-10-28
 
 Patch release for
-[#160](https://github.com/plagor44-ux/pi-session-mcp/issues/160). The MCP
+[#160](https://github.com/blackpenguin-labs/pi-session-mcp/issues/160). The MCP
 contract is unchanged. `npm audit` still reports `undici` 8.10.2, pinned by Pi
 SDK 1.4.0, the latest SDK release
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 - Fixed: `setup --verify` of a client target failed with `mcp_failed` on every
   installation with a `container` workspace. The verifier did not accept the
@@ -1642,7 +1642,7 @@ SDK 1.4.0, the latest SDK release
   workspaces, with `writers` from 1 to 16 and `defaultBase` `null` or a short
   branch name, and still rejects them on every other mode. A new test verifies
   the real server with container workspaces, which Level 2 does not configure
-  ([#160](https://github.com/plagor44-ux/pi-session-mcp/issues/160)).
+  ([#160](https://github.com/blackpenguin-labs/pi-session-mcp/issues/160)).
 - Changed: the upgrade runbook names the reset after migration. Migration keeps
   each clone, so writers migrated from an older release lack the commit
   identity until they are reset or finished.
@@ -1653,15 +1653,15 @@ SDK 1.4.0, the latest SDK release
 
 Minor release under ADR 0003 for
 [ADR 0012](docs/adr/0012-leased-writer-pool.md)
-([#157](https://github.com/plagor44-ux/pi-session-mcp/issues/157)): one host
+([#157](https://github.com/blackpenguin-labs/pi-session-mcp/issues/157)): one host
 registration codes in container workspaces through a leased writer pool. The
 MCP contract changes: `pi_session_start` gains an optional `base`, sessions and
 capabilities gain writer fields, and there are new error codes. It also ships
 the writer cache and identity changes of
-[#151](https://github.com/plagor44-ux/pi-session-mcp/issues/151) and
-[#154](https://github.com/plagor44-ux/pi-session-mcp/issues/154). `npm audit`
+[#151](https://github.com/blackpenguin-labs/pi-session-mcp/issues/151) and
+[#154](https://github.com/blackpenguin-labs/pi-session-mcp/issues/154). `npm audit`
 still reports `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest SDK release
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 Upgrading needs a one-time migration of every container repository; follow
 [Installation](docs/installation.md#upgrade). Writers must be accepted again
@@ -1706,12 +1706,12 @@ after the upgrade, as after every release.
   `workspace_base_unset` and `writer_off_default_base`.
 - Added: `--cache uv` mounts a private per-writer cache at `/pi/uv` with
   `UV_CACHE_DIR=/pi/uv/cache` and `npm_config_cache=/pi/uv/npm`
-  ([#151](https://github.com/plagor44-ux/pi-session-mcp/issues/151)).
+  ([#151](https://github.com/blackpenguin-labs/pi-session-mcp/issues/151)).
 - Added: writer clones get the operator checkout's commit identity when both
   values are valid, and Doctor warns with `writer_git_identity_missing`
   otherwise. `--tags reachable` bundles the tags reachable from the base
   commit; the default stays `none`
-  ([#154](https://github.com/plagor44-ux/pi-session-mcp/issues/154)).
+  ([#154](https://github.com/blackpenguin-labs/pi-session-mcp/issues/154)).
 - Changed: the wake hook matches only `mcp__pi-session-mcp__*` and reads the
   host spool, which now also carries relayed container turns. Migrated writers
   get no spool mount; a writer that is not yet migrated keeps it.
@@ -1727,18 +1727,18 @@ from 0.11.8.
 
 ## 0.11.8 — 2026-10-26
 
-Patch release for [#148](https://github.com/plagor44-ux/pi-session-mcp/issues/148):
+Patch release for [#148](https://github.com/blackpenguin-labs/pi-session-mcp/issues/148):
 installations with two or more container repositories could not complete an
 upgrade. It also carries the fixes of 0.11.7, which such installations could
 not install. The MCP contract is unchanged. `npm audit` still reports
 `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest SDK release
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 - Fixed: after an upgrade, the repository step of one container repository no
   longer fails with `doctor_failed` because the writers of another container
   repository are still `writer_not_ready`. With two or more container
   repositories no repository step could pass, and the client targets stayed
-  unregistered ([#148](https://github.com/plagor44-ux/pi-session-mcp/issues/148)).
+  unregistered ([#148](https://github.com/blackpenguin-labs/pi-session-mcp/issues/148)).
   Every release before this one has the gap; it shows once two or more
   repositories use container mode. Upgrade such an installation straight to
   this release.
@@ -1746,11 +1746,11 @@ not install. The MCP contract is unchanged. `npm audit` still reports
 ## 0.11.7 — 2026-10-26
 
 Patch release for Sprint 11
-([#141](https://github.com/plagor44-ux/pi-session-mcp/issues/141),
-[#142](https://github.com/plagor44-ux/pi-session-mcp/issues/142)) and the
+([#141](https://github.com/blackpenguin-labs/pi-session-mcp/issues/141),
+[#142](https://github.com/blackpenguin-labs/pi-session-mcp/issues/142)) and the
 controller skill's review stage. The MCP contract is unchanged. `npm audit`
 still reports `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest SDK release
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)). Writers
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)). Writers
 must be accepted again after the upgrade, as after every release.
 
 - Fixed: Doctor reports `container_profile_refused` for selected coding profiles that container writer provisioning would reject, and reports unreadable configuration without blaming individual profiles (#141).
@@ -1759,7 +1759,7 @@ must be accepted again after the upgrade, as after every release.
   documented `ModelRuntime` on the host's locked credential store, before the
   SDK inside the writer opens its own five-minute pre-expiry window, in which
   writer turns could fail; not yet confirmed by a live turn
-  ([#142](https://github.com/plagor44-ux/pi-session-mcp/issues/142)).
+  ([#142](https://github.com/blackpenguin-labs/pi-session-mcp/issues/142)).
   Several OAuth providers are refreshed in parallel under one 20 s bound.
 - Fixed: the setup Doctor gate counts `container_profile_refused` for the
   repository's own profile as the repository's own finding, so collect, finish
@@ -1771,13 +1771,13 @@ must be accepted again after the upgrade, as after every release.
 ## 0.11.6 — 2026-10-26
 
 Patch release for the Sprint 9 close-out
-([#134](https://github.com/plagor44-ux/pi-session-mcp/issues/134),
-[#135](https://github.com/plagor44-ux/pi-session-mcp/issues/135),
-[#136](https://github.com/plagor44-ux/pi-session-mcp/issues/136),
-[#137](https://github.com/plagor44-ux/pi-session-mcp/issues/137)) and the
+([#134](https://github.com/blackpenguin-labs/pi-session-mcp/issues/134),
+[#135](https://github.com/blackpenguin-labs/pi-session-mcp/issues/135),
+[#136](https://github.com/blackpenguin-labs/pi-session-mcp/issues/136),
+[#137](https://github.com/blackpenguin-labs/pi-session-mcp/issues/137)) and the
 Sprint 10 skill changes. The MCP contract is unchanged. `npm audit` still
 reports `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest SDK release
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 - Fixed: `setup --writer <name> --reset`, `--finish` and `--recreate` rewrite
   the writer's projected credentials, so a running writer server could fail
@@ -1785,21 +1785,21 @@ reports `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest SDK release
   reconnected it. After an applied, successful reset, finish or recreate, setup
   now reports `writer_reconnect_required`, and the orchestration skill and
   `docs/isolation-setup.md` name the reconnect
-  ([#136](https://github.com/plagor44-ux/pi-session-mcp/issues/136)).
+  ([#136](https://github.com/blackpenguin-labs/pi-session-mcp/issues/136)).
 - Added: Doctor warns with `extension_unpinned` when an extension that an
   execution profile pins as `npm:<name>@<version>` is listed in Pi's agent
   `settings.json` without a version, as a string or as an object's `source`.
   Pi can update such a package by itself, which then fails Doctor with
   `extension_version_mismatch`. Missing or unreadable settings are ignored, and
   Doctor loads the Pi SDK only for this check
-  ([#137](https://github.com/plagor44-ux/pi-session-mcp/issues/137)).
+  ([#137](https://github.com/blackpenguin-labs/pi-session-mcp/issues/137)).
 - Changed: when the Doctor gate blocks `setup --repo <alias> --mode container
   ... --apply` or a mutating `--writer` operation, setup reports one failed
   finding per blocking check next to `doctor_failed`, with the Doctor check id
   as its code and the profile or workspace alias of its subject. The gate's
   tolerance is unchanged: an error in a profile that the repository does not
   select still blocks
-  ([#137](https://github.com/plagor44-ux/pi-session-mcp/issues/137)).
+  ([#137](https://github.com/blackpenguin-labs/pi-session-mcp/issues/137)).
 - Changed: the shipped skills carry a report contract. The orchestration skill
   asks workers for a first line `STATUS:` with `DONE`, `DONE_WITH_CONCERNS`,
   `NEEDS_CONTEXT` or `BLOCKED`, checks the report format before verifying,
@@ -1822,7 +1822,7 @@ reports `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest SDK release
   run runs the same check, so it now asks Podman too. Key order in the profile
   objects does not count as a change, and an explicit `events.delivery` of
   `"off"` counts the same as no `events` field
-  ([#134](https://github.com/plagor44-ux/pi-session-mcp/issues/134)).
+  ([#134](https://github.com/blackpenguin-labs/pi-session-mcp/issues/134)).
 
 - Fixed: a coding profile for a container repository could select a `builtin:`
   skill that the writer cannot resolve the same way as the host. Operator
@@ -1834,7 +1834,7 @@ reports `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest SDK release
   existing writer reconcile reports the same code and leaves the writer as it
   is, so after an upgrade it stays `writer_not_ready` until the profile changes,
   the override is removed, or the writer is removed and provisioned again
-  ([#135](https://github.com/plagor44-ux/pi-session-mcp/issues/135)).
+  ([#135](https://github.com/blackpenguin-labs/pi-session-mcp/issues/135)).
 - Development: a provider-free `claude plugin eval` suite for the
   orchestration skill under `eval/controller-skill/`, and a probe showing that
   worker sessions keep Pi's default system prompt
@@ -1843,11 +1843,11 @@ reports `undici` 8.10.2, pinned by Pi SDK 1.4.0, the latest SDK release
 ## 0.11.5 — 2026-10-25
 
 Patch release for the Sprint 8 upgrade defects
-[#130](https://github.com/plagor44-ux/pi-session-mcp/issues/130) and
-[#131](https://github.com/plagor44-ux/pi-session-mcp/issues/131), found when
+[#130](https://github.com/blackpenguin-labs/pi-session-mcp/issues/130) and
+[#131](https://github.com/blackpenguin-labs/pi-session-mcp/issues/131), found when
 the pilot writers were upgraded to 0.11.4. `npm audit` still reports `undici`
 8.10.2, pinned by Pi SDK 1.4.0
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)).
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)).
 
 - Fixed: after a package upgrade, `setup --repo <alias> ... --apply` reported
   `writer_registered` for container writers but did not accept them again, so
@@ -1860,7 +1860,7 @@ the pilot writers were upgraded to 0.11.4. `npm audit` still reports `undici`
   Podman cannot be asked or fails, a ready writer is left as it is and setup
   reports `podman_unavailable`. `docs/installation.md#upgrade` describes the
   order for operators with container writers
-  ([#130](https://github.com/plagor44-ux/pi-session-mcp/issues/130)).
+  ([#130](https://github.com/blackpenguin-labs/pi-session-mcp/issues/130)).
 - Fixed: writer acceptance failed with `acceptance_harness_failed`
   (`digests.preexisting_changed`) when a selected host OAuth token was expired
   or about to expire, because the writer launch inside the harness refreshed it
@@ -1868,16 +1868,16 @@ the pilot writers were upgraded to 0.11.4. `npm audit` still reports `undici`
   `PI_WRITER_NO_CREDENTIAL_REFRESH=1`, as direct verify does; acceptance makes
   no provider request. `acceptance-failure.json` also records the ids of the
   changed digest groups (`changedDigestGroups`), without digests or paths
-  ([#131](https://github.com/plagor44-ux/pi-session-mcp/issues/131)).
+  ([#131](https://github.com/blackpenguin-labs/pi-session-mcp/issues/131)).
 
 ## 0.11.4 — 2026-10-25
 
 Patch release for the Sprint 8 pilot defects
-[#125](https://github.com/plagor44-ux/pi-session-mcp/issues/125),
-[#126](https://github.com/plagor44-ux/pi-session-mcp/issues/126) and
-[#127](https://github.com/plagor44-ux/pi-session-mcp/issues/127). `npm audit`
+[#125](https://github.com/blackpenguin-labs/pi-session-mcp/issues/125),
+[#126](https://github.com/blackpenguin-labs/pi-session-mcp/issues/126) and
+[#127](https://github.com/blackpenguin-labs/pi-session-mcp/issues/127). `npm audit`
 still reports `undici` 8.10.2, pinned by Pi SDK 1.4.0
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)); this
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)); this
 release ships with that finding by maintainer decision.
 
 - Fixed: `setup --verify` and `setup --writer <name> --verify` killed the
@@ -1888,7 +1888,7 @@ release ships with that finding by maintainer decision.
   Both launchers now wait for the server to exit for up to 2 s before SIGKILL,
   and the verifier allows up to 5 s (`min(timeout, 5 s)`, after the MCP
   exchange ends) for stopping the server. A server that exits sooner is not waited for
-  ([#125](https://github.com/plagor44-ux/pi-session-mcp/issues/125)). Also
+  ([#125](https://github.com/blackpenguin-labs/pi-session-mcp/issues/125)). Also
   gave the multi-session acceptance test's temporary-root cleanup an explicit
   120 s hook timeout, which it exceeded on macOS CI, and the bulk spool-cleanup
   test a 60 s timeout. No MCP contract change.
@@ -1898,9 +1898,9 @@ release ships with that finding by maintainer decision.
   was created at its first launch, which is the acceptance harness's own
   launch, so the harness saw a new entry in the writer root. Provisioning now
   creates the directory (0700) when delivery is on. This is the cause behind
-  [#121](https://github.com/plagor44-ux/pi-session-mcp/issues/121); writers
+  [#121](https://github.com/blackpenguin-labs/pi-session-mcp/issues/121); writers
   provisioned by an earlier release keep needing one repeated `--apply`
-  ([#126](https://github.com/plagor44-ux/pi-session-mcp/issues/126)).
+  ([#126](https://github.com/blackpenguin-labs/pi-session-mcp/issues/126)).
 - Fixed: with Claude Code 2.1.310, setup reported `client_unsupported` for the
   second and every further writer of a repository, because `claude mcp get`
   now appends `Did you mean "<name>"? Run \`claude mcp list\` to see all.` to
@@ -1910,14 +1910,14 @@ release ships with that finding by maintainer decision.
   any quoted suggestion of up to 256 characters without quotes or line breaks
   (Claude also suggests plugin servers and connectors); any other text stays
   unsupported. Added the Claude Code 2.1.310 client contract fixture
-  ([#127](https://github.com/plagor44-ux/pi-session-mcp/issues/127)).
+  ([#127](https://github.com/blackpenguin-labs/pi-session-mcp/issues/127)).
 
 ## 0.11.3 — 2026-10-25
 
-Patch release for [#118](https://github.com/plagor44-ux/pi-session-mcp/issues/118) and
-[#121](https://github.com/plagor44-ux/pi-session-mcp/issues/121). `npm audit`
+Patch release for [#118](https://github.com/blackpenguin-labs/pi-session-mcp/issues/118) and
+[#121](https://github.com/blackpenguin-labs/pi-session-mcp/issues/121). `npm audit`
 still reports `undici` 8.10.2, pinned by Pi SDK 1.4.0
-([#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)); this
+([#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)); this
 release ships with that finding by maintainer decision.
 
 - Fixed: a failed writer acceptance ended as one undiagnosable
@@ -1927,14 +1927,14 @@ release ships with that finding by maintainer decision.
   writes a path-free `acceptance-failure.json` into the writer's state
   directory, removed by the next successful acceptance. The setup report codes
   changed; `writer_acceptance_failed` remains only for unexpected errors
-  ([#121](https://github.com/plagor44-ux/pi-session-mcp/issues/121)). No MCP
+  ([#121](https://github.com/blackpenguin-labs/pi-session-mcp/issues/121)). No MCP
   contract change.
 - Fixed: on Linux the setup fence's process table counted a zombie
   thread-group leader as gone while other threads of its process still ran and
   held its file descriptors, including the setup lock. A zombie group member
   now counts as gone only when `/proc/<pid>/stat` reports one thread; more
   threads count as alive, and an unreadable thread count keeps the fence
-  ([#118](https://github.com/plagor44-ux/pi-session-mcp/issues/118)). The
+  ([#118](https://github.com/blackpenguin-labs/pi-session-mcp/issues/118)). The
   handling of processes that exit during a scan (#109) and the macOS path are
   unchanged. No MCP contract change.
 - Security: `zod` 4.6.5 → 4.6.7 (direct pin, production install path;
@@ -1948,18 +1948,18 @@ release ships with that finding by maintainer decision.
   `~/.pi/agent/mcp.json`, the built-in `mcp` extension) is never loaded in
   embedded sessions. A server registered with it is invisible to workers and
   must be granted through `mcpServers`
-  ([#115](https://github.com/plagor44-ux/pi-session-mcp/issues/115)). A new
+  ([#115](https://github.com/blackpenguin-labs/pi-session-mcp/issues/115)). A new
   SDK contract test makes sure that no `mcp.json` starts a server in a session.
 
 ## 0.11.2 — 2026-10-22
 
-Patch release for [#109](https://github.com/plagor44-ux/pi-session-mcp/issues/109) and
-[#117](https://github.com/plagor44-ux/pi-session-mcp/issues/117).
+Patch release for [#109](https://github.com/blackpenguin-labs/pi-session-mcp/issues/109) and
+[#117](https://github.com/blackpenguin-labs/pi-session-mcp/issues/117).
 
 - Changed: Pi SDK `@earendil-works/pi-coding-agent` 1.4.0, together with its
   family packages `pi-ai`, `pi-mcp`, `pi-tui`, `pi-codemode`, `pi-agent-core`
   and `pi-telemetry`, all exactly pinned at 1.4.0
-  ([#117](https://github.com/plagor44-ux/pi-session-mcp/issues/117)). No MCP
+  ([#117](https://github.com/blackpenguin-labs/pi-session-mcp/issues/117)). No MCP
   contract change. The SDK's reserved MCP tool names and stop reasons are
   unchanged. Upstream changes that operators may notice:
   - The `grep` tool runs `rg --no-config` and ignores `RIPGREP_CONFIG_PATH`.
@@ -1974,7 +1974,7 @@ Patch release for [#109](https://github.com/plagor44-ux/pi-session-mcp/issues/10
     more transient gateway errors.
 - Fixed: on Linux, a mutating `setup` run could fail at random with
   `ownership_lock_unavailable` while other processes exited
-  ([#109](https://github.com/plagor44-ux/pi-session-mcp/issues/109)). The
+  ([#109](https://github.com/blackpenguin-labs/pi-session-mcp/issues/109)). The
   process-table scan behind the setup fence treated a process that vanished
   during the scan as indeterminate. Listing `/proc` with file types made Node
   `lstat` an entry whose type procfs did not report, which happens for a
@@ -1989,7 +1989,7 @@ Patch release for [#109](https://github.com/plagor44-ux/pi-session-mcp/issues/10
 
 ## 0.11.1 — 2026-10-22
 
-Patch release for [#113](https://github.com/plagor44-ux/pi-session-mcp/issues/113).
+Patch release for [#113](https://github.com/blackpenguin-labs/pi-session-mcp/issues/113).
 
 - Fixed: with `events.delivery: "spool"`, 0.11.0 refused to start
   (`event_spool_unavailable`) when the server's environment had neither

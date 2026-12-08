@@ -2,7 +2,7 @@
 
 Date: 2026-10-13. Base: main `0aae6390c539e1d70138f1efaf297e6193a2b497` (the
 merge of Sprint 2). Tracking:
-[#72](https://github.com/plagor44-ux/pi-session-mcp/issues/72).
+[#72](https://github.com/blackpenguin-labs/pi-session-mcp/issues/72).
 Planning sources: the [roadmap](../roadmap.md) and the
 [post-0.8.1 audit](../reviews/2026-10-13-post-0.8.1-audit.md), whose
 [Sprint 4 section](../reviews/2026-10-13-post-0.8.1-audit.md#sprint-4-decide-the-next-investment-from-usage)
@@ -85,7 +85,7 @@ Definition
 npm publication has no provenance attestation. Deliverable: consider Trusted
 Publishing or provenance as a separate supply-chain decision if external use
 makes it relevant; not a blocker for bounded local dogfooding.
-[#3](https://github.com/plagor44-ux/pi-session-mcp/issues/3) deferred
+[#3](https://github.com/blackpenguin-labs/pi-session-mcp/issues/3) deferred
 "provenance and trusted publishing from GitHub Actions" when the package was
 first published.
 
@@ -182,8 +182,8 @@ Facts:
   a signal.
 - On `main` since Sprints 1 and 2, not yet in a published release, recovery
   retains an unprovable intermediate
-  ([#59](https://github.com/plagor44-ux/pi-session-mcp/issues/59)) and the
-  dry-run predicts it ([#60](https://github.com/plagor44-ux/pi-session-mcp/issues/60)).
+  ([#59](https://github.com/blackpenguin-labs/pi-session-mcp/issues/59)) and the
+  dry-run predicts it ([#60](https://github.com/blackpenguin-labs/pi-session-mcp/issues/60)).
   A real interruption that leaves an unprovable intermediate on a build that
   contains these changes would surface as `skill_recovery_retained`; the
   published 0.8.1 still deletes a partial trash.
@@ -236,6 +236,6 @@ client, Pi session, provider or model:
 - Release notes of v0.6.4 to v0.8.1, `CHANGELOG.md`, the Git history,
   [Releasing](../releasing.md), [Acceptance](../acceptance.md), the Sprint 1
   and Sprint 2 files, the audit and
-  [#3](https://github.com/plagor44-ux/pi-session-mcp/issues/3).
+  [#3](https://github.com/blackpenguin-labs/pi-session-mcp/issues/3).
 - npm documentation on trusted publishing, staged publishing and provenance,
   read through a documentation index on 2026-10-13.

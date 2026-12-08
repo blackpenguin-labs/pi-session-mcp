@@ -138,7 +138,7 @@ Target A, `v0.20.0`:
   inside the running intervals of both neighbours. The review turn ran for
   14.4 seconds, and Codex started the two coding turns 9.8 seconds after it.
   The scenario was not repeated. Claude Code failed the same criterion on an
-  earlier release ([#74](https://github.com/plagor44-ux/pi-session-mcp/issues/74))
+  earlier release ([#74](https://github.com/blackpenguin-labs/pi-session-mcp/issues/74))
   and passed it here on both targets.
 
 `pi_turn_get` calls per run: 4, 5 and 6 for Claude Code on target B; 3, 6 and

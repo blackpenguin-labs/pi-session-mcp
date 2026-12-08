@@ -36,7 +36,7 @@ On the candidate checkout: `npm ci`, `npm run typecheck`, `npm run build:cli`,
 all exit 0.
 
 **`npm audit` fails:** 1 high (`undici` 8.10.2, pinned exactly by Pi SDK
-1.4.0, [#120](https://github.com/plagor44-ux/pi-session-mcp/issues/120)) and 1
+1.4.0, [#120](https://github.com/blackpenguin-labs/pi-session-mcp/issues/120)) and 1
 moderate (the SDK package as its dependent). The same run on the earlier
 candidate `e80679e` also reported `zod` (high) and `fast-uri` (moderate); this
 sprint patched those. Level 1 is therefore not green.
@@ -152,7 +152,7 @@ removed).
 The first acceptance failure could not be diagnosed: setup keeps only the
 code and removes the harness report. The harness, run by hand with the same
 arguments, passed twice. Tracked as
-[#121](https://github.com/plagor44-ux/pi-session-mcp/issues/121).
+[#121](https://github.com/blackpenguin-labs/pi-session-mcp/issues/121).
 
 Boundary checks, provider-free, with `podman inspect` and `podman exec` in a
 container started through the writer's own wrapper:

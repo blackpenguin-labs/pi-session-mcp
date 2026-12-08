@@ -19,20 +19,20 @@ it here would change the archive that it describes. The summary is in the
 
 - `b8d5835` is the version commit `chore(release): 0.23.1` of the branch
   `chore/release-0.23.1`, on top of `main` at `219d0d4` (merge of
-  [#320](https://github.com/plagor44-ux/pi-session-mcp/pull/320)). The commits
+  [#320](https://github.com/blackpenguin-labs/pi-session-mcp/pull/320)). The commits
   after it change only this record, the acceptance record and the README
   status text.
 - Level 1 and the working-tree Level 2 ran on the working tree that became that
   commit, before it was committed; the content is the same. The packed-tarball
   runs ran on the commit itself.
 - Since `v0.23.0`, `main` gained two merged pull requests:
-  [#316](https://github.com/plagor44-ux/pi-session-mcp/pull/316) (documentation
+  [#316](https://github.com/blackpenguin-labs/pi-session-mcp/pull/316) (documentation
   only: the writer image guides, the README section "Recommended setup for
   coding agents" and the post-release records of `0.22.2` and `0.23.0`) and
-  [#320](https://github.com/plagor44-ux/pi-session-mcp/pull/320) (issues
-  [#317](https://github.com/plagor44-ux/pi-session-mcp/issues/317),
-  [#318](https://github.com/plagor44-ux/pi-session-mcp/issues/318) and
-  [#319](https://github.com/plagor44-ux/pi-session-mcp/issues/319)).
+  [#320](https://github.com/blackpenguin-labs/pi-session-mcp/pull/320) (issues
+  [#317](https://github.com/blackpenguin-labs/pi-session-mcp/issues/317),
+  [#318](https://github.com/blackpenguin-labs/pi-session-mcp/issues/318) and
+  [#319](https://github.com/blackpenguin-labs/pi-session-mcp/issues/319)).
 - `git diff --stat v0.23.0 HEAD` changes nine files under `src/` (the guided
   setup, `setup-cli.ts`, `setup-result.ts`, `setup-writers.ts` and
   `writer-lifecycle.ts`), eight files under `test/`, one file under `skills/`
@@ -78,7 +78,7 @@ uses. The checkout held only the version changes after the runs, and
   cause is a race in the test's own `isAlive` helper, which can report a
   process that it has seen dead as alive again. That is a hypothesis; nothing
   has been fixed. It is tracked in
-  [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322). An earlier
+  [#322](https://github.com/blackpenguin-labs/pi-session-mcp/issues/322). An earlier
   version of this record called the failure a timeout after 30 polls and the
   test timing-sensitive under load; both statements are withdrawn. The record
   keeps the failure because the first run was red. This paragraph states what
@@ -87,7 +87,7 @@ uses. The checkout held only the version changes after the runs, and
   new parent reaps it, and when the reap fell between the helper's signal
   check and its read of `/proc/<pid>/stat`, the failed read counted as alive.
   The failure of the test itself was not reproduced; see
-  [#322](https://github.com/plagor44-ux/pi-session-mcp/issues/322).
+  [#322](https://github.com/blackpenguin-labs/pi-session-mcp/issues/322).
 - Doctor's exit status `2` is the one that the records of `0.22.2` and
   `0.23.0` report for a run without a configuration.
 - The full run includes `test/writer-lifecycle.podman.test.ts` and

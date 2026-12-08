@@ -2,7 +2,7 @@
 
 Date: 2026-10-29. Status: approved by the operator on 2026-10-29, including
 the designer's calls listed under "Designer's calls after the builder check".
-Tracking: [#139](https://github.com/plagor44-ux/pi-session-mcp/issues/139).
+Tracking: [#139](https://github.com/blackpenguin-labs/pi-session-mcp/issues/139).
 
 ## Intent
 

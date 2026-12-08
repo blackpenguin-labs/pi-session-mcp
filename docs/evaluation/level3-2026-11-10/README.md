@@ -174,7 +174,7 @@ The cycle passed the gate for the commit `93980d9`.
 
 Level 2 (setup acceptance) for this commit, a release or an installed
 package, the provider store with a stored key
-([#278](https://github.com/plagor44-ux/pi-session-mcp/issues/278)),
+([#278](https://github.com/blackpenguin-labs/pi-session-mcp/issues/278)),
 interactive approval dialogs, external MCP grants, client restart or resume,
 container writers (no workspace of this cycle was a container workspace), the
 Claude Code wake (delivery was off; a

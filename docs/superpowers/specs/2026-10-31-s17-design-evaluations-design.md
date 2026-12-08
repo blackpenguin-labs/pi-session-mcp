@@ -1,10 +1,10 @@
 # Sprint 17: four design and evaluation issues — design
 
 Date: 2026-10-31. Status: approved by the operator on 2026-10-31, including the designer's calls listed under "Decisions after the builder check".
-Tracking: [#213](https://github.com/plagor44-ux/pi-session-mcp/issues/213),
-[#212](https://github.com/plagor44-ux/pi-session-mcp/issues/212),
-[#210](https://github.com/plagor44-ux/pi-session-mcp/issues/210),
-[#214](https://github.com/plagor44-ux/pi-session-mcp/issues/214).
+Tracking: [#213](https://github.com/blackpenguin-labs/pi-session-mcp/issues/213),
+[#212](https://github.com/blackpenguin-labs/pi-session-mcp/issues/212),
+[#210](https://github.com/blackpenguin-labs/pi-session-mcp/issues/210),
+[#214](https://github.com/blackpenguin-labs/pi-session-mcp/issues/214).
 Planning basis: main `41ae199` (PR #219 merged), published 0.14.3.
 
 ## Intent

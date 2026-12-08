@@ -8,7 +8,7 @@ Entry: the maintainer's work order of 2026-11-02.
 - Accept the published 0.16.1 (Pi SDK 1.5.0) independently: source and
   dependency checks, the published package, Level 2, one Level 3 cycle, a
   live turn deadline and a live recovery export.
-- [#243](https://github.com/plagor44-ux/pi-session-mcp/issues/243): let
+- [#243](https://github.com/blackpenguin-labs/pi-session-mcp/issues/243): let
   read-only reviewers with the sandboxed shell run offline Go tests against a
   read-only module cache, under a proposed ADR, without a release.
 

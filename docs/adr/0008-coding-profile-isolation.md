@@ -7,7 +7,7 @@ below passed on 2026-10-18 for one writer of this repository
 ([evidence](../evaluation/isolation-acceptance-2026-10-18/README.md)); the interim
 rules end on Linux for coding work that runs through an accepted wrapped
 registration. Issue
-[#79](https://github.com/plagor44-ux/pi-session-mcp/issues/79). Follows the
+[#79](https://github.com/blackpenguin-labs/pi-session-mcp/issues/79). Follows the
 fired isolation trigger of [ADR 0003](0003-post-mvp-maintenance.md#revisit-triggers)
 and the [Sprint 4 decision](../sprints/2026-10-15-s4-decision.md).
 
@@ -199,7 +199,7 @@ Follow-ups, each with its own issue:
 - The installation guide documents the wrapped registration.
 - First, because linked worktrees are in use today: an offline Doctor
   advisory when a workspace alias is a linked Git worktree while a coding
-  profile exists ([#81](https://github.com/plagor44-ux/pi-session-mcp/issues/81)).
+  profile exists ([#81](https://github.com/blackpenguin-labs/pi-session-mcp/issues/81)).
   Implemented in Sprint 5 as the warning `workspace_gitfile`, which detects a
   possible linked worktree from a `.git` gitfile without following it; not yet
   released. Refusing coding sessions on such an alias would add a public

@@ -28,7 +28,7 @@ let s = ""; process.stdin.on("data", c => s += c); process.stdin.on("end", () =>
   exit 1
 fi
 if [ -n "$INSTALLED" ] && [ "$INSTALLED" != "$VERSION" ]; then
-  echo "upgrade_required: see https://github.com/plagor44-ux/pi-session-mcp/blob/main/docs/installation.md#upgrade" >&2
+  echo "upgrade_required: see https://github.com/blackpenguin-labs/pi-session-mcp/blob/main/docs/installation.md#upgrade" >&2
   exit 1
 fi
 if [ -z "$INSTALLED" ]; then

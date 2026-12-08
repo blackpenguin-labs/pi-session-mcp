@@ -418,7 +418,7 @@ version changed in 0.14.2 and again for #257), so collect such a writer again
 before a destructive operation.
 
 Index flags the worker sets (`assume-unchanged`, `skip-worktree`) never hide
-edits from inspect and collect ([#231](https://github.com/plagor44-ux/pi-session-mcp/issues/231),
+edits from inspect and collect ([#231](https://github.com/blackpenguin-labs/pi-session-mcp/issues/231),
 same class as #193 and #228). Both scripts work on a copy of the index: they
 clear `assume-unchanged` on every entry and `skip-worktree` on every entry whose
 path exists in the worktree, and they ignore a sparse-checkout setting of the
