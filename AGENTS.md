@@ -1,5 +1,8 @@
 # Project rules
 
+Repository: pi-session-mcp. A local stdio MCP server that runs Pi coding-agent sessions
+for MCP clients (TypeScript, Node.js, ESM).
+
 ## Commands
 
 - Install: `npm ci`. Type check: `npm run typecheck`. Build: `npm run build`.
@@ -120,6 +123,23 @@
   installing. Client prompts never dispatch extension commands, and stdout stays
   reserved for MCP frames through the stdout guard. Extensions may persist their
   own state; Pi Session MCP itself keeps sessions in memory. Its only persistent session record is the opt-in session history (ADR 0019); the opt-in provider store (ADR 0021) persists credential sources, API keys and provider definitions, never session content.
+
+## Agents and assignment
+
+This file is the one rule source for every supported coding agent: agy (Antigravity, Gemini),
+Codex, Claude Code, Pi and Mistral Vibe. Claude Code reads it through `CLAUDE.md`, Gemini tools
+through `GEMINI.md`; both only import this file and add no rule of their own. Codex, Pi, agy and
+Vibe also read `AGENTS.md` directly (agy and Vibe: verify per release).
+
+- Assignment follows the organization contract, `docs/agent-assignment.md` in
+  `blackpenguin-labs/.github`: an issue names the harness, the model (exact ID or
+  `harness default`), the effort (`low`, `medium`, `high`, `xhigh`; `max` only on the owner's
+  request) and the host. The `agent-labels` workflow mirrors harness, effort and host as labels;
+  the model stays a form field. The planning tool ("it's a Plan") carries the same four fields;
+  where the two disagree, the newer entry wins and the agent says so in its status comment.
+- A pull request names harness, model, effort and host of its author. A final review comes from
+  a different harness or model family, is read-only and names the reviewed commit.
+- A model or effort choice grants no permission and changes none of the rules in this file.
 
 ## Sensitive areas
 
