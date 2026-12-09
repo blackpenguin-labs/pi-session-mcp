@@ -62,7 +62,7 @@ function send(message: unknown): void {
 
 function exitWhenSafe(): void {
   clearInterval(parentWatch);
-  if (process.connected) process.disconnect();
+  if (process.connected) process.disconnect?.();
   process.exitCode = 0;
 }
 
@@ -163,7 +163,7 @@ function start(request: RunRequest): void {
 
 process.on("message", (value: unknown) => {
   const request = parseRequest(value);
-  if (!request) { shuttingDown = true; if (active) void terminateActive(); else { if (process.connected) process.disconnect(); process.exitCode = 64; } return; }
+  if (!request) { shuttingDown = true; if (active) void terminateActive(); else { if (process.connected) process.disconnect?.(); process.exitCode = 64; } return; }
   if (request.type === "run") { start(request); return; }
   if (request.type === "abort") { if (active?.id === request.id) void terminateActive(); return; }
   shuttingDown = true;
@@ -202,6 +202,6 @@ process.once("SIGTERM", () => { shuttingDown = true; if (active) void terminateA
 if (table && await table.readable()) send({ type: "ready" });
 else {
   clearInterval(parentWatch);
-  if (process.connected) process.disconnect();
+  if (process.connected) process.disconnect?.();
   process.exitCode = 69;
 }
