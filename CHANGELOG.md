@@ -14,6 +14,13 @@
 - Every workflow action is pinned to a full commit SHA with its tag in a
   comment, on the same major versions as before. Workflow, configuration and
   documentation only; no change to the package or the MCP tools.
+- The MCP SDK packages `@modelcontextprotocol/client` and
+  `@modelcontextprotocol/server` move from 2.3.1 to 2.4.0. Development
+  dependencies move too (`@types/node` 26.6.11, `typebox` 1.4.7, `vitest`
+  5.1.2, `@modelcontextprotocol/inspector` 2.17.0). With `@types/node` 26,
+  `process.disconnect` is optional, so the setup command guardian calls it
+  as `process.disconnect?.()`; it still only runs on a connected IPC
+  channel, so behaviour is unchanged.
 
 ## 0.23.2 — 2026-12-06
 
