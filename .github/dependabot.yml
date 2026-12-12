@@ -1,16 +1,15 @@
-# Weekly dependency checks. package.json pins every dependency exactly (AGENTS.md); Dependabot
+# Monthly dependency checks. package.json pins every dependency exactly (AGENTS.md); Dependabot
 # proposes the next exact version. The workflow actions are pinned to a full commit SHA with the
 # tag in a comment on the same line, which Dependabot updates together. Only the root manifest is
 # watched: the package.json files under eval/, test/ and docs/ are fixtures and snapshots.
-# Each ecosystem opens at most one grouped pull request a week; security updates arrive
+# Each ecosystem opens at most one grouped pull request a month; security updates arrive
 # separately as soon as an advisory is published.
 version: 2
 updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
     open-pull-requests-limit: 2
     cooldown:
       default-days: 7
@@ -22,8 +21,7 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
     open-pull-requests-limit: 1
     groups:
       github-actions:
