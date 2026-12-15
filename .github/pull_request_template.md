@@ -16,6 +16,8 @@ use one subsection per issue ("## #12: <title>").
 
 ## Verification
 
+<!-- For each required check record the tested commit, exact command or CI job, result and evidence. A skipped check is NOT RUN, not PASS; an exit-zero agent run is not test evidence. Review applies only to the current PR head. -->
+
 <!--
 Commands actually run, with their result (exit status, test counts). Name what
 was not run. Provider-free tests do not establish live client, model or
