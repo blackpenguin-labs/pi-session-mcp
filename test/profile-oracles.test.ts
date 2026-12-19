@@ -145,7 +145,16 @@ describe('profile task oracle contract', () => {
         screenshots.push({path:file,sha256:createHash('sha256').update(contents).digest('hex')});
       }
       const binding=await sourceBinding(repo);
-      const evidence={server_commit:binding.commit,source_digest:binding.digest,fixture_hash:digest(await snapshot(source)),reference_css_hash:hash(await readFile(path.join(baseline,'src/style.css'))),kind:'provider_free_reference_calibration_not_model_run',task_id:'T3',observed_at:new Date().toISOString(),fixture_revision:'synthetic-T3',before:{status:before.status,checks:before.checks},after:{status:after.status,checks:after.checks},tooling:{vite:'6.4.4',react:'18.3.1',react_dom:'18.3.1',playwright:'1.60.0-alpha-1775584683000',browser_channel:process.env.PI_PROFILE_EVAL_CHROMIUM_EXECUTABLE?'explicit-executable':'playwright-chromium'},screenshots};
+      const toolingRoot=path.join(fixture('T3'),'tooling','node_modules');
+      const installedVersion=async (name:string):Promise<string> => {
+        const {version} = JSON.parse(await readFile(path.join(toolingRoot,name,'package.json'),'utf8'));
+        if (typeof version !== 'string' || version.length === 0) throw new Error(`Missing installed tooling version: ${name}`);
+        return version;
+      };
+      const [vite,react,react_dom,playwright]=await Promise.all(
+        ['vite','react','react-dom','playwright'].map(installedVersion),
+      );
+      const evidence={server_commit:binding.commit,source_digest:binding.digest,fixture_hash:digest(await snapshot(source)),reference_css_hash:hash(await readFile(path.join(baseline,'src/style.css'))),kind:'provider_free_reference_calibration_not_model_run',task_id:'T3',observed_at:new Date().toISOString(),fixture_revision:'synthetic-T3',before:{status:before.status,checks:before.checks},after:{status:after.status,checks:after.checks},tooling:{vite,react,react_dom,playwright,browser_channel:process.env.PI_PROFILE_EVAL_CHROMIUM_EXECUTABLE?'explicit-executable':'playwright-chromium'},screenshots};
       await writeFile(path.join(artifacts,'result.json'),`${JSON.stringify(evidence,null,2)}\n`,{flag:'wx'});
       const ui=path.join(baseline,'src/App.jsx');await writeFile(ui,(await readFile(ui,'utf8')).replace("'Synthetic record '.repeat(24)","'Synthetic record'"));
       const shortened=await evaluateTask('T3',baseline,{},path.join(artifacts,'rejected-short-content'));
