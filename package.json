@@ -69,22 +69,22 @@
     "eval:schemas": "tsc -p tsconfig.eval.json && node scripts/profile-evaluation-schemas.mjs"
   },
   "dependencies": {
-    "@earendil-works/pi-agent-core": "1.8.0",
-    "@earendil-works/pi-ai": "1.8.0",
-    "@earendil-works/pi-codemode": "1.8.0",
-    "@earendil-works/pi-coding-agent": "1.8.0",
-    "@earendil-works/pi-mcp": "1.8.0",
-    "@earendil-works/pi-schema": "1.8.0",
-    "@earendil-works/pi-telemetry": "1.8.0",
-    "@earendil-works/pi-tui": "1.8.0",
-    "@modelcontextprotocol/client": "2.4.0",
-    "@modelcontextprotocol/server": "2.4.0",
+    "@earendil-works/pi-agent-core": "1.10.0",
+    "@earendil-works/pi-ai": "1.10.0",
+    "@earendil-works/pi-codemode": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@earendil-works/pi-mcp": "1.10.0",
+    "@earendil-works/pi-schema": "1.10.0",
+    "@earendil-works/pi-telemetry": "1.10.0",
+    "@earendil-works/pi-tui": "1.10.0",
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/server": "2.5.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@modelcontextprotocol/inspector": "2.18.0",
-    "@types/node": "26.6.11",
-    "typebox": "1.4.8",
+    "@modelcontextprotocol/inspector": "2.19.0",
+    "@types/node": "26.6.12",
+    "typebox": "1.4.9",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   }
