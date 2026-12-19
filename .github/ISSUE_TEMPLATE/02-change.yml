@@ -69,7 +69,7 @@ body:
     id: verification
     attributes:
       label: Verification
-      description: How to prove it works. Provider-free tests are the default; say if live client, model or container acceptance is needed and at which level (see `docs/acceptance.md`).
+      description: "How to prove it works. Provider-free tests are the default; say if live client, model or container acceptance is needed and at which level (see `docs/acceptance.md`). Name the smallest regression fixture and command, the expected result, and when to stop and report a blocker instead of substituting a weaker check."
       placeholder: |
         - npx vitest run test/<name>.test.ts
         - Level 2 setup acceptance on Linux
