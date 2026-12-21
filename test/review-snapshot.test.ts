@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { chmod, mkdir, readFile, rm, stat, symlink, utimes, writeFile } from "node:fs/promises";
+import { chmod, link, mkdir, readFile, rm, stat, symlink, utimes, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterAll, expect, it, vi } from "vitest";
 import { assertNoConversionDrivers, guardedGit, ensureSnapshotRoot, lockSnapshotExclusive, lockSnapshotShared, readSnapshotState, removeSnapshotState, snapshotPaths, trustedGit, verifyClean, verifySnapshot, writeSnapshotState } from "../src/review-snapshot.js";
@@ -185,6 +185,21 @@ it("shares locks, excludes other holders and requires the root", async () => {
   await a.release(); await b.release(); const c = await lockSnapshotExclusive(paths);
   await expect(lockSnapshotShared(paths)).rejects.toMatchObject({ code: "snapshot_unavailable" }); await c.release(); await c.release();
   const d = await lockSnapshotShared(paths); await d.release(); const e = await lockSnapshotExclusive(paths); await e.release();
+}, 15_000);
+it("refuses an existing lock file with a wrong mode and leaves it unchanged", async () => {
+  const home = await temporaryRoot("snapshot-lock-mode-"); const paths = snapshotPaths(home, "review"); await ensureSnapshotRoot(paths);
+  await writeFile(paths.lock, ""); await chmod(paths.lock, 0o644);
+  await expect(lockSnapshotShared(paths)).rejects.toMatchObject({ code: "snapshot_unavailable" });
+  await expect(lockSnapshotExclusive(paths)).rejects.toMatchObject({ code: "snapshot_unavailable" });
+  expect((await stat(paths.lock)).mode & 0o7777).toBe(0o644);
+}, 15_000);
+it("never changes a foreign file that the lock path is hard-linked to", async () => {
+  const home = await temporaryRoot("snapshot-lock-link-"); const paths = snapshotPaths(home, "review"); await ensureSnapshotRoot(paths);
+  const foreign = join(home, "foreign"); await writeFile(foreign, "x"); await chmod(foreign, 0o755);
+  await link(foreign, paths.lock);
+  await expect(lockSnapshotShared(paths)).rejects.toMatchObject({ code: "snapshot_unavailable" });
+  await expect(lockSnapshotExclusive(paths)).rejects.toMatchObject({ code: "snapshot_unavailable" });
+  expect((await stat(foreign)).mode & 0o7777).toBe(0o755);
 }, 15_000);
 it("accepts shared ancestors with ordinary modes but keeps the product's components private", async () => {
   const home = await temporaryRoot("snapshot-root-");

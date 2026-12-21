@@ -39,20 +39,23 @@ real("plans without writes, applies under a real guardian, verifies and retarget
   expect((await readSnapshotState(f.paths))?.head).toBe(f.base);
   const result = await f.run({ remove: true }); expect(result).toMatchObject({ findings: [{ code: "snapshot_removed" }] }); expect(JSON.stringify(result)).not.toContain(f.home);
 }, 15_000);
-it("reports snapshot_unsupported_platform only for mutation on a platform without mutating setup", async () => {
+real("reports snapshot_unsupported_platform only for mutation on a platform without mutating setup", async () => {
   const f = await fixture();
-  const request: SnapshotRequest = { alias: "review", apply: true, remove: false, discard: false, base: f.base, head: f.head };
-  const run = (change: Partial<SnapshotRequest>, deps: Partial<import("../src/setup-snapshots.js").SnapshotDependencies>) =>
-    runSnapshotOperation(join(f.home, "config.json"), { ...request, ...change }, { home: f.home, gitOptions: { env: f.env }, ...deps });
-  // A platform that has no mutating setup at all keeps failing the same way, before any write.
-  expect(await run({ apply: true }, { platform: "win32" })).toMatchObject({ exitCode: 1, findings: [{ code: "snapshot_unsupported_platform" }] });
+  const run = (change: Partial<SnapshotRequest>, platform: NodeJS.Platform) =>
+    runSnapshotOperation(join(f.home, "config.json"), { alias: "review", apply: true, remove: false, discard: false, base: f.base, head: f.head, ...change }, { home: f.home, gitOptions: { env: f.env }, platform });
+  // A platform that has no mutating setup at all is refused before any write.
+  expect(await run({}, "win32")).toMatchObject({ exitCode: 1, findings: [{ code: "snapshot_unsupported_platform" }] });
   await expect(stat(f.paths.root)).rejects.toMatchObject({ code: "ENOENT" });
   // A dry run does not mutate, so it stays available there.
-  expect(await run({ apply: false }, { platform: "win32" })).toMatchObject({ findings: [{ code: "snapshot_planned" }] });
-  // Linux and macOS both have mutating setup and must not report the code.
+  expect(await run({ apply: false }, "win32")).toMatchObject({ findings: [{ code: "snapshot_planned" }] });
+  // Linux and macOS pass the platform gate for a mutation. A head that does not exist then stops
+  // the request at the object check, which runs right after the gate and before any write, so the
+  // test fails if the gate is ever narrowed to one platform again.
+  const missing = "0".repeat(40);
   for (const platform of ["linux", "darwin"] as const) {
-    expect((await run({ apply: false }, { platform })).findings?.map((finding) => finding.code)).not.toContain("snapshot_unsupported_platform");
+    expect(await run({ head: missing }, platform)).toMatchObject({ exitCode: 1, findings: [{ code: "snapshot_object_missing" }] });
   }
+  await expect(stat(f.paths.root)).rejects.toMatchObject({ code: "ENOENT" });
 }, 15_000);
 real("overrides global relative worktree paths throughout the lifecycle", async () => {
   const f = await fixture(); const global = join(f.home, "global"); await writeFile(global, "[worktree]\n useRelativePaths = true\n");

@@ -91,9 +91,11 @@ const GIT_STOP_GRACE_MS = 1_000;
 /**
  * Host Git for snapshots. The candidate order keeps `/usr/bin/git` first on macOS as well:
  * it is the stable public entry point and respects `xcode-select`, and the Command Line Tools
- * path is not added. The one risk: when the Command Line Tools are missing, the shim can
- * prompt for or start their installation, which fails closed here because the process has no
- * terminal and the Git call times out with `snapshot_unavailable`. Same for `guardedGit`.
+ * path is not added. The one risk: when the Command Line Tools are missing, the shim does not
+ * run Git; it exits with an error and may show an installation dialog. That fails closed, since
+ * no snapshot operation succeeds, but the refusal code depends on the Git call that runs first
+ * and is not always `snapshot_unavailable`. This case has not been run on a Mac without the
+ * Command Line Tools. Same for `guardedGit`.
  */
 export function trustedGit(options: TrustedGitOptions = {}): SnapshotGit | undefined {
   const binary = (options.candidates ?? ["/usr/bin/git", "/bin/git"]).find((path) => (options.isTrustedBinary ?? ((candidate: string) => isTrustedSystemBinary(candidate)))(path));
@@ -196,12 +198,18 @@ async function lockSnapshot(paths: SnapshotPaths, options: LockOptions, shared: 
     if (platform === "darwin") {
       // macOS takes the kernel lock at open time (O_SHLOCK/O_EXLOCK with flock(2) semantics);
       // it belongs to the open file description and needs no `flock` binary. EAGAIN means a
-      // holder; the lock file is never deleted, and the chmod also fixes a restrictive umask
-      // on the first creation, as the Linux O_EXCL path does.
+      // holder. Like the Linux branch it creates the file with O_EXCL and sets the mode only on
+      // creation; an existing lock file is opened as it is and refused by `secure` below, so a
+      // wrong mode or a hard link to a foreign file is never changed. The lock file is never deleted.
       await assertSupportedFilesystem(paths.root, "darwin");
-      const flags = constants.O_NOFOLLOW | constants.O_CREAT | constants.O_RDWR | DARWIN_O_NONBLOCK | (shared ? DARWIN_O_SHLOCK : DARWIN_O_EXLOCK);
-      try { file = await open(paths.lock, flags, 0o600); await file.chmod(0o600); }
-      catch (e) { const code = (e as NodeJS.ErrnoException).code; if (code === "EAGAIN" || code === "EWOULDBLOCK") throw new SnapshotLockBusy(); throw e; }
+      const lockFlags = constants.O_NOFOLLOW | constants.O_RDWR | DARWIN_O_NONBLOCK | (shared ? DARWIN_O_SHLOCK : DARWIN_O_EXLOCK);
+      // Only the opens that take the lock may report busy; nothing after them can.
+      const openLocked = async (flags: number): Promise<FileHandle> => {
+        try { return await open(paths.lock, flags, 0o600); }
+        catch (e) { const code = (e as NodeJS.ErrnoException).code; if (code === "EAGAIN" || code === "EWOULDBLOCK") throw new SnapshotLockBusy(); throw e; }
+      };
+      try { file = await openLocked(lockFlags | constants.O_CREAT | constants.O_EXCL); await file.chmod(0o600); }
+      catch (e) { if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e; file = await openLocked(lockFlags); }
       if (!secure(await file.stat(), false)) throw new Error();
     } else {
       const binary = flockBinary(options); if (!binary) throw new Error();

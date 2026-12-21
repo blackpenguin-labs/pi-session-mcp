@@ -567,8 +567,9 @@ with the macOS process scan there. `snapshot_unsupported_platform` is reported
 only on a platform without mutating setup. Git comes from `/usr/bin/git` or
 `/bin/git` — on macOS `/usr/bin/git` stays first, as the stable public entry
 point that respects `xcode-select`; when the Command Line Tools are missing,
-its installation prompt fails closed here, because the process has no terminal
-and the call times out with `snapshot_unavailable` — with hooks, fsmonitor and
+the shim exits with an error and may show an installation dialog, which fails
+closed but whose refusal code depends on the Git call that runs first — with
+hooks, fsmonitor and
 replace refs disabled, file modes compared and absolute worktree back-pointers.
 
 Sessions take a shared lease on the slot and verify it at start, before every

@@ -3,8 +3,9 @@
 **Status:** Accepted (2026-10-31, maintainer decision): option C with the
 detect-not-prevent contract of section 3. Implemented in
 [#217](https://github.com/blackpenguin-labs/pi-session-mcp/issues/217), shipped in
-0.15.0 (Linux only; macOS support is open in
-[#221](https://github.com/blackpenguin-labs/pi-session-mcp/issues/221));
+0.15.0 for Linux; macOS support follows in
+[#221](https://github.com/blackpenguin-labs/pi-session-mcp/issues/221), see its
+implementation notes;
 see "Implementation notes" at the end for the decisions this ADR left open
 and two deviations. Issue
 #209. Planning basis: main `2a483c7d19cda65c32de5df781819eb5333b9694`,
@@ -411,7 +412,9 @@ the same frozen commit runs separately for Claude Code and Codex.
 - Git keeps `/usr/bin/git` first on macOS, as the stable public entry point
   that respects `xcode-select`; the Command Line Tools path is not added. The
   one risk: when the Command Line Tools are missing, the shim can prompt for
-  or start their installation, which fails closed here because the process has
-  no terminal and the Git call times out with `snapshot_unavailable`.
+  or start their installation. That fails closed because no snapshot operation
+  succeeds, but the refusal code depends on the Git call that runs first and
+  is not always `snapshot_unavailable`. This case has not been run on a Mac
+  without the Command Line Tools.
 - The macOS runs (CI and a real Mac) are still open for this change; no macOS
   evidence is claimed yet.
