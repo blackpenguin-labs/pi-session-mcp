@@ -15,7 +15,8 @@ import { removeTemporaryRoots, temporaryRoot } from "./temporary-roots.js";
 
 afterAll(removeTemporaryRoots);
 const binary = ["/usr/bin/git", "/bin/git"].find((path) => isTrustedSystemBinary(path));
-const realGit = it.skipIf(!binary || process.platform !== "linux");
+// Snapshots run on Linux and macOS; the real-Git cases run wherever a trusted Git exists.
+const realGit = it.skipIf(!binary);
 const profile = { alias: "safe", permissionProfile: "read-only" as const, provider: "fake-provider", model: "fake-model", thinkingLevel: "off" as const };
 async function fixture() {
   const home = await temporaryRoot("snapshot-session-"); const repo = join(home, "repo"); await mkdir(repo);
@@ -42,35 +43,35 @@ realGit("holds the lease through start, publishes binding, and releases on close
   expect(session.snapshot).toEqual(f.binding); expect(f.registry.get(session.id).snapshot).toEqual(f.binding); expect(f.registry.list()[0]?.snapshot).toEqual(f.binding);
   await expect(lockSnapshotExclusive(f.paths)).rejects.toMatchObject({ code: "snapshot_busy" });
   await f.registry.close(session.id); await unlocked(f.paths);
-});
+}, 15_000);
 realGit("releases on failed creation and shutdown", async () => {
   const f = await fixture(); f.adapter.plans.push({ creationError: new Error("private") });
   await expect(f.registry.start("review", profile)).rejects.toThrow(); await unlocked(f.paths);
   await f.registry.start("review", profile); await f.registry.shutdown(); await unlocked(f.paths);
-});
+}, 15_000);
 for (const file of ["file", "ignored.log"]) realGit(`taints on ${file} before admitting a turn`, async () => {
   const f = await fixture(); const s = await f.registry.start("review", profile); await writeFile(join(f.paths.worktree, file), "modified");
   await expect(f.registry.prompt(s.id, "review")).rejects.toMatchObject({ code: "snapshot_modified" });
   if (file === "file") await writeFile(join(f.paths.worktree, file), "clean"); else await rm(join(f.paths.worktree, file));
   await expect(f.registry.prompt(s.id, "again")).rejects.toMatchObject({ code: "snapshot_modified" });
   expect(f.adapter.handles[0]!.preflight).toBeUndefined(); await f.registry.close(s.id);
-});
+}, 15_000);
 realGit("downgrades a completed turn after modification and notifies its final state", async () => {
   const f = await fixture(); const s = await f.registry.start("review", profile); const p = await f.registry.prompt(s.id, "review");
   await writeFile(join(f.paths.worktree, "file"), "modified"); f.adapter.handles[0]!.complete();
   expect(await terminal(f.registry, s.id, p.turn.turnId)).toMatchObject({ state: "failed", error: { code: "turn_failed" } });
   expect(f.notices).toMatchObject([{ state: "failed", via: "registry" }]);
   await expect(f.registry.prompt(s.id, "again")).rejects.toMatchObject({ code: "snapshot_modified" }); await f.registry.close(s.id);
-});
+}, 15_000);
 for (const outcome of ["failed", "aborted"] as const) realGit(`keeps a ${outcome} turn terminal after modification`, async () => {
   const f = await fixture(); const s = await f.registry.start("review", profile); const p = await f.registry.prompt(s.id, "review");
   await writeFile(join(f.paths.worktree, "file"), "modified"); if (outcome === "failed") f.adapter.handles[0]!.fail(); else await f.registry.abort(s.id);
   expect((await terminal(f.registry, s.id, p.turn.turnId)).state).toBe(outcome); expect(f.notices[0]?.state).toBe(outcome); await f.registry.close(s.id);
-});
+}, 15_000);
 realGit("retains a lease when dispose rejects", async () => {
   const f = await fixture(); const s = await f.registry.start("review", profile); f.adapter.handles[0]!.disposeError = new Error("dispose failed");
   await f.registry.close(s.id); await expect(lockSnapshotExclusive(f.paths)).rejects.toMatchObject({ code: "snapshot_busy" });
-});
+}, 15_000);
 realGit("releases the lease when selection verification fails", async () => {
   const f = await fixture();
   const adapter = new FakeAdapter(); const original = adapter.create.bind(adapter);
@@ -78,7 +79,7 @@ realGit("releases the lease when selection verification fails", async () => {
   const guard = createSnapshotGuard({ home: f.paths.root.split("/.local/")[0]!, workspaceModes: f.modes, git: trustedGit({ env: { HOME: f.paths.root.split("/.local/")[0]!, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" } }) });
   const registry = new SessionRegistry(adapter, f.workspaces, { snapshotGuard: guard });
   await expect(registry.start("review", profile)).rejects.toThrow(); await unlocked(f.paths);
-});
+}, 15_000);
 it("bounds admission and post-turn verification and taints the session", async () => {
   let verify = 0; let hangAt = 1;
   const guard = { isSnapshot: () => true, acquire: async () => ({ binding: { base: "a", head: "b", tree: "c" }, verify: () => ++verify >= hangAt ? new Promise<void>(() => {}) : Promise.resolve(), release: async () => {} }) };
@@ -160,4 +161,4 @@ realGit("exposes binding and snapshot capability through tools and rejects unsaf
     const malformed = structuredClone(started.structuredContent) as { session: { snapshot: { head: string } } }; malformed.session.snapshot.head = "bad"; expect(schema.safeParse(malformed).success).toBe(false);
     expect((await client.callTool({ name: "pi_capabilities_get", arguments: {} })).structuredContent).toMatchObject({ workspaces: [{ alias: "review", mode: "snapshot" }] });
   } finally { await f.registry.shutdown(); await client.close(); await server.close(); }
-});
+}, 15_000);

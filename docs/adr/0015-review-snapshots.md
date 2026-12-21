@@ -392,3 +392,26 @@ the same frozen commit runs separately for Claude Code and Codex.
   optional removal of write bits (section 3) is not implemented.
 - `--snapshot <alias> --remove` mutates without `--apply`, like
   `--writer <name> --remove`.
+
+## Implementation notes (#221): macOS
+
+- The slot lease is the kernel lock taken at open time, `O_SHLOCK` (shared,
+  session leases) or `O_EXLOCK` (exclusive, setup) with `O_NONBLOCK` on the
+  never-deleted `slot.lock`; it has flock(2) semantics, belongs to the open
+  file description and needs no `flock` binary. `EAGAIN` and `EWOULDBLOCK`
+  mean the lock is busy: an exclusive request that is busy is `snapshot_busy`
+  and every other failure is `snapshot_unavailable`, as on Linux. The lock
+  file keeps the same ownership, mode and descriptor-versus-path inode checks,
+  and the filesystem check compares the slot's `statfs` type with `/`, as the
+  override lock already does. Any other platform stays refused.
+- Setup mutation runs under the same guardian with the macOS `/bin/ps`
+  process scan, and `snapshot_unsupported_platform` remains only for
+  platforms without mutating setup. The detect-not-prevent contract of
+  section 3 is unchanged.
+- Git keeps `/usr/bin/git` first on macOS, as the stable public entry point
+  that respects `xcode-select`; the Command Line Tools path is not added. The
+  one risk: when the Command Line Tools are missing, the shim can prompt for
+  or start their installation, which fails closed here because the process has
+  no terminal and the Git call times out with `snapshot_unavailable`.
+- The macOS runs (CI and a real Mac) are still open for this change; no macOS
+  evidence is claimed yet.

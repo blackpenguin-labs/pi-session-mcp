@@ -558,12 +558,18 @@ including ignored files and index flags; a modified one fails with
 crash) is recovered only when its directory is a linked worktree of the source
 whose administrative entry names it; setup never runs `git worktree prune` and
 never deletes an unrecognized occupant of the derived path. The state is written
-last. Snapshots are Linux-only in this release: setup mutation fails
-elsewhere with `snapshot_unsupported_platform`, and a session start on another
-platform fails with `snapshot_unavailable`, because the slot lease needs the
-trusted util-linux `flock`. Git comes from `/usr/bin/git` or
-`/bin/git` with hooks, fsmonitor and replace refs disabled, file modes
-compared and absolute worktree back-pointers.
+last. Snapshots run on Linux and macOS with the same contract. The slot lease
+is the trusted util-linux `flock` on Linux and, on macOS, the kernel lock taken
+at open time (`O_SHLOCK` for a session's shared lease, `O_EXLOCK` for setup's
+exclusive one, with `O_NONBLOCK`; flock(2) semantics) on the never-deleted
+`slot.lock`. Setup mutation runs under the same guardian on both platforms,
+with the macOS process scan there. `snapshot_unsupported_platform` is reported
+only on a platform without mutating setup. Git comes from `/usr/bin/git` or
+`/bin/git` — on macOS `/usr/bin/git` stays first, as the stable public entry
+point that respects `xcode-select`; when the Command Line Tools are missing,
+its installation prompt fails closed here, because the process has no terminal
+and the call times out with `snapshot_unavailable` — with hooks, fsmonitor and
+replace refs disabled, file modes compared and absolute worktree back-pointers.
 
 Sessions take a shared lease on the slot and verify it at start, before every
 prompt and after every turn; see [Tool contracts](tool-contracts.md#session-start).
@@ -584,7 +590,7 @@ locked with `git worktree lock` is never removed, even with `--discard`.
 | `absent` | `--remove` found nothing to remove |
 | `snapshot_alias_invalid` | The alias is not a `snapshot` workspace, or its source is missing or not a `host` or `container` workspace |
 | `snapshot_path_mismatch` | The configured workspace path is not the derived slot worktree |
-| `snapshot_unsupported_platform` | Mutation requires Linux |
+| `snapshot_unsupported_platform` | Mutation requires a supported platform (Linux or macOS) |
 | `snapshot_unavailable` | No trusted Git or `env`, a Git command failed or timed out, or the guardian fence was lost |
 | `snapshot_object_missing` | The head or base commit is missing in the source checkout |
 | `snapshot_submodule_present` | The head tree contains a gitlink |

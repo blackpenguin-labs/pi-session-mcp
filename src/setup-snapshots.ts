@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { loadConfig } from "./config.js";
 import { ALIAS_PATTERN } from "./execution-profile.js";
 import { acquireSetupGuardian } from "./setup-process.js";
+import { currentSetupPlatform } from "./setup-platform.js";
 import { result, type SetupResult, type SetupStatus } from "./setup-result.js";
 import { makeTreeRemovable } from "./writer-tree-removal.js";
 import { assertNoConversionDrivers, ensureSnapshotRoot, guardedGit, isObjectId, lockSnapshotExclusive, readSnapshotState, removeSnapshotState, SnapshotError, snapshotPathMatches, snapshotPaths, trustedGit, verifyClean, verifySnapshot, writeSnapshotState, type SnapshotGit, type SnapshotPaths, type TrustedGitOptions } from "./review-snapshot.js";
@@ -54,7 +55,8 @@ export async function runSnapshotOperation(configPath: string, request: Snapshot
     const paths = snapshotPaths(deps.home ?? homedir(), request.alias);
     if (!await snapshotPathMatches(configured, paths.worktree)) fail("snapshot_path_mismatch");
     const git = trustedGit(deps.gitOptions); if (!git) fail("snapshot_unavailable");
-    if (request.apply && (deps.platform ?? process.platform) !== "linux") fail("snapshot_unsupported_platform");
+    // Mutating setup needs the slot lock and the guardian fence; both exist on Linux and macOS.
+    if (request.apply && currentSetupPlatform(deps.platform ?? process.platform) === undefined) fail("snapshot_unsupported_platform");
     let tree: string | undefined;
     if (!request.remove) {
       for (const id of [request.head!, request.base!]) {
