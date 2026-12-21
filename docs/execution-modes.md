@@ -566,11 +566,11 @@ exclusive one, with `O_NONBLOCK`; flock(2) semantics) on the never-deleted
 with the macOS process scan there. `snapshot_unsupported_platform` is reported
 only on a platform without mutating setup. Git comes from `/usr/bin/git` or
 `/bin/git` — on macOS `/usr/bin/git` stays first, as the stable public entry
-point that respects `xcode-select`; when the Command Line Tools are missing,
-the shim exits with an error and may show an installation dialog, which fails
-closed but whose refusal code depends on the Git call that runs first — with
-hooks, fsmonitor and
-replace refs disabled, file modes compared and absolute worktree back-pointers.
+point that respects `xcode-select`; when no usable developer toolchain provides
+Git, the shim exits with an error and may show an installation dialog, which
+fails closed but whose refusal code depends on the Git call that runs first —
+with hooks, fsmonitor and replace refs disabled, file modes compared and
+absolute worktree back-pointers.
 
 Sessions take a shared lease on the slot and verify it at start, before every
 prompt and after every turn; see [Tool contracts](tool-contracts.md#session-start).

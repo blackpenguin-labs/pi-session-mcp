@@ -32,8 +32,8 @@ Each line is one `pi-session-mcp-setup --snapshot <alias> …` call.
 
 | Step | Arguments | Result |
 | --- | --- | --- |
-| Source mode | `--repo <src> --mode host --accept-host-writes --apply` | `mode_applied`, exit 0 |
-| Snapshot mode | `--repo <snap> --mode snapshot --source <src> --apply` | `mode_applied`, exit 0 |
+| Source mode (a `--repo` call, not `--snapshot`) | `--repo <src> --mode host --accept-host-writes --apply` | `mode_applied`, exit 0 |
+| Snapshot mode (a `--repo` call, not `--snapshot`) | `--repo <snap> --mode snapshot --source <src> --apply` | `mode_applied`, exit 0 |
 | Plan | `--head H1 --base B1` | `snapshot_planned`, exit 0 |
 | Apply | `--head H1 --base B1 --apply` | `snapshot_applied`, exit 0 |
 | Same target | `--head H1 --base B1 --apply` | `unchanged`, exit 0 |
@@ -71,9 +71,10 @@ slot.
 
 ## What this run does not show
 
-- No macOS CI result. The `macos-15` and `macos-26` jobs are tracked by the pull
-  request of the change; the real-Git test files ran on this Mac only
-  (56 tests in the four snapshot test files, all passing).
+- No macOS CI result as of this run. The `macos-15` and `macos-26` jobs are
+  tracked by the pull request of the change, which ran them later. The real-Git
+  test files ran on this Mac first (56 tests in the four snapshot test files,
+  all passing).
 - No controller review through a real client. No Claude Code or Codex session
   reviewed a commit on the snapshot, so the controller-visible `Target` binding
   and the wake path were not exercised on macOS.

@@ -411,13 +411,14 @@ the same frozen commit runs separately for Claude Code and Codex.
   section 3 is unchanged.
 - Git keeps `/usr/bin/git` first on macOS, as the stable public entry point
   that respects `xcode-select`; the Command Line Tools path is not added. The
-  one risk: when the Command Line Tools are missing, the shim can prompt for
-  or start their installation. That fails closed because no snapshot operation
-  succeeds, but the refusal code depends on the Git call that runs first and
-  is not always `snapshot_unavailable`. This case has not been run on a Mac
-  without the Command Line Tools.
+  one risk: when no usable developer toolchain provides Git (neither the
+  Command Line Tools nor a selected Xcode), the shim can prompt for or start
+  an installation. That fails closed because no snapshot operation succeeds,
+  but the refusal code depends on the Git call that runs first and is not
+  always `snapshot_unavailable`. This case has not been run on a Mac without a
+  developer toolchain.
 - One manual acceptance run on a real Mac passed: setup acceptance, shared
   sessions, `snapshot_busy` against setup and Doctor (see the
   [record](../evaluation/macos-snapshots-2026-12-21/README.md), which also
-  lists what it does not cover). The macOS CI jobs are open and no CI result is
-  claimed here.
+  lists what it does not cover). The run predates the macOS CI results; those
+  belong to the pull request of the change, not to this record.

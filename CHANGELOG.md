@@ -10,11 +10,11 @@
   `O_NONBLOCK`, flock(2) semantics) on the never-deleted `slot.lock` instead
   of the util-linux `flock`; setup mutation runs under the existing macOS
   guardian and process scan, and Git comes from `/usr/bin/git` (the stable
-  public entry point; when the Command Line Tools are missing it fails
+  public entry point; when no usable developer toolchain provides Git it fails
   closed). `snapshot_unsupported_platform` is reported only on platforms
   without mutating setup. One manual acceptance run on a real Mac passed, see
-  the [record](docs/evaluation/macos-snapshots-2026-12-21/README.md); macOS CI
-  results are not part of this entry yet.
+  the [record](docs/evaluation/macos-snapshots-2026-12-21/README.md); the macOS
+  CI results are those of the pull request.
 
 ### Changed
 

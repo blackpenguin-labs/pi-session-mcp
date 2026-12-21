@@ -91,11 +91,12 @@ const GIT_STOP_GRACE_MS = 1_000;
 /**
  * Host Git for snapshots. The candidate order keeps `/usr/bin/git` first on macOS as well:
  * it is the stable public entry point and respects `xcode-select`, and the Command Line Tools
- * path is not added. The one risk: when the Command Line Tools are missing, the shim does not
- * run Git; it exits with an error and may show an installation dialog. That fails closed, since
- * no snapshot operation succeeds, but the refusal code depends on the Git call that runs first
- * and is not always `snapshot_unavailable`. This case has not been run on a Mac without the
- * Command Line Tools. Same for `guardedGit`.
+ * path is not added. The one risk: when no usable developer toolchain provides Git (neither the
+ * Command Line Tools nor a selected Xcode), the shim does not run Git; it exits with an error and
+ * may show an installation dialog. That fails closed, since no snapshot operation succeeds, but
+ * the refusal code depends on the Git call that runs first and is not always
+ * `snapshot_unavailable`. This case has not been run on a Mac without a developer toolchain.
+ * Same for `guardedGit`.
  */
 export function trustedGit(options: TrustedGitOptions = {}): SnapshotGit | undefined {
   const binary = (options.candidates ?? ["/usr/bin/git", "/bin/git"]).find((path) => (options.isTrustedBinary ?? ((candidate: string) => isTrustedSystemBinary(candidate)))(path));
