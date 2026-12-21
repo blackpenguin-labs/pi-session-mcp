@@ -416,5 +416,8 @@ the same frozen commit runs separately for Claude Code and Codex.
   succeeds, but the refusal code depends on the Git call that runs first and
   is not always `snapshot_unavailable`. This case has not been run on a Mac
   without the Command Line Tools.
-- The macOS runs (CI and a real Mac) are still open for this change; no macOS
-  evidence is claimed yet.
+- One manual acceptance run on a real Mac passed: setup acceptance, shared
+  sessions, `snapshot_busy` against setup and Doctor (see the
+  [record](../evaluation/macos-snapshots-2026-12-21/README.md), which also
+  lists what it does not cover). The macOS CI jobs are open and no CI result is
+  claimed here.
