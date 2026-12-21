@@ -3,8 +3,9 @@
 **Status:** Accepted (2026-10-31, maintainer decision): option C with the
 detect-not-prevent contract of section 3. Implemented in
 [#217](https://github.com/blackpenguin-labs/pi-session-mcp/issues/217), shipped in
-0.15.0 (Linux only; macOS support is open in
-[#221](https://github.com/blackpenguin-labs/pi-session-mcp/issues/221));
+0.15.0 for Linux; macOS support follows in
+[#221](https://github.com/blackpenguin-labs/pi-session-mcp/issues/221), see its
+implementation notes;
 see "Implementation notes" at the end for the decisions this ADR left open
 and two deviations. Issue
 #209. Planning basis: main `2a483c7d19cda65c32de5df781819eb5333b9694`,
@@ -392,3 +393,32 @@ the same frozen commit runs separately for Claude Code and Codex.
   optional removal of write bits (section 3) is not implemented.
 - `--snapshot <alias> --remove` mutates without `--apply`, like
   `--writer <name> --remove`.
+
+## Implementation notes (#221): macOS
+
+- The slot lease is the kernel lock taken at open time, `O_SHLOCK` (shared,
+  session leases) or `O_EXLOCK` (exclusive, setup) with `O_NONBLOCK` on the
+  never-deleted `slot.lock`; it has flock(2) semantics, belongs to the open
+  file description and needs no `flock` binary. `EAGAIN` and `EWOULDBLOCK`
+  mean the lock is busy: an exclusive request that is busy is `snapshot_busy`
+  and every other failure is `snapshot_unavailable`, as on Linux. The lock
+  file keeps the same ownership, mode and descriptor-versus-path inode checks,
+  and the filesystem check compares the slot's `statfs` type with `/`, as the
+  override lock already does. Any other platform stays refused.
+- Setup mutation runs under the same guardian with the macOS `/bin/ps`
+  process scan, and `snapshot_unsupported_platform` remains only for
+  platforms without mutating setup. The detect-not-prevent contract of
+  section 3 is unchanged.
+- Git keeps `/usr/bin/git` first on macOS, as the stable public entry point
+  that respects `xcode-select`; the Command Line Tools path is not added. The
+  one risk: when no usable developer toolchain provides Git (neither the
+  Command Line Tools nor a selected Xcode), the shim can prompt for or start
+  an installation. That fails closed because no snapshot operation succeeds,
+  but the refusal code depends on the Git call that runs first and is not
+  always `snapshot_unavailable`. This case has not been run on a Mac without a
+  developer toolchain.
+- One manual acceptance run on a real Mac passed: setup acceptance, shared
+  sessions, `snapshot_busy` against setup and Doctor (see the
+  [record](../evaluation/macos-snapshots-2026-12-21/README.md), which also
+  lists what it does not cover). The run predates the macOS CI results; those
+  belong to the pull request of the change, not to this record.

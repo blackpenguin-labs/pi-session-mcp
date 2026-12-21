@@ -8,7 +8,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { z } from "zod";
 import { ALIAS_PATTERN } from "./execution-profile.js";
 import { flockBinary, lockWithFlock, OverrideLockError } from "./override-lock.js";
-import { assertSupportedFilesystem, isTrustedSystemBinary } from "./setup-platform.js";
+import { assertSupportedFilesystem, currentSetupPlatform, DARWIN_O_EXLOCK, DARWIN_O_NONBLOCK, DARWIN_O_SHLOCK, isTrustedSystemBinary } from "./setup-platform.js";
 
 export const SNAPSHOT_DIRECTORY = [".local", "state", "pi-session-mcp", "snapshots"] as const;
 export type SnapshotCode = "snapshot_busy" | "snapshot_modified" | "snapshot_object_missing" | "snapshot_submodule_present" | "snapshot_source_unsupported" | "snapshot_unavailable" | "snapshot_incomplete";
@@ -88,6 +88,16 @@ export interface GitResult { readonly code: number; readonly stdout: string; }
 export interface SnapshotGit { run(cwd: string, args: readonly string[], options?: { readonly signal?: AbortSignal; readonly inheritFds?: readonly number[] }): Promise<GitResult>; }
 export interface TrustedGitOptions { readonly candidates?: readonly string[]; readonly isTrustedBinary?: (path: string) => boolean; readonly env?: Readonly<Record<string, string>>; readonly timeoutMs?: number; readonly maxOutputBytes?: number; readonly mutationTimeoutMs?: number; }
 const GIT_STOP_GRACE_MS = 1_000;
+/**
+ * Host Git for snapshots. The candidate order keeps `/usr/bin/git` first on macOS as well:
+ * it is the stable public entry point and respects `xcode-select`, and the Command Line Tools
+ * path is not added. The one risk: when no usable developer toolchain provides Git (neither the
+ * Command Line Tools nor a selected Xcode), the shim does not run Git; it exits with an error and
+ * may show an installation dialog. That fails closed, since no snapshot operation succeeds, but
+ * the refusal code depends on the Git call that runs first and is not always
+ * `snapshot_unavailable`. This case has not been run on a Mac without a developer toolchain.
+ * Same for `guardedGit`.
+ */
 export function trustedGit(options: TrustedGitOptions = {}): SnapshotGit | undefined {
   const binary = (options.candidates ?? ["/usr/bin/git", "/bin/git"]).find((path) => (options.isTrustedBinary ?? ((candidate: string) => isTrustedSystemBinary(candidate)))(path));
   if (!binary) return undefined;
@@ -178,22 +188,43 @@ export async function verifySnapshot(git: SnapshotGit, worktree: string, binding
 }
 export async function verifyClean(git: SnapshotGit, worktree: string): Promise<void> { await checkContext(git, worktree); await clean(git, worktree); }
 export interface SnapshotLock { readonly fd: number; release(): Promise<void>; }
-type LockOptions = { readonly signal?: AbortSignal; readonly flockCandidates?: readonly string[]; readonly isTrustedBinary?: (path: string) => boolean };
+type LockOptions = { readonly signal?: AbortSignal; readonly flockCandidates?: readonly string[]; readonly isTrustedBinary?: (path: string) => boolean; readonly platform?: NodeJS.Platform };
+/** The kernel lock was held by another descriptor at open time; only an exclusive request maps it to `snapshot_busy`. */
+class SnapshotLockBusy extends Error {}
 async function lockSnapshot(paths: SnapshotPaths, options: LockOptions, shared: boolean): Promise<SnapshotLock> {
   let file: FileHandle | undefined;
   try {
-    if (process.platform !== "linux" || options.signal?.aborted || !secure(await lstat(paths.root), true)) throw new Error();
-    const binary = flockBinary(options); if (!binary) throw new Error();
-    await assertSupportedFilesystem(paths.root, "linux");
-    try { file = await open(paths.lock, constants.O_NOFOLLOW | constants.O_CREAT | constants.O_EXCL | constants.O_RDWR, 0o600); await file.chmod(0o600); }
-    catch (e) { if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e; file = await open(paths.lock, constants.O_NOFOLLOW | constants.O_RDWR); }
-    if (!secure(await file.stat(), false)) throw new Error();
-    await lockWithFlock(binary, file.fd, 0, options.signal, true, shared);
+    const platform = currentSetupPlatform(options.platform ?? process.platform);
+    if (!platform || options.signal?.aborted || !secure(await lstat(paths.root), true)) throw new Error();
+    if (platform === "darwin") {
+      // macOS takes the kernel lock at open time (O_SHLOCK/O_EXLOCK with flock(2) semantics);
+      // it belongs to the open file description and needs no `flock` binary. EAGAIN means a
+      // holder. Like the Linux branch it creates the file with O_EXCL and sets the mode only on
+      // creation; an existing lock file is opened as it is and refused by `secure` below, so a
+      // wrong mode or a hard link to a foreign file is never changed. The lock file is never deleted.
+      await assertSupportedFilesystem(paths.root, "darwin");
+      const lockFlags = constants.O_NOFOLLOW | constants.O_RDWR | DARWIN_O_NONBLOCK | (shared ? DARWIN_O_SHLOCK : DARWIN_O_EXLOCK);
+      // Only the opens that take the lock may report busy; nothing after them can.
+      const openLocked = async (flags: number): Promise<FileHandle> => {
+        try { return await open(paths.lock, flags, 0o600); }
+        catch (e) { const code = (e as NodeJS.ErrnoException).code; if (code === "EAGAIN" || code === "EWOULDBLOCK") throw new SnapshotLockBusy(); throw e; }
+      };
+      try { file = await openLocked(lockFlags | constants.O_CREAT | constants.O_EXCL); await file.chmod(0o600); }
+      catch (e) { if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e; file = await openLocked(lockFlags); }
+      if (!secure(await file.stat(), false)) throw new Error();
+    } else {
+      const binary = flockBinary(options); if (!binary) throw new Error();
+      await assertSupportedFilesystem(paths.root, "linux");
+      try { file = await open(paths.lock, constants.O_NOFOLLOW | constants.O_CREAT | constants.O_EXCL | constants.O_RDWR, 0o600); await file.chmod(0o600); }
+      catch (e) { if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e; file = await open(paths.lock, constants.O_NOFOLLOW | constants.O_RDWR); }
+      if (!secure(await file.stat(), false)) throw new Error();
+      await lockWithFlock(binary, file.fd, 0, options.signal, true, shared);
+    }
     const [descriptor, linked] = await Promise.all([file.stat(), lstat(paths.lock)]);
     if (!secure(descriptor, false) || !secure(linked, false) || descriptor.dev !== linked.dev || descriptor.ino !== linked.ino) throw new Error();
     const held = file; let released = false;
     return { fd: held.fd, async release() { if (!released) { released = true; await held.close().catch(() => undefined); } } };
-  } catch (e) { await file?.close().catch(() => undefined); throw new SnapshotError(!shared && e instanceof OverrideLockError && e.code === "override_lock_busy" ? "snapshot_busy" : "snapshot_unavailable"); }
+  } catch (e) { await file?.close().catch(() => undefined); throw new SnapshotError(!shared && (e instanceof SnapshotLockBusy || (e instanceof OverrideLockError && e.code === "override_lock_busy")) ? "snapshot_busy" : "snapshot_unavailable"); }
 }
 export function lockSnapshotShared(paths: SnapshotPaths, options: LockOptions = {}): Promise<SnapshotLock> { return lockSnapshot(paths, options, true); }
 export function lockSnapshotExclusive(paths: SnapshotPaths, options: LockOptions = {}): Promise<SnapshotLock> { return lockSnapshot(paths, options, false); }

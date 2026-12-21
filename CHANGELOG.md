@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Added
+
+- Review snapshots ([ADR 0015](docs/adr/0015-review-snapshots.md)) run on
+  macOS with the same contract as on Linux. The slot lease and the setup
+  fence use the kernel lock taken at open time (`O_SHLOCK`/`O_EXLOCK` with
+  `O_NONBLOCK`, flock(2) semantics) on the never-deleted `slot.lock` instead
+  of the util-linux `flock`; setup mutation runs under the existing macOS
+  guardian and process scan, and Git comes from `/usr/bin/git` (the stable
+  public entry point; when no usable developer toolchain provides Git it fails
+  closed). `snapshot_unsupported_platform` is reported only on platforms
+  without mutating setup. One manual acceptance run on a real Mac passed, see
+  the [record](docs/evaluation/macos-snapshots-2026-12-21/README.md); the macOS
+  CI results are those of the pull request.
+
 ### Changed
 
 - CI scans the whole Git history for secrets with gitleaks 8.30.0 (job

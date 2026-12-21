@@ -207,6 +207,8 @@ export async function assertSupportedFilesystem(path: string, platform: SetupPla
 
 /** From XNU `bsd/sys/fcntl.h`; Node's `fs.constants` does not export these. */
 export const DARWIN_O_NONBLOCK = 0x4;
+/** Takes the shared lock at open time, with flock(2) semantics on the open file description; an exclusive open fails with EAGAIN while it is held. */
+export const DARWIN_O_SHLOCK = 0x10;
 export const DARWIN_O_EXLOCK = 0x20;
 
 export interface DarwinLockOptions {

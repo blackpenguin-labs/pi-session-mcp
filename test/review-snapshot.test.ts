@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { chmod, mkdir, readFile, rm, stat, symlink, utimes, writeFile } from "node:fs/promises";
+import { chmod, link, mkdir, readFile, rm, stat, symlink, utimes, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterAll, expect, it, vi } from "vitest";
 import { assertNoConversionDrivers, guardedGit, ensureSnapshotRoot, lockSnapshotExclusive, lockSnapshotShared, readSnapshotState, removeSnapshotState, snapshotPaths, trustedGit, verifyClean, verifySnapshot, writeSnapshotState } from "../src/review-snapshot.js";
@@ -8,8 +8,9 @@ import { removeTemporaryRoots, temporaryRoot } from "./temporary-roots.js";
 
 afterAll(removeTemporaryRoots);
 const gitBinary = ["/usr/bin/git", "/bin/git"].find((path) => isTrustedSystemBinary(path));
-// Snapshots are Linux-only in this release; the real-Git cases run where the feature runs.
-const realGit = it.skipIf(!gitBinary || process.platform !== "linux");
+// Snapshots run on Linux and macOS; the real-Git cases run wherever a trusted Git exists.
+// Every real-Git case carries an explicit timeout.
+const realGit = it.skipIf(!gitBinary);
 
 async function fixture() {
   const home = await temporaryRoot("snapshot-git-");
@@ -77,14 +78,14 @@ realGit("detects executable-bit changes even when source disables fileMode", asy
   const f = await fixture(); f.source("config", "core.fileMode", "false");
   await chmod(join(f.worktree, "file"), 0o755);
   await modified(verifySnapshot(f.git, f.worktree, f.binding));
-});
+}, 15_000);
 realGit("detects moved HEAD, wrong tree, missing base and gitlinks", async () => {
   const f = await fixture(); const verify = () => verifySnapshot(f.git, f.worktree, f.binding);
   f.work("checkout", "--detach", f.binding.base); await modified(verify()); f.work("checkout", "--detach", f.binding.head);
   await modified(verifySnapshot(f.git, f.worktree, { ...f.binding, tree: "0".repeat(40) }));
   await modified(verifySnapshot(f.git, f.worktree, { ...f.binding, base: "0".repeat(40) }));
   f.work("update-index", "--add", "--cacheinfo", `160000,${f.binding.base},sub`); await modified(verify());
-});
+}, 15_000);
 realGit("does not refresh the index during verification", async () => {
   const f = await fixture();
   const index = f.work("rev-parse", "--path-format=absolute", "--git-path", "index");
@@ -97,20 +98,20 @@ realGit("does not refresh the index during verification", async () => {
   const controlRewrote = (await stat(index)).mtimeMs !== beforeStat.mtimeMs || !(await readFile(index)).equals(before);
   expect(typeof controlRewrote).toBe("boolean");
   if (!controlRewrote) console.error("snapshot index control: plain git status did not rewrite index on this Git/filesystem");
-});
+}, 15_000);
 realGit("rejects a worktree-only conditional clean filter", async () => {
   const f = await fixture(); const config = join(f.home, "filter-config");
   await writeFile(config, "[filter \"example\"]\n clean = false\n");
   f.source("config", "--add", "includeIf.gitdir:**/worktrees/**.path", config);
   await assertNoConversionDrivers(f.git, f.repo);
   await modified(verifySnapshot(f.git, f.worktree, f.binding));
-});
+}, 15_000);
 realGit("rejects source smudge drivers and enabled fsmonitor", async () => {
   const f = await fixture(); f.source("config", "filter.example.smudge", "false");
   await expect(assertNoConversionDrivers(f.git, f.repo)).rejects.toMatchObject({ code: "snapshot_source_unsupported" });
   f.source("config", "--unset", "filter.example.smudge"); f.source("config", "core.fsmonitor", "true");
   await expect(assertNoConversionDrivers(f.git, f.repo)).rejects.toMatchObject({ code: "snapshot_source_unsupported" });
-});
+}, 15_000);
 it("refuses untrusted binaries and bounds runtime and output", async () => {
   expect(trustedGit({ candidates: ["/not-trusted"], isTrustedBinary: () => false })).toBeUndefined();
   const home = await temporaryRoot("snapshot-script-"); const script = join(home, "git");
@@ -173,7 +174,9 @@ it("settles a stopped run although the group kill fails", async () => {
     if (pid > 0) try { process.kill(pid, "SIGKILL"); } catch { /* already gone */ }
   }
 }, 40_000);
-it.skipIf(process.platform !== "linux")("shares locks, excludes other holders and requires the root", async () => {
+// The lock is the trusted `flock` on Linux and the open-time kernel lock (O_SHLOCK/O_EXLOCK)
+// on macOS; the contract this proves is the same on both.
+it("shares locks, excludes other holders and requires the root", async () => {
   const home = await temporaryRoot("snapshot-lock-"); const paths = snapshotPaths(home, "review");
   await expect(lockSnapshotShared(paths)).rejects.toMatchObject({ code: "snapshot_unavailable" });
   await expect(lockSnapshotExclusive(paths)).rejects.toMatchObject({ code: "snapshot_unavailable" });
@@ -182,7 +185,22 @@ it.skipIf(process.platform !== "linux")("shares locks, excludes other holders an
   await a.release(); await b.release(); const c = await lockSnapshotExclusive(paths);
   await expect(lockSnapshotShared(paths)).rejects.toMatchObject({ code: "snapshot_unavailable" }); await c.release(); await c.release();
   const d = await lockSnapshotShared(paths); await d.release(); const e = await lockSnapshotExclusive(paths); await e.release();
-});
+}, 15_000);
+it("refuses an existing lock file with a wrong mode and leaves it unchanged", async () => {
+  const home = await temporaryRoot("snapshot-lock-mode-"); const paths = snapshotPaths(home, "review"); await ensureSnapshotRoot(paths);
+  await writeFile(paths.lock, ""); await chmod(paths.lock, 0o644);
+  await expect(lockSnapshotShared(paths)).rejects.toMatchObject({ code: "snapshot_unavailable" });
+  await expect(lockSnapshotExclusive(paths)).rejects.toMatchObject({ code: "snapshot_unavailable" });
+  expect((await stat(paths.lock)).mode & 0o7777).toBe(0o644);
+}, 15_000);
+it("never changes a foreign file that the lock path is hard-linked to", async () => {
+  const home = await temporaryRoot("snapshot-lock-link-"); const paths = snapshotPaths(home, "review"); await ensureSnapshotRoot(paths);
+  const foreign = join(home, "foreign"); await writeFile(foreign, "x"); await chmod(foreign, 0o755);
+  await link(foreign, paths.lock);
+  await expect(lockSnapshotShared(paths)).rejects.toMatchObject({ code: "snapshot_unavailable" });
+  await expect(lockSnapshotExclusive(paths)).rejects.toMatchObject({ code: "snapshot_unavailable" });
+  expect((await stat(foreign)).mode & 0o7777).toBe(0o755);
+}, 15_000);
 it("accepts shared ancestors with ordinary modes but keeps the product's components private", async () => {
   const home = await temporaryRoot("snapshot-root-");
   await mkdir(join(home, ".local", "state"), { recursive: true, mode: 0o755 });

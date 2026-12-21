@@ -9,7 +9,8 @@ import { removeTemporaryRoots, temporaryRoot } from "./temporary-roots.js";
 
 afterAll(removeTemporaryRoots);
 const binary = ["/usr/bin/git", "/bin/git"].find((path) => isTrustedSystemBinary(path));
-const realGit = it.skipIf(!binary || process.platform !== "linux");
+// Snapshots run on Linux and macOS; the real-Git cases run wherever a trusted Git exists.
+const realGit = it.skipIf(!binary);
 async function fixture() {
   const home = await temporaryRoot("snapshot-guard-");
   const repo = join(home, "repo"); await mkdir(repo);
@@ -34,7 +35,7 @@ realGit("acquires and verifies a binding, then releases the shared lease", async
   await writeFile(join(f.paths.worktree, "file"), "edit");
   await expect(lease.verify()).rejects.toMatchObject({ code: "snapshot_modified" });
   await lease.release(); await lease.release(); const lock = await lockSnapshotExclusive(f.paths); await lock.release();
-});
+}, 15_000);
 realGit("rejects worktree config redirection during verification", async () => {
   const f = await fixture(); await writeSnapshotState(f.paths, f.state);
   const lease = await f.guard.acquire("review", f.paths.worktree);
@@ -47,12 +48,12 @@ realGit("rejects worktree config redirection during verification", async () => {
     await expect((await import("../src/review-snapshot.js")).verifySnapshot(git, f.paths.worktree, f.state)).rejects.toMatchObject({ code: "snapshot_modified" });
     await expect(lease.verify()).rejects.toMatchObject({ code: "snapshot_modified" });
   } finally { await lease.release(); }
-});
+}, 15_000);
 realGit("rejects a symlink occupant even when it resolves to the requested tree", async () => {
   const f = await fixture(); await writeSnapshotState(f.paths, f.state);
   const other = join(f.home, "other"); await rename(f.paths.worktree, other); await symlink(other, f.paths.worktree);
   await expect(f.guard.acquire("review", other)).rejects.toMatchObject({ code: "snapshot_unavailable" });
-});
+}, 15_000);
 realGit("rejects mismatch, absent or incomplete state, wrong source, busy and missing Git", async () => {
   const f = await fixture(); const acquire = () => f.guard.acquire("review", f.paths.worktree);
   await expect(f.guard.acquire("review", f.repo)).rejects.toMatchObject({ code: "snapshot_unavailable" });
@@ -64,4 +65,4 @@ realGit("rejects mismatch, absent or incomplete state, wrong source, busy and mi
   await expect(createSnapshotGuard({ home: f.home, workspaceModes: f.modes, git: undefined }).acquire("review", f.paths.worktree)).rejects.toMatchObject({ code: "snapshot_unavailable" });
   await writeFile(join(f.paths.worktree, "file"), "modified"); await expect(acquire()).rejects.toMatchObject({ code: "snapshot_modified" });
   const after = await lockSnapshotExclusive(f.paths); await after.release();
-});
+}, 15_000);
