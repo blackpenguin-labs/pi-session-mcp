@@ -39,6 +39,21 @@ real("plans without writes, applies under a real guardian, verifies and retarget
   expect((await readSnapshotState(f.paths))?.head).toBe(f.base);
   const result = await f.run({ remove: true }); expect(result).toMatchObject({ findings: [{ code: "snapshot_removed" }] }); expect(JSON.stringify(result)).not.toContain(f.home);
 }, 15_000);
+it("reports snapshot_unsupported_platform only for mutation on a platform without mutating setup", async () => {
+  const f = await fixture();
+  const request: SnapshotRequest = { alias: "review", apply: true, remove: false, discard: false, base: f.base, head: f.head };
+  const run = (change: Partial<SnapshotRequest>, deps: Partial<import("../src/setup-snapshots.js").SnapshotDependencies>) =>
+    runSnapshotOperation(join(f.home, "config.json"), { ...request, ...change }, { home: f.home, gitOptions: { env: f.env }, ...deps });
+  // A platform that has no mutating setup at all keeps failing the same way, before any write.
+  expect(await run({ apply: true }, { platform: "win32" })).toMatchObject({ exitCode: 1, findings: [{ code: "snapshot_unsupported_platform" }] });
+  await expect(stat(f.paths.root)).rejects.toMatchObject({ code: "ENOENT" });
+  // A dry run does not mutate, so it stays available there.
+  expect(await run({ apply: false }, { platform: "win32" })).toMatchObject({ findings: [{ code: "snapshot_planned" }] });
+  // Linux and macOS both have mutating setup and must not report the code.
+  for (const platform of ["linux", "darwin"] as const) {
+    expect((await run({ apply: false }, { platform })).findings?.map((finding) => finding.code)).not.toContain("snapshot_unsupported_platform");
+  }
+}, 15_000);
 real("overrides global relative worktree paths throughout the lifecycle", async () => {
   const f = await fixture(); const global = join(f.home, "global"); await writeFile(global, "[worktree]\n useRelativePaths = true\n");
   const request: SnapshotRequest = { alias: "review", apply: true, remove: false, discard: false, base: f.base, head: f.head };
