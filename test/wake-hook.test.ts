@@ -31,14 +31,6 @@ describe("hook input parsing", () => {
   it("re-arms on a pi_turn_get that still shows the turn running, in every shape", () => {
     for (const response of shapes(running)) expect(parseHookInput(hookInput("pi_turn_get", response))).toEqual(target);
   });
-  it("arms for the server name that the Claude Code plugin produces", () => {
-    const server = "plugin_pi-session-mcp_pi-session-mcp";
-    expect(parseHookInput(hookInput("pi_session_prompt", promptPayload, server))).toEqual(target);
-    expect(parseHookInput(hookInput("pi_turn_get", running, server))).toEqual(target);
-    for (const other of ["plugin_other_pi-session-mcp", "plugin_pi-session-mcp_other", "plugin_pi-session-mcp_pi-session-mcp2", "plugin_pi-session-mcp"]) {
-      expect(parseHookInput(hookInput("pi_session_prompt", promptPayload, other)), other).toBeUndefined();
-    }
-  });
   it("ignores writer registrations and rejects look-alike server names", () => {
     expect(parseHookInput(hookInput("pi_session_prompt", promptPayload, "pi-coding-review-w1"))).toBeUndefined();
     expect(parseHookInput(hookInput("pi_turn_get", running, "pi-coding-code_x-y-w16"))).toBeUndefined();

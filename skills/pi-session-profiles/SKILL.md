@@ -23,10 +23,16 @@ and container acceptance.
 
 Use `PI_SESSION_MCP_CONFIG` from the environment without printing its value.
 If unset, read that variable from the client's own registration of the
-`pi-session-mcp` server. If neither supplies it, ask the operator. Never guess
+`pi-session-mcp` server, or for the Claude Code plugin from its `config_path`
+setting. If neither supplies it, ask the operator. Never guess
 the configuration path.
 
 ## 2. Inventory
+
+The Claude Code plugin puts no command on `PATH`. If the `pi-session-mcp-*`
+commands below are missing, ask the operator to install the same package
+version globally (`npm install -g pi-session-mcp@<version>`; the version is in
+`pi_capabilities_get`).
 
 Run `pi-session-mcp-doctor --json` and
 `pi-session-mcp-setup --list-models`. Read the configuration and the adjacent

@@ -5,8 +5,8 @@ this record accepts it.
 
 - Amends [ADR 0003](0003-post-mvp-maintenance.md), which plans no new feature
   phase, for distribution only.
-- Extends [ADR 0011](0011-turn-events-and-controller-wake.md): the wake program
-  also accepts the plugin's tool names.
+- Extends [ADR 0011](0011-turn-events-and-controller-wake.md): the plugin runs
+  the wake program behind a name adapter.
 - Implements [#345](https://github.com/blackpenguin-labs/pi-session-mcp/issues/345).
 
 ## Context
@@ -18,7 +18,7 @@ package.
 
 ## Decision
 
-- `plugin/` holds a wrapper with no code of its own. Its `package.json` depends on
+- `plugin/` holds a wrapper whose only code is the hook's name adapter. Its `package.json` depends on
   the published package at one exact version, with a committed lockfile.
   Claude Code installs that tree without lifecycle scripts.
 - `.claude-plugin/marketplace.json` at the repository root lists it.
@@ -26,8 +26,9 @@ package.
   installs no dependencies for a plugin whose skills point into `node_modules`.
 - The path of the configuration file is the plugin's one user setting, passed as
   `PI_SESSION_MCP_CONFIG`.
-- The wake hook ships in the plugin. The wake program accepts the plugin's
-  server name besides the registered one, and no other.
+- The wake hook ships in the plugin as `plugin/hooks/wake.mjs`. It renames this
+  plugin's tool names to the registered ones and runs the packaged wake program,
+  so the published version needs no change.
 - `setup` is unchanged. It remains the way to provision writers and to register
   Codex, and it does not detect the plugin.
 
@@ -36,6 +37,8 @@ package.
 - The repository root as the plugin: it has no built files.
 - A marketplace entry with an `npm` source: the package would need plugin files
   and a shrinkwrap, which also changes installations without the plugin.
+- Teaching the wake program the plugin's names: the plugin would poll, or a
+  controller would wait without a wake, until a new package release.
 - A Codex plugin: in a trial Codex installed no dependencies and showed the
   plugin path variable unexpanded.
 
