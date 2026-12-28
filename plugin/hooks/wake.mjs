@@ -34,7 +34,15 @@ async function* rewritten(source) {
   yield Buffer.from(toRegisteredName(Buffer.concat(chunks).toString("utf8")), "utf8");
 }
 
-if (process.argv[1] !== undefined && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+function isEntryPoint() {
+  try {
+    return realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+  } catch {
+    return false; // imported, or the script's path is gone: nothing to do, and no stack trace
+  }
+}
+
+if (isEntryPoint()) {
   try {
     const stdin = Readable.from(rewritten(process.stdin), { objectMode: false });
     Object.defineProperty(process, "stdin", { configurable: true, get: () => stdin });
