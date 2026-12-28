@@ -293,7 +293,11 @@ the release is on npm, never in the release pull request:
 3. Run `npx vitest run test/claude-plugin.test.ts`.
 4. Install the plugin from the pull request branch into a disposable
    configuration directory (`CLAUDE_CONFIG_DIR`) and check that
-   `claude plugin list` reports it enabled.
+   `claude plugin list` reports it enabled and `claude mcp list`, run in a
+   trusted folder, reports its server connected.
+5. In a Claude Code session with that configuration directory, call
+   `pi_capabilities_get` through the plugin and check that `server.version` is
+   the new version. If you do not run it, say so in the pull request.
 
 The controller skills in `plugin/skills/` are copies of `skills/`; a change to
 one of those skills copies it in the same pull request. An existing installation

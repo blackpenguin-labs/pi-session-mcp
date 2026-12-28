@@ -17,11 +17,18 @@ Code, and a configuration file ([Configure](installation.md#2-configure)).
 
 If `setup` registered Pi Session MCP for Claude Code before, remove that
 registration first. Otherwise Claude Code starts two servers and lists the
-skills twice. Repeat for each scope that you registered:
+skills twice. `setup` needs `PI_SESSION_MCP_CONFIG` to point at the
+configuration it registered, else it stops with `config_required`:
 
 ```bash
-pi-session-mcp-setup --remove --target claude-code:user:pi-session-mcp
+PI_SESSION_MCP_CONFIG=/absolute/path/to/pi-session-mcp.json \
+  pi-session-mcp-setup --remove --target claude-code:user:pi-session-mcp
+claude mcp list
 ```
+
+Repeat for each scope that you registered, and install the plugin only when
+`claude mcp list` no longer shows `pi-session-mcp`. A registration that `setup`
+did not create is removed with `claude mcp remove`.
 
 Then add the marketplace from GitHub and install the plugin:
 
@@ -47,7 +54,7 @@ the server does not start.
   `mcp__pi-session-mcp__<tool>` do not match them.
 - **No executables on the `PATH`.** For `pi-session-mcp-provider` (sign-in and
   keys), `pi-session-mcp-doctor` and the writer operations of
-  `pi-session-mcp-setup`, install the same version globally
+  `pi-session-mcp-setup`, which the `pi-session-profiles` skill uses, install the same version globally
   (`npm install -g pi-session-mcp@<version>`) and set `PI_SESSION_MCP_CONFIG`.
   Do not pass `--target` for Claude Code: that registers a second server. The
   `setup` commands cannot see the plugin and do not warn about it.
@@ -58,12 +65,11 @@ the server does not start.
 
 ## Wake hook
 
-The plugin's hook runs `dist/wake-main.js` of the installed package. Set
+The plugin's hook is `plugin/hooks/wake.mjs`. It renames the plugin's tool in the
+hook input to the registered name and runs `dist/wake-main.js` of the installed
+package, which knows only that name. Set
 `events.delivery` to `spool` in the configuration to use it; the limits in
 [Installation](installation.md#wake-the-controller-claude-code) apply.
-
-Version 0.23.2 does not accept the plugin's tool names. With that version the
-hook exits without a wake and the controller polls.
 
 ## Update and remove
 
