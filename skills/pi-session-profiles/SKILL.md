@@ -9,24 +9,28 @@ Carry out the request on this machine without asking for approval at each step.
 A skill grants no rights. Use the documented configuration and writer rules,
 not guessed providers, models or workarounds.
 
-Find the installed package root as described in
-[docs/skills.md](../../docs/skills.md). Read the relevant package-relative
-documentation before changing anything:
-[docs/installation.md](../../docs/installation.md),
-[docs/skills.md](../../docs/skills.md),
-[docs/execution-modes.md](../../docs/execution-modes.md) and
-[docs/pi-extensions-design.md](../../docs/pi-extensions-design.md). Resolve these names from the package root, not from a client-installed skill
-copy. They define profile fields, skill selection, extensions, sandbox shell
-and container acceptance.
+Find the installed package root as described in its `docs/skills.md`; with the
+Claude Code plugin it is `node_modules/pi-session-mcp` in the plugin directory.
+Read the relevant documentation before changing anything, always from the
+package root and not from a client-installed skill copy:
+`docs/installation.md`, `docs/skills.md`, `docs/execution-modes.md` and
+`docs/pi-extensions-design.md`. They define profile fields, skill selection,
+extensions, sandbox shell and container acceptance.
 
 ## 1. Find the configuration
 
 Use `PI_SESSION_MCP_CONFIG` from the environment without printing its value.
 If unset, read that variable from the client's own registration of the
-`pi-session-mcp` server. If neither supplies it, ask the operator. Never guess
+`pi-session-mcp` server, or for the Claude Code plugin from its `config_path`
+setting. If neither supplies it, ask the operator. Never guess
 the configuration path.
 
 ## 2. Inventory
+
+The Claude Code plugin puts no command on `PATH`. If the `pi-session-mcp-*`
+commands below are missing, ask the operator to install the same package
+version globally (`npm install -g pi-session-mcp@<version>`; the version is in
+`pi_capabilities_get`).
 
 Run `pi-session-mcp-doctor --json` and
 `pi-session-mcp-setup --list-models`. Read the configuration and the adjacent
@@ -52,7 +56,7 @@ Inspect adjacent `routing.json` as well: tier cells reference profile aliases
 and families. Preserve unrelated assignments; update affected routing entries
 when renaming or retiring a profile, and reconnect clients after changes. An
 unknown alias makes routing inactive. Use `pi-session-mcp-routing status` to
-inspect routing and see [ADR 0020](../../docs/adr/0020-tier-routing.md).
+inspect routing and see ADR 0020 (`docs/adr/0020-tier-routing.md`).
 
 An optional `maxOutputTokens` is a positive safe integer per-profile cap, absent by default. It must not exceed the model's catalog maximum; Doctor checks that comparison against the stored catalog offline and warns when it cannot compare. Re-provision writers after changing it. The cap also cuts legitimate large output and generally counts thinking tokens. A truncated legitimate tool call is not executed, costs another model step and may be repeated. A cap only helps well below what the idle timeout already bounds: at 137 tokens per second, 40,000 tokens take about 290 seconds.
 
@@ -126,8 +130,11 @@ intended settings, not just changed fields:
 This writes `execution-modes.json` and provisions writers. Preserve all intended
 settings from the inventory as `docs/execution-modes.md` requires. Then run
 `pi-session-mcp-setup --writer <name> --verify` for each writer and the documented
-client-target verification for the host registration. Stop and report any
-refused writer step instead of bypassing it.
+client-target verification for the host registration. The Claude Code plugin has
+no such registration, so `setup --verify --target` fails there with
+`registration_not_equivalent`: skip it, and after an MCP reconnect call
+`pi_capabilities_get` through the plugin instead. Stop and report any refused
+writer step instead of bypassing it.
 
 ## 9. Report
 

@@ -66,7 +66,7 @@ Read each profile's `maxTurnSeconds` from capabilities (`null` means no server l
 
 ### Event delivery
 
-`pi_capabilities_get` reports `events.delivery`. Use the wake only when it is `spool` **and** you are Claude Code in an interactive or stream-json session with the `pi-session-mcp-wake` hook installed by setup. Otherwise poll as described below. Codex and one-shot `claude -p` runs always poll.
+`pi_capabilities_get` reports `events.delivery`. Use the wake only when it is `spool` **and** you are Claude Code in an interactive or stream-json session with the `pi-session-mcp-wake` hook installed by setup or by the Claude Code plugin. Otherwise poll as described below. Codex and one-shot `claude -p` runs always poll.
 
 - After `pi_session_prompt` returns a running turn, do not poll it and do not sleep. Start other tasks or end your turn.
 - A system reminder `pi-session-mcp: turn <turnId> of session <sessionId> is <state>.` means that turn should be terminal. Read it once with `pi_turn_get` and continue as in section 7. If that read still shows `running`, the read itself re-arms the wake; wait again. With several running turns, each wake names one turn; read only that one.
