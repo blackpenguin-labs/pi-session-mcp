@@ -469,6 +469,9 @@ not prove a container writer. See [Execution modes](execution-modes.md) and
 
 ## 1. Install
 
+In Claude Code you can use the [plugin](claude-code-plugin.md) instead of steps 1
+and 4; it needs the configuration of step 2.
+
 ### From npm
 
 ```bash

@@ -280,6 +280,25 @@ Steps:
    [Acceptance](acceptance.md) and push it to the release pull request. Name
    the release in the pull request's title and description.
 
+## Update the Claude Code plugin
+
+The plugin in `plugin/` pins a published version
+([ADR 0023](adr/0023-claude-code-plugin.md)), so it moves in a pull request after
+the release is on npm, never in the release pull request:
+
+1. Set the new version in `plugin/.claude-plugin/plugin.json` and in both places
+   of `plugin/package.json`.
+2. In `plugin/`, run `npm install --package-lock-only --ignore-scripts`, then
+   `npm audit`, and name remaining advisories in the pull request.
+3. Run `npx vitest run test/claude-plugin.test.ts`.
+4. Install the plugin from the pull request branch into a disposable
+   configuration directory (`CLAUDE_CONFIG_DIR`) and check that
+   `claude plugin list` reports it enabled.
+
+The controller skills in `plugin/skills/` are copies of `skills/`; a change to
+one of those skills copies it in the same pull request. An existing installation
+receives plugin files only when the plugin version changes.
+
 ## Publish a release
 
 After the release pull request is merged and CI is green on the merge commit:

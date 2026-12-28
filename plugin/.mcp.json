@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pi-session-mcp": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/node_modules/pi-session-mcp/dist/main.js"],
+      "env": { "PI_SESSION_MCP_CONFIG": "${user_config.config_path}" }
+    }
+  }
+}
