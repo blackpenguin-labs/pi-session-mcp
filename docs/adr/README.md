@@ -27,3 +27,4 @@ record can narrow or extend an earlier one; the record itself says so.
 | [0020](0020-tier-routing.md) | Tier routing |
 | [0021](0021-provider-credentials.md) | Opt-in provider credentials and operator-defined providers |
 | [0022](0022-account-sign-in.md) | Owner-operated account sign-in for built-in providers |
+| [0023](0023-claude-code-plugin.md) | Claude Code plugin for distribution |

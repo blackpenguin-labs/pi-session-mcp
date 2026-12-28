@@ -1,0 +1,17 @@
+{
+  "name": "pi-session-mcp",
+  "version": "0.23.2",
+  "description": "Delegate work to Pi coding-agent sessions under rules that you set",
+  "author": { "name": "blackpenguin-labs" },
+  "homepage": "https://github.com/blackpenguin-labs/pi-session-mcp#readme",
+  "repository": "https://github.com/blackpenguin-labs/pi-session-mcp",
+  "license": "MIT",
+  "userConfig": {
+    "config_path": {
+      "type": "file",
+      "title": "Configuration file",
+      "description": "Absolute path of your pi-session-mcp.json. Create it before you enable the plugin.",
+      "required": true
+    }
+  }
+}

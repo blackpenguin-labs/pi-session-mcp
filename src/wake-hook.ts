@@ -13,8 +13,8 @@ import { WRITER_NAME_PATTERN } from "./writer-state.js";
  * Trust model. An event is a wake trigger only; it carries no instruction and no content. Writer
  * namespaces (`<home>/.local/state/pi-session-mcp/writers/<name>/events/`, see `writerEventsDir`) are writable by the
  * worker inside that writer's container, which can create any file, directory or symlink there. The spool is therefore read defensively:
- * - Only `mcp__pi-session-mcp__*` arms the hook (ADR 0012: relayed writer sessions report through the host
- *   spool), and it reads the top-level `<events>/inst-*` directories only. No writer directory and no old
+ * - Only `mcp__pi-session-mcp__*` and the plugin form `mcp__plugin_pi-session-mcp_pi-session-mcp__*` (ADR 0023)
+ *   arm the hook (ADR 0012: relayed writer sessions report through the host spool), and it reads the top-level `<events>/inst-*` directories only. No writer directory and no old
  *   `<events>/writer-<name>/` location is read. The writer namespace type and its scan remain for spools that
  *   writers of older releases may still hold; the claim key carries the namespace.
  * - Every directory is opened with `O_NOFOLLOW|O_DIRECTORY`, checked on the handle (a directory of this user)
@@ -47,7 +47,8 @@ export const NO_SPOOL_GRACE_MS = 2000;
 export const CLAIM_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 export const CLAIM_CLEANUP_MAX_ENTRIES = 4096;
 
-const WAKE_TOOL_PATTERN = /^mcp__pi-session-mcp__(pi_session_prompt|pi_turn_get)$/;
+/** The registered server name, and the name Claude Code gives the server of the plugin in `plugin/` (ADR 0023). */
+const WAKE_TOOL_PATTERN = /^mcp__(?:pi-session-mcp|plugin_pi-session-mcp_pi-session-mcp)__(pi_session_prompt|pi_turn_get)$/;
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const INSTANCE_DIR_PATTERN = /^inst-[0-9a-f]{16}$/;
 const MAX_CONTENT_BLOCKS = 32;
