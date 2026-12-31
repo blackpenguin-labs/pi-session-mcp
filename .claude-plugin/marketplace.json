@@ -1,0 +1,12 @@
+{
+  "name": "pi-session-mcp",
+  "description": "Claude Code plugin for Pi Session MCP",
+  "owner": { "name": "blackpenguin-labs" },
+  "plugins": [
+    {
+      "name": "pi-session-mcp",
+      "source": "./plugin",
+      "description": "Delegate work to Pi coding-agent sessions under rules that you set"
+    }
+  ]
+}

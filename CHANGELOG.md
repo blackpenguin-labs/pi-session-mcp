@@ -4,6 +4,13 @@
 
 ### Added
 
+- A Claude Code plugin ([ADR 0023](docs/adr/0023-claude-code-plugin.md),
+  [guide](docs/claude-code-plugin.md)) with a marketplace file at the repository
+  root. It installs the published package 0.23.2 from a locked dependency tree
+  and brings the controller skills and the wake hook. `setup` is unchanged and
+  does not detect the plugin. The orchestration skill names the plugin as a
+  source of the wake hook, and the profiles skill names what the plugin does not
+  put on `PATH`.
 - Review snapshots ([ADR 0015](docs/adr/0015-review-snapshots.md)) run on
   macOS with the same contract as on Linux. The slot lease and the setup
   fence use the kernel lock taken at open time (`O_SHLOCK`/`O_EXLOCK` with

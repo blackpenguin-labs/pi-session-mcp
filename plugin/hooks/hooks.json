@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "mcp__plugin_pi-session-mcp_pi-session-mcp__pi_session_prompt|mcp__plugin_pi-session-mcp_pi-session-mcp__pi_turn_get",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/wake.mjs\" --budget-ms 1800000",
+            "timeout": 1860,
+            "asyncRewake": true
+          }
+        ]
+      }
+    ]
+  }
+}
