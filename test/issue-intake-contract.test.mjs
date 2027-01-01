@@ -107,16 +107,18 @@ describe("synthetic PR qualification", () => {
     ["one matching issue", "Closes #42", true],
     ["a filled-in PR template", prTemplate.replace(/^Closes #$/m, "Closes #42"), true],
     ["multiple issues", "Closes #42. Closes #43.", false],
+    ["multiple visible issues around a comment", "Closes #42\n<!-- Template note -->\nCloses #43", false],
     ["duplicate issue", "Closes #42\nFixes #42", false],
     ["mismatch", "Closes #43", false],
     ["external issue", "Closes other/project#42", false],
     ["ambiguous list", "Closes #42, #43", false],
     ["missing issue", "Closes #", false],
   ])("handles %s", (_name, body, expected) => {
-    const visibleBody = body.replace(/<!--[\s\S]*?-->/g, "");
-    const closingDirectives = visibleBody.match(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+(?:[#]|\S+[#/])\S*/gi) ?? [];
-    expect(visibleBody.split("\n").includes(`Closes #${issueNumber}`) &&
-      closingDirectives.length === 1).toBe(expected);
+    // Match comments and directives as separate spans in the synthetic Markdown.
+    const spans = body.matchAll(/<!--[\s\S]*?-->|(?<standalone>^Closes #[1-9][0-9]*$)|(?<other>\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+(?:[#]|\S+[#/])\S*)/gim);
+    const closingDirectives = [...spans].filter(({ groups }) => groups.standalone || groups.other);
+    expect(closingDirectives.length === 1 &&
+      closingDirectives[0].groups.standalone === `Closes #${issueNumber}`).toBe(expected);
   });
 
   it("keeps the manual PR template and native verify requirements", () => {
