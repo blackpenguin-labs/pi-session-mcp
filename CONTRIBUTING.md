@@ -48,6 +48,10 @@ criteria and a way to verify them, so that a person or a coding agent can carry
 the issue out and a reviewer can check it. Pull requests use
 [`.github/pull_request_template.md`](.github/pull_request_template.md).
 
+The maintenance form includes optional fields for the
+[read-only issue intake contract](docs/issue-intake.md). Manual contributions
+can leave them blank.
+
 - Keep a pull request to one focused change, and name every issue it addresses
   with its own closing keyword (`Closes #12. Closes #13.`).
 - Run the checks above and `npm audit` before opening it.

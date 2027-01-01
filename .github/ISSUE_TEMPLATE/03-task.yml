@@ -42,6 +42,36 @@ body:
     attributes:
       label: Scope
       description: Files or areas to change, and what must not change.
+  - type: markdown
+    attributes:
+      value: |
+        The next four fields are optional for manual contributions. For the read-only qualification contract, see [Issue intake](https://github.com/blackpenguin-labs/pi-session-mcp/blob/main/docs/issue-intake.md).
+  - type: textarea
+    id: write_areas
+    attributes:
+      label: Write areas
+      description: Exact repository-relative file paths, one per line.
+      placeholder: docs/tool-contracts.md
+  - type: dropdown
+    id: blocked
+    attributes:
+      label: Blocked
+      options:
+        - "no"
+        - "yes"
+  - type: input
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: 'Enter none or one local issue reference such as #12. Describe more complex dependencies in Scope for manual handling.'
+      placeholder: none
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      options:
+        - low
+        - higher
   - type: textarea
     id: references
     attributes:
