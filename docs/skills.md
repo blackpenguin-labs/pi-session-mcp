@@ -495,16 +495,16 @@ clients. The worker skills are for Pi profiles and are used through `builtin:`. 
 own belong in the clients' native skill directories; setup does not manage
 them.
 
-### Install by hand where setup is unsupported
+### Install the controller skills by hand
 
-Where `setup` does not run, copy the directory; do not link it. Copy
+If you use the [Codex plugin](codex-plugin.md) or `setup` is unavailable, copy
 `skills/pi-session-orchestration` from the installed package (in an npm
 installation `"$(npm root -g)/pi-session-mcp/skills/pi-session-orchestration"`)
 to `~/.claude/skills/` or `.claude/skills/` of a project for Claude Code, or to
 `~/.agents/skills/` for Codex. Also copy `skills/pi-session-profiles` from the
-same package root into the same client skill directory. Repeat both copies
-after a package update; nothing keeps a manual copy current. Do not replace an existing skill of the same name
-without checking it first.
+same package root into the same client skill directory. Check for an existing
+skill of the same name before replacing it. Refresh both copies after a
+package update. To undo the manual installation, remove the copies you installed.
 
 Neither client needs a skill to call the Pi Session MCP tools; the skill only
 describes the working method. Headless `codex exec` runs still need the

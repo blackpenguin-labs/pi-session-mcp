@@ -479,9 +479,9 @@ npm install -g pi-session-mcp@<version>
 pi-session-mcp-doctor --json | head -c 200
 ```
 
-This installs the built package with its three executables `pi-session-mcp`,
-`pi-session-mcp-setup` and `pi-session-mcp-doctor`. Name an exact version, so
-that an upgrade is a deliberate step. The Doctor call fails with
+This installs the built server, the bundled skills and the CLI tools,
+including `pi-session-mcp-setup` and `pi-session-mcp-doctor`. Name an exact
+version so that an upgrade is a deliberate step. The Doctor call fails with
 `config_missing` until step 2 is done; it only confirms that the executables
 run.
 
@@ -656,12 +656,13 @@ Rules:
 A `coding` profile restricts the Pi tools that a session may use. It is not an
 operating-system sandbox; see the [threat model](threat-model.md).
 
-The server, Doctor and `setup` take the configuration path only from
+The server, Doctor and direct client setup take the configuration path from
 `PI_SESSION_MCP_CONFIG`. Without it the server does not start and Doctor
 reports `config_missing`. There is no default file: a server's working
 directory is the client's project, so a file found there must never become the
-policy. Each registration stores the absolute configuration path, so registered
-clients do not depend on your shell environment.
+policy. Direct registrations store the absolute configuration path in the
+client settings. The [local Codex plugin](codex-plugin.md) forwards
+`PI_SESSION_MCP_CONFIG` from the environment used to launch Codex.
 
 ### Choose repository execution modes
 
@@ -1014,8 +1015,9 @@ Execution-mode changes also require a new server process; setup reports
 `controllers_restart_required` after applying a mode change and never restarts
 controllers itself. See the [restart rule](execution-modes.md#restart-rule).
 
-The configuration path is part of the registration. Editing the file in place
-needs no new registration; moving it does.
+If you move the configuration file, recreate any direct registration with the
+new path. For the Codex plugin, set `PI_SESSION_MCP_CONFIG` to the new absolute
+path in the environment used to launch Codex, then restart Codex.
 
 ## Pi extensions
 

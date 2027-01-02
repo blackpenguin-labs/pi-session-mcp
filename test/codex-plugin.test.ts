@@ -44,3 +44,12 @@ it("runs the package executable and forwards the configuration variable by name"
     },
   });
 });
+
+it("links the Codex plugin guide to manual controller skill installation", async () => {
+  const [guide, skills] = await Promise.all([
+    readFile(new URL("docs/codex-plugin.md", root), "utf8"),
+    readFile(new URL("docs/skills.md", root), "utf8"),
+  ]);
+  expect(guide).toMatch(/\]\(skills\.md#install-the-controller-skills-by-hand\)/);
+  expect(skills).toMatch(/^### Install the controller skills by hand$/m);
+});
