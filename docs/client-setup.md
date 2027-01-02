@@ -1,8 +1,9 @@
 # Client setup reference
 
-This reference covers the prerequisites, the configuration format, manual client
-registration, the expected tool flow and troubleshooting. For a guided
-installation with upgrade and removal, start with [Installation](installation.md).
+Choose one integration per client. This reference covers **direct MCP
+registration**, including setup-managed and manual routes. For plugins,
+follow the [Claude Code](claude-code-plugin.md) or [Codex](codex-plugin.md)
+guide. For a first direct install, start with [Installation](installation.md).
 
 ## Prerequisites
 
@@ -15,14 +16,16 @@ installation with upgrade and removal, start with [Installation](installation.md
 
   A manual registration does not need these; see
   [Register without setup](installation.md#register-without-setup).
-- A local checkout of this repository
-- Existing local Pi authentication only when sending a real prompt
+- A [built release or npm installation](installation.md#1-install) on the
+  machine running the client, under the same local account.
+- A [configuration file](installation.md#2-configure). Live Pi sessions also
+  need local provider authentication.
 
 Pi Session MCP is a local, stdio-only MCP server for one trusted local MCP peer. It has no HTTP endpoint, web UI, resume support, remote access, or multi-user behavior. Sessions live in memory. The only persistent session record is the opt-in session history ([ADR 0019](adr/0019-opt-in-session-history.md), see [Session history](session-history.md)), which is off by default. The opt-in provider store ([ADR 0021](adr/0021-provider-credentials.md), see [provider credentials](installation.md#provider-credentials-and-custom-providers)) persists credential sources, API keys and custom provider definitions, and no session content.
 
 ## Build
 
-Install the locked dependencies and build the server:
+For a release checkout, install the locked dependencies and build the server:
 
 ```bash
 npm ci && npm run build
@@ -32,8 +35,9 @@ The MCP entry point is `dist/main.js`. Stdout is reserved exclusively for MCP st
 
 ## Offline Doctor and setup
 
-Doctor is a separate offline CLI path. It does not use MCP, Pi, a provider,
-credentials, or the network:
+Doctor checks the installed build and configuration offline. It needs no
+MCP connection, provider request or credentials. With an npm install, run
+`pi-session-mcp-doctor`. In a release checkout:
 
 ```bash
 npm run build:cli
@@ -176,8 +180,8 @@ customize the skill, run `--apply --customize-skill pi-session-orchestration`,
 edit the override, and run `--apply` for the target again. Design and trust
 rules: [setup lifecycle design](client-setup-design.md#skill-installation).
 
-Setup installs only `pi-session-orchestration` into clients. Worker skills are
-for Pi profiles and are selected through `builtin:` entries in `skillCatalog`.
+Worker skills belong to Pi profiles and are selected through `builtin:`
+entries in `skillCatalog`.
 
 ### Customize a shipped skill
 
@@ -287,7 +291,9 @@ registration, so `claude mcp` does not show it.
 
 ## Local configuration
 
-Create an unversioned JSON configuration file such as `pi-session-mcp.json`:
+Reuse your existing configuration. For a first install, follow the
+[configuration steps](installation.md#2-configure). This example shows how
+a configuration can declare more than one profile.
 
 ```json
 {
@@ -319,26 +325,31 @@ Use placeholders until a locally available provider/model pair is known. Do not 
 
 ## Register with Codex
 
-To use the installed executable through a local plugin, see
-[Codex plugin](codex-plugin.md). Choose one registration method.
+Use these commands for a manual user-scope registration under the account
+that runs Codex. For setup-managed ownership, use the
+[Codex setup target](installation.md#4-register-a-client) instead. Check
+`codex plugin list` and `codex mcp list` first. Remove any
+[Pi Session MCP plugin](codex-plugin.md#remove-the-plugin) before adding the
+direct entry. If the direct alias already exists, inspect it with
+`codex mcp get pi-session-mcp` and reuse it if its values match.
 
-Codex CLI 0.150.1 was locally confirmed with this command form. Replace every absolute-path placeholder with your local paths; use absolute paths for the Node executable, built entry point, and configuration file.
+Replace the three absolute-path placeholders with the configuration file,
+Node executable and built server entry point.
 
 ```bash
-codex mcp add pi-session-mcp --env 'PI_SESSION_MCP_CONFIG=/absolute/path/to/pi-session-mcp.json' -- '/absolute/path/to/node' '/absolute/path/to/pi-session-mcp/dist/main.js'
+codex mcp add pi-session-mcp \
+  --env 'PI_SESSION_MCP_CONFIG=/absolute/path/to/pi-session-mcp.json' \
+  -- '/absolute/path/to/node' '/absolute/path/to/pi-session-mcp/dist/main.js'
 ```
 
-Confirm the registration:
-
-```bash
-codex mcp list
-codex mcp get pi-session-mcp
-```
+[Verify the direct registration](#verify-direct-registration). To remove a
+manual entry, close Codex, run `codex mcp remove pi-session-mcp` and confirm
+the entry is gone with `codex mcp list`. Use the
+[owned removal](installation.md#remove) for a setup-managed target.
 
 `codex mcp add` and `codex mcp remove` rewrite `config.toml`. Codex CLI
 `0.162.0` groups all `[mcp_servers.*]` tables together and drops a comment
-directly above such a table; settings are preserved. Copy the file first if its
-comments matter to you.
+directly above such a table. Copy the file first if its comments matter to you.
 
 ### Run Codex without prompts
 
@@ -368,22 +379,64 @@ problem.
 
 ## Register with Claude Code
 
-Claude Code CLI 2.1.251 was locally confirmed with this command form. Replace every absolute-path placeholder with your local paths; use absolute paths for the Node executable, built entry point, and configuration file.
+Use these commands for a manual direct registration. For setup-managed
+ownership, use the [Claude Code setup target](installation.md#4-register-a-client)
+instead. Under the account that runs Claude Code, check `claude plugin list`
+and `claude mcp list`. Remove any
+[Pi Session MCP plugin](claude-code-plugin.md#remove) first. If the direct alias
+already exists, inspect it with `claude mcp get pi-session-mcp` and reuse it if
+its values and scope match.
+
+Use `user` across projects, `local` for a private entry in one project or
+`project` for a shared entry in the project's `.mcp.json`. Run from that
+project for `local` and `project`. The shared entry includes the absolute
+paths you supply. Replace the three placeholders below, using the Node
+installation you want Claude Code to launch.
 
 ```bash
-claude mcp add pi-session-mcp -s user -e PI_SESSION_MCP_CONFIG=/absolute/path/to/pi-session-mcp.json -- /absolute/path/to/node /absolute/path/to/pi-session-mcp/dist/main.js
+claude mcp add pi-session-mcp -s user \
+  -e 'PI_SESSION_MCP_CONFIG=/absolute/path/to/pi-session-mcp.json' \
+  -- '/absolute/path/to/node' '/absolute/path/to/pi-session-mcp/dist/main.js'
 ```
 
-`-s user` registers the server for the current user across projects; use `-s local` or `-s project` for a narrower scope. Confirm the registration:
-
-```bash
-claude mcp list
-claude mcp get pi-session-mcp
-```
-
-Removal: `claude mcp remove pi-session-mcp` (add `-s <scope>` matching how it was added if it is not in the default scope).
+[Verify the direct registration](#verify-direct-registration). To remove a
+manual entry, close Claude Code and run `claude mcp remove pi-session-mcp -s user`
+with the original scope. For `local` and `project`, run from the original
+project. Confirm removal with `claude mcp list`. Use the
+[owned removal](installation.md#remove) for a setup-managed target.
 
 Claude Code enforces each tool's declared JSON Schema (`additionalProperties: false`) client-side. A legacy `profile` field, raw `provider`/`model`/`thinkingLevel`, or any other unlisted field cannot be constructed through Claude Code's normal tool-calling interface — those inputs never reach the server from this client, so the server-side rejection of unknown fields exists as defense in depth rather than as the sole line of defense for a Claude Code peer.
+
+## Verify direct registration
+
+1. Run [offline Doctor](#offline-doctor-and-setup) against the intended
+   configuration.
+2. Run `codex mcp get pi-session-mcp` or `claude mcp get pi-session-mcp` and
+   compare the Node path, server entry point and configuration path. In Claude
+   Code, also confirm the intended scope. A setup-managed registration can
+   run `pi-session-mcp-setup --verify --target <client-target>` for this
+   comparison plus the bounded, provider-free MCP handshake and capabilities
+   check, including the applicable skill and hook checks.
+3. Restart the client in a trusted project and inspect `/mcp` for server
+   startup and tool discovery. Claude Code reports `Connected` in
+   `claude mcp list` when it can connect. If a project-scoped server is
+   pending approval, approve the intended server in that project before
+   checking again.
+4. To check aliases without a model, use [MCP Inspector](#run-the-server-by-hand)
+   against the same executable, arguments and configuration. List the eight
+   tools and call `pi_capabilities_get` with `{}`. This direct check exercises
+   the server separately. The client startup view exercises its registration.
+
+Doctor, server startup, tool discovery and `pi_capabilities_get` use no Pi
+provider. Asking the client model to make the capability call is a live
+client model interaction. A [Pi worker session](#expected-flow-and-lifecycle-deadlines)
+additionally needs an available worker model and its provider authentication.
+
+Manual registrations can use either or both
+[controller skills](skills.md#install-the-controller-skills-by-hand).
+Before copying, check for existing `pi-session-orchestration` and
+`pi-session-profiles` directories and preserve your custom copies. On removal,
+delete only the copies you installed for this route and no longer use.
 
 ## Run the server by hand
 
@@ -450,14 +503,21 @@ Prompts, provider errors, complete model objects, SDK identifiers, credential fi
 
 ## Verification status
 
-The acceptance levels and their procedures are in [Acceptance](acceptance.md).
+To test a setup change, use a disposable home and project, isolated
+`CLAUDE_CONFIG_DIR` and `CODEX_HOME`, and a synthetic read-only workspace
+and profile. Check a fresh install, a rerun with existing configuration
+and unrelated entries, and removal from the original scope. Check both
+controller skills and any wake hook applicable to the route. Stop at
+tool discovery and capabilities for provider-free testing. The
+[acceptance levels](acceptance.md) define the setup lifecycle harness and
+separate live model checks.
 
 ## Troubleshooting
 
 ### Server is not visible in Codex
 
 For a plugin installation, check the [plugin prerequisites and launch environment](codex-plugin.md#add-the-plugin).
-For a direct registration, run `codex mcp list` and `codex mcp get pi-session-mcp`. If it is absent or points at the wrong command, re-register it using the command above with absolute paths.
+For a direct registration, run `codex mcp list` and `codex mcp get pi-session-mcp`. Compare the command and configuration with the intended values. If an entry points elsewhere, decide which integration you want before replacing it.
 
 ### Build output is missing
 

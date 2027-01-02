@@ -1,22 +1,35 @@
 # Installation
 
-This guide installs Pi Session MCP for daily use, registers it with Codex or Claude
-Code, and covers configuration changes, upgrades and removal. Related documents:
+Choose **one route per client** on the Linux or macOS machine where you run it,
+under your own account, with Node.js 22.19.0 or newer.
 
-- [Client setup reference](client-setup.md): manual registration, the expected
-  tool flow and troubleshooting.
-- [Acceptance](acceptance.md): how a release is accepted.
-- [Execution modes](execution-modes.md): choose host, container or read-only per
-  repository; automated Linux container writers, readiness, collection and finish.
-- [Isolation setup](isolation-setup.md): rootless Podman prerequisites, what setup
-  automates and migration from hand-made writers.
-- [Building a custom writer image](writer-images.md): an image beyond the built-in
-  `node`, such as one with Go, Python with uv or Bun.
+| Client | Direct MCP registration | Plugin installation |
+| --- | --- | --- |
+| Claude Code | [Guided setup](#guided-installation) or [scoped direct setup](#4-register-a-client) | [GitHub marketplace plugin](claude-code-plugin.md), with its own pinned runtime and both controller skills |
+| Codex | [Guided setup](#guided-installation) or [user-scope direct setup](#4-register-a-client) | [Local marketplace plugin](codex-plugin.md), with the npm executable and optional controller skills |
+
+The numbered steps below cover direct registration. Follow the plugin guide
+instead for its installation, configuration, verification and removal. To
+switch, close the client and remove the old route from its original scope
+before adding the new one. Reuse the [configuration](#2-configure) and provider
+credentials. The [client setup reference](client-setup.md) also covers manual
+registration, the tool flow and troubleshooting.
+
+See [Acceptance](acceptance.md) for release checks, [Execution modes](execution-modes.md)
+for per-repository policy, [Isolation setup](isolation-setup.md) for rootless
+Podman and [Building a custom writer image](writer-images.md) for other toolchains.
 
 ## Guided installation
 
 On Linux or macOS with Node.js 22.19.0 or newer, download `install.sh` from
-the release, verify its published SHA-256, then run:
+the [release](https://github.com/blackpenguin-labs/pi-session-mcp/releases) and
+download its matching `install.sh.sha256`. From the download directory, run
+`sha256sum -c install.sh.sha256` on Linux or
+`shasum -a 256 -c install.sh.sha256` on macOS. The checksum checks that the
+files match. Review the script and release source before running it.
+
+Run it under the account that will use the client. In the interview select
+direct registrations only for clients you want to register this way.
 
 ```sh
 sh install.sh
@@ -170,7 +183,7 @@ An installation consists of these locations:
 | Configuration | a file outside the package, for example `~/.config/pi-session-mcp/pi-session-mcp.json` | Operator-owned, mode `0600`, never committed. |
 | Execution modes | `execution-modes.json` next to the configuration | Per-alias write policy; selected with `setup --repo`. See [Execution modes](execution-modes.md). |
 | Skill overrides (optional) | the `skills/` directory next to the configuration file, for example `~/.config/pi-session-mcp/skills/` | Your own or customized skills, plus `.pi-session-mcp-bases.json` and its lock file `.pi-session-mcp-bases.lock`. Created by you or by `setup --customize-skill`. See [Pi skills](#pi-skills). |
-| Controller skill | `~/.agents/skills/pi-session-orchestration` (Codex), `~/.claude/skills/pi-session-orchestration` or `<project>/.claude/skills/pi-session-orchestration` (Claude Code) | Written by `setup --apply`; see [Register a client](#4-register-a-client). |
+| Controller skills | [Client and scope directories](#controller-skill) | Direct setup installs `pi-session-orchestration` and `pi-session-profiles`. |
 | Wake hook (optional) | `hooks.PostToolUse` in a Claude Code settings file: `~/.claude/settings.json` (user), `<project>/.claude/settings.json` (project) or `<project>/.claude/settings.local.json` (local); the program is `dist/wake-main.js` of the package | Written by `setup --apply` only when the configuration enables event delivery; see [Wake the controller](#wake-the-controller-claude-code). |
 | Setup ownership state | `~/.local/state/pi-session-mcp/ownership.json` | Written by `setup` only. Path-free and secret-free. |
 
@@ -469,21 +482,18 @@ not prove a container writer. See [Execution modes](execution-modes.md) and
 
 ## 1. Install
 
-In Claude Code you can use the [plugin](claude-code-plugin.md) instead of steps 1
-and 4; it needs the configuration of step 2.
-
 ### From npm
 
 ```bash
 npm install -g pi-session-mcp@<version>
-pi-session-mcp-doctor --json | head -c 200
+command -v pi-session-mcp pi-session-mcp-setup pi-session-mcp-doctor
 ```
 
 This installs the built server, the bundled skills and the CLI tools,
 including `pi-session-mcp-setup` and `pi-session-mcp-doctor`. Name an exact
-version so that an upgrade is a deliberate step. The Doctor call fails with
-`config_missing` until step 2 is done; it only confirms that the executables
-run.
+version so that an upgrade is a deliberate step. Ensure the npm prefix's
+`bin` directory is on your `PATH`. If a different version is installed,
+follow [Upgrade](#upgrade) before replacing it.
 
 npm resolves the package's transitive dependencies at install time within the
 ranges that the Pi SDK and the MCP SDK declare, because npm does not ship a
@@ -519,21 +529,20 @@ directory.
 
 ## 2. Configure
 
-Create the configuration file outside the package and restrict it to your
-user. The package ships an example; in an npm installation it is
-`$(npm root -g)/pi-session-mcp/pi-session-mcp.example.json`, in a release
-checkout it is in the checkout:
+Keep the operator-owned JSON file outside the package and repository. If you
+already have a configuration, keep it and set `PI_SESSION_MCP_CONFIG` to its
+absolute path. For a fresh install, the following creates a minimal read-only
+configuration with mode `0600`. It also works without a global CLI. The guard
+and shell noclobber protect an existing file on rerun.
 
 ```bash
-mkdir -p "$HOME/.config/pi-session-mcp"
-cp "$(npm root -g)/pi-session-mcp/pi-session-mcp.example.json" "$HOME/.config/pi-session-mcp/pi-session-mcp.json"
-chmod 600 "$HOME/.config/pi-session-mcp/pi-session-mcp.json"
 export PI_SESSION_MCP_CONFIG="$HOME/.config/pi-session-mcp/pi-session-mcp.json"
-```
-
-Then edit the file:
-
-```json
+mkdir -p "$(dirname "$PI_SESSION_MCP_CONFIG")"
+if [ ! -e "$PI_SESSION_MCP_CONFIG" ] && [ ! -L "$PI_SESSION_MCP_CONFIG" ]; then
+  (
+    umask 077
+    set -C
+    cat > "$PI_SESSION_MCP_CONFIG" <<'JSON'
 {
   "workspaces": {
     "my-project": "/absolute/path/to/my-project"
@@ -544,11 +553,20 @@ Then edit the file:
       "permissionProfile": "read-only",
       "provider": "your-configured-provider",
       "model": "your-configured-model",
-      "thinkingLevel": "medium"
+      "thinkingLevel": "off"
     }
   }
 }
+JSON
+  )
+fi
 ```
+
+For a new file, set the workspace to an existing directory you intend the
+server to read. A provider-free handshake can use the placeholder profile.
+Before a live session, edit it to name an available provider/model pair and
+configure its authentication separately. The package also ships
+[an example](../pi-session-mcp.example.json) with more options.
 
 Rules:
 
@@ -710,9 +728,11 @@ provider, credential or network access. The checks are listed in the
 
 ## 4. Register a client
 
-For Codex, the [local plugin](codex-plugin.md) is an alternative to the
-registration steps below and uses the executable and configuration from
-steps 1 and 2.
+Start with the configured file exported as `PI_SESSION_MCP_CONFIG` and the
+client executable on your `PATH`. Check the client's MCP and plugin listings
+before applying. If you enabled a plugin, follow its removal steps first
+([Claude Code](claude-code-plugin.md#remove) or [Codex](codex-plugin.md#remove-the-plugin)).
+Setup tracks direct registrations only.
 
 `setup` plans by default and changes a client registration only with an
 explicit operation. Each call names one or more targets of the form
@@ -727,7 +747,13 @@ For Claude Code `project` and `local` scope, run `setup` from the project
 directory. In a release checkout that means calling the built entry point
 directly: `node "$INSTALL_DIR/dist/setup-main.js" --dry-run --target claude-code:project:pi-session-mcp`.
 
-Plan, apply and verify:
+Choose the target for the client and scope you want. Codex uses user scope.
+In Claude Code, `user` applies across projects, `local` is private to the
+current project, and `project` is shared through the project's `.mcp.json`.
+A project registration includes the absolute paths used by your account.
+
+Plan, review the output, then apply and verify. This example uses Claude Code
+user scope.
 
 ```bash
 pi-session-mcp-setup --dry-run --target claude-code:user:pi-session-mcp
@@ -735,9 +761,16 @@ pi-session-mcp-setup --apply --target claude-code:user:pi-session-mcp
 pi-session-mcp-setup --verify --target claude-code:user:pi-session-mcp
 ```
 
-`--apply` also installs the controller skill `pi-session-orchestration` for the
-target, after the registration, so the client knows how to drive Pi worker
-sessions. See [Controller skill](#controller-skill).
+Use the Codex target for Codex.
+
+```bash
+pi-session-mcp-setup --dry-run --target codex:user:pi-session-mcp
+pi-session-mcp-setup --apply --target codex:user:pi-session-mcp
+pi-session-mcp-setup --verify --target codex:user:pi-session-mcp
+```
+
+`--apply` also installs `pi-session-orchestration` and `pi-session-profiles`
+in the target's [controller skill directory](#controller-skill).
 
 `setup` changes a Codex registration only through `codex mcp add` and
 `codex mcp remove`, and Codex rewrites `config.toml` on each of them. Codex CLI
@@ -746,14 +779,15 @@ directly above such a table; settings are preserved. If your `config.toml`
 contains comments worth keeping, copy it before `--apply`, `--rollback` or
 `--remove` on `codex:user:pi-session-mcp`.
 
-Each report has one line for the operation with its overall status, and per
-target two lines with a finding in the form `status (code)`: the registration
-and the controller skill, whose alias is `pi-session-orchestration`:
+Each report gives the operation status and separate findings for the
+registration and both controller skills. Claude Code can also have a
+[wake hook](#wake-the-controller-claude-code) finding.
 
 ```text
 dry-run: planned
 claude-code/user/pi-session-mcp: absent (absent)
 claude-code/user/pi-session-orchestration: absent (skill_absent)
+claude-code/user/pi-session-profiles: absent (skill_absent)
 ```
 
 Expected results:
@@ -776,7 +810,7 @@ If a registration already exists, `setup` never replaces it:
 | Dry-run finding | Situation | What to do |
 | --- | --- | --- |
 | `unchanged (equivalent)` | A registration with the same Node path, entry point and configuration exists but was not created by `setup`. | Nothing. `--verify` works. `setup` does not own it, so `--remove` reports `ownership_unavailable`; remove it with the client's own command. |
-| `divergent (divergent)` | A registration named `pi-session-mcp` points somewhere else, for example at a development checkout, or exists in another Claude Code scope. | Remove it with the client's own command (`codex mcp remove pi-session-mcp`, or `claude mcp remove pi-session-mcp -s <scope>`), then apply. |
+| `divergent (divergent)` | A registration named `pi-session-mcp` points somewhere else, for example at a development checkout, or exists in another Claude Code scope. | Keep it if it is intentional. To switch, remove it using the tool and scope that own it before applying. |
 | `unsupported (unsupported)` | The client's `mcp` command output does not match the expected contract, for example after a client release that changed its output. | Register manually as described in the [client setup reference](client-setup.md), and report the client version. |
 
 Start a new client session after registering. The client launches the server on
@@ -784,15 +818,15 @@ demand; there is nothing to start by hand.
 
 ### Controller skill
 
-`--apply` copies the effective `pi-session-orchestration` skill (your override
-if you have one, else the shipped skill) as a real copy to the client's skill
-directory, where the client discovers it without further steps:
+For each of `pi-session-orchestration` and `pi-session-profiles`, `--apply`
+copies your override if present, or the shipped skill, into the client skill
+directory.
 
 | Target | Skill directory |
 | --- | --- |
-| `codex:user:pi-session-mcp` | `~/.agents/skills/pi-session-orchestration` |
-| `claude-code:user:pi-session-mcp`, `claude-code:local:pi-session-mcp` | `~/.claude/skills/pi-session-orchestration` (one shared directory) |
-| `claude-code:project:pi-session-mcp` | `<project>/.claude/skills/pi-session-orchestration`, where `<project>` is the directory in which you run `setup` |
+| `codex:user:pi-session-mcp` | `~/.agents/skills/<skill>` |
+| `claude-code:user:pi-session-mcp`, `claude-code:local:pi-session-mcp` | `~/.claude/skills/<skill>` (one shared directory per skill) |
+| `claude-code:project:pi-session-mcp` | `<project>/.claude/skills/<skill>`, relative to the project where you run setup |
 
 - `setup` never replaces or deletes a modified installed copy, hidden files
   inside it (macOS Finder's `.DS_Store` counts too), a skill of the same name
@@ -808,9 +842,8 @@ directory, where the client discovers it without further steps:
 - To change the skill, do not edit the installed copy. Run
   `pi-session-mcp-setup --apply --customize-skill pi-session-orchestration`,
   edit the override it creates, and run `--apply` for the target again.
-- Setup installs only this one skill into clients. Worker skills are for Pi
-  profiles; additional controller skills of your own belong in the clients'
-  native skill directories.
+- Worker skills belong to Pi profiles. Put any additional controller skills
+  in the client’s native skill directories.
 
 The codes and the rules are in [Pi skills](skills.md#install-the-controller-skills-into-codex-and-claude-code)
 and the [setup lifecycle design](client-setup-design.md#skill-installation).
@@ -930,63 +963,22 @@ this: it uses the client's own commands and writes no ownership state. Use it
 when `setup` cannot run, or when you manage client configuration yourself. No
 acceptance level covers this path.
 
-1. Install as in section 1, configure as in section 2, and run Doctor as in
-   section 3. Doctor has no platform-specific check and needs neither the lock
-   nor the process-table prerequisites of `setup`.
-2. Register the server with the client's own command, as the
-   [Codex](client-setup.md#register-with-codex) and
-   [Claude Code](client-setup.md#register-with-claude-code) sections of the
-   client setup reference show. Use absolute paths and the Node executable that
-   clients should use. The entry point is `dist/main.js` inside the package
-   directory: in an npm installation `echo "$(npm root -g)/pi-session-mcp"`
-   prints that directory, in a release checkout it is the checkout. Write the
-   resulting absolute path into the command; a substitution inside the single
-   quotes of the Codex example would not be expanded. A manual registration
-   installs no skill. To use the controller skill, copy (do not link) the
-   directory `skills/pi-session-orchestration` of the package to the client's
-   skill directory listed under [Controller skill](#controller-skill), and
-   repeat the copy after an upgrade.
-3. Check the registration. These checks are not a replacement for
-   `setup --verify`: it also performs a bounded direct MCP handshake, and
-   outside `setup` nothing does that yet. The last check below depends on the
-   client, which can hang or hide a handshake problem, so treat the result as
-   weaker evidence than `--verify`.
-   - Doctor passed in item 1.
-   - Compare the stored registration with what you meant to register.
-     `claude mcp get pi-session-mcp` and `codex mcp get pi-session-mcp` print
-     the Node executable, the entry point and the configuration path that the
-     client stored, and Claude Code also prints the scope. Each must equal the
-     value you passed. `--verify` makes this comparison for `setup`. Without
-     it, a registration that still points at an old release directory passes
-     every other check.
-   - `claude mcp list` and `claude mcp get pi-session-mcp` report `Connected`
-     when the client could start the server and complete the MCP connection.
-     A registration with `-s project` reports `Pending approval` instead,
-     because Claude Code connects to a project server only after you approve it
-     in a session in that project. Approve it, then expect `Connected`.
-   - Start a new client session and call `pi_capabilities_get` with `{}`. The
-     client lists the eight tools, and the call returns the configured aliases.
+Follow the manual commands for [Codex](client-setup.md#register-with-codex)
+or [Claude Code](client-setup.md#register-with-claude-code), including the
+[direct verification steps](client-setup.md#verify-direct-registration).
+For manual skill installation, see
+[Install the controller skills by hand](skills.md#install-the-controller-skills-by-hand).
 
-   Like `--verify`, none of these starts a Pi session or contacts a provider.
-4. Upgrade and remove with the client's own commands. Nothing owns the
-   registration and it is not bound to the build.
-   - An npm upgrade replaces the package in place and keeps the entry point.
-     Close the client sessions, install the new version as in section 1, run
-     Doctor as in section 3, and repeat the checks of item 3. Do not run the
-     `cp` of section 2 again: it replaces your configuration with the packaged
-     example.
-   - A new release directory needs a new registration. Run
-     `codex mcp remove pi-session-mcp` or
-     `claude mcp remove pi-session-mcp -s <scope>`, add the server again with
-     the new paths, run Doctor, and repeat the checks of item 3.
-   - To remove it entirely, run the client's remove command, then uninstall the
-     package or delete the release directory and the configuration file. A
-     manual registration leaves no ownership state, so the `--remove` of the
-     Remove section does not apply.
+When upgrading a manual registration, close the clients and reuse the
+configuration. An npm upgrade keeps the server path. For a new release
+directory, remove the old registration with the client CLI and register the
+new path. In both cases, rerun Doctor and the direct verification steps.
 
 ## 5. Run a first session
 
-From the client, call the tools in this order:
+After verifying the integration, start a live client session only when you
+intend to use your client model and an authenticated Pi provider. From the
+client, call the tools in this order:
 
 1. `pi_capabilities_get` with `{}`, then choose a workspace alias and
    an execution-profile alias from the result.
@@ -1111,7 +1103,8 @@ extension; it is not evidence of a live provider check:
 
 An execution profile can give its sessions Pi skills. The package ships two
 worker skills, `pi-session-implementation` and `pi-session-review`, and the
-controller skill `pi-session-orchestration`, in its `skills/` directory. The
+controller skills `pi-session-orchestration` and `pi-session-profiles`, in its
+`skills/` directory. The
 catalog maps an alias to a skill; the profile selects aliases. MCP callers never
 choose skills.
 
@@ -1177,9 +1170,9 @@ built runtime file, so the old version must remove its registration before the
 new one applies. Read the [changelog](../CHANGELOG.md) before upgrading; it
 records changes that affect operators, such as renamed provider keys.
 
-Removing the registration also removes the controller skill that setup
-installed, unless you modified it, and `--apply` for the new version installs
-the new text. A package update that changes a shipped skill does not touch an
+Removing the registration also removes setup’s owned, unmodified copies of
+both controller skills when no remaining registration uses them. Applying
+the new version installs the new text. A package update that changes a shipped skill does not touch an
 override of yours; Doctor warns with `skill_override_outdated` so that you can
 review the change.
 
@@ -1344,26 +1337,34 @@ stays in place, and a later upgrade with the block restored continues to use it.
 
 ## Remove
 
+Close client sessions. For an owned direct registration, use the same release,
+configuration, account and scope used to apply it. Run from the same project
+for Claude Code `project` or `local` scope.
+
 ```bash
 export PI_SESSION_MCP_CONFIG="$HOME/.config/pi-session-mcp/pi-session-mcp.json"
 pi-session-mcp-setup --remove --target claude-code:user:pi-session-mcp
-npm uninstall -g pi-session-mcp
+pi-session-mcp-setup --remove --target codex:user:pi-session-mcp
 ```
 
-`--remove` runs at once: it has no dry run and no `--apply`. (The same holds
-for `--writer <name> --remove`, which deletes the writer with its ignored
-files; look at a writer with `--writer <name> --inspect` first.) It deletes
-only a registration that `setup` owns. `--rollback` runs the
-same owned removal and reports `rolled_back`; use it to undo an apply. After
-every target reports `removed`, uninstall the package or delete the release
-directory, and delete the configuration file and
-`~/.local/state/pi-session-mcp/`, which also holds the session history file. The same call removes the controller skill
-that `setup` installed (`skill_removed`) and the wake hook entry it added
-(`hook_removed`). It keeps a copy that you modified
-(`skill_divergent`) and the shared Claude Code directory while the other
-Claude Code registration is still owned (`skill_kept_shared`). Your override
-directory `skills/` next to the configuration file is yours: delete it with the
-configuration file if you no longer need it.
+Run only the commands for targets you applied. `--remove` runs immediately.
+`--rollback` performs the same owned removal and reports `rolled_back`.
+Setup also removes its owned, unmodified copies of both controller skills and
+the owned wake hook. Review the report for modified or shared entries it
+kept. Confirm the removal in the client's MCP listing.
+
+For a manual registration, use the remove command for
+[Codex](client-setup.md#register-with-codex) or
+[Claude Code](client-setup.md#register-with-claude-code). For a plugin, follow
+its own removal steps ([Claude Code](claude-code-plugin.md#remove) or
+[Codex](codex-plugin.md#remove-the-plugin)).
+
+Keep the configuration and npm package when another route or client needs
+them. After removing the last route that uses the package, you can run
+`npm uninstall -g pi-session-mcp` or remove the dedicated release directory.
+If you are retiring the installation, decide separately whether to delete the
+configuration and overrides, provider store, routing policy and local state
+(including optional session history).
 
 ## When something fails
 

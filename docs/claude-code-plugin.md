@@ -1,91 +1,122 @@
 # Claude Code plugin
 
-The repository is a Claude Code plugin marketplace with one plugin,
-`pi-session-mcp` ([ADR 0023](adr/0023-claude-code-plugin.md)). The plugin brings
+Choose this plugin or a [direct Claude Code registration](installation.md#4-register-a-client)
+for the same client. The plugin brings the server, the
+`pi-session-orchestration` and `pi-session-profiles` controller skills and
+the Claude Code wake hook ([ADR 0023](adr/0023-claude-code-plugin.md)).
 
-- the MCP server of the npm package `pi-session-mcp`, at the exact version that
-  `plugin/package.json` names,
-- the controller skills `pi-session-orchestration` and `pi-session-profiles`,
-- the wake hook for [turn events](installation.md#wake-the-controller-claude-code).
+As of repository release **v0.23.3**, the Claude Code marketplace plugin
+and its lockfile pin the published **0.23.2** npm runtime. That is the version
+Claude Code installs, even if you have a newer global package. The pin moves
+after the new package is published and the marketplace is updated.
 
-It does not configure anything, sign in to a provider or provision writers.
+## Configure and install
 
-## Install
+Run these steps on the machine and under the account that launches Claude
+Code. You need Claude Code, Git, and Node.js 22.19.0 or newer and npm on
+Claude Code's `PATH`. The plugin install needs access to GitHub and npm.
+Start with your existing configuration or [create a configuration file](installation.md#2-configure).
+That procedure works on a fresh machine without a global Pi Session MCP CLI.
+Export its absolute path as `PI_SESSION_MCP_CONFIG` for the install command
+below.
 
-You need Claude Code, `node` 22.19.0 or newer and `npm` on the `PATH` of Claude
-Code, and a configuration file ([Configure](installation.md#2-configure)).
+Close running Claude Code sessions before switching. In each project where
+you configured Pi Session MCP, check `claude mcp list` for a direct entry.
+Remove setup-owned entries with the [original setup release, configuration
+and target](installation.md#remove). Remove manual entries with
+`claude mcp remove pi-session-mcp -s <scope>`, using the actual alias and
+original scope. Run project and local removals from the projects where you
+added them. Setup removes its owned, unmodified controller skills and wake
+hook. Check both skill names and any manual wake hook you added. Keep custom
+files and retire duplicate manual integrations you no longer use.
 
-If `setup` registered Pi Session MCP for Claude Code before, remove that
-registration first. Otherwise Claude Code starts two servers and lists the
-skills twice. `setup` needs `PI_SESSION_MCP_CONFIG` to point at the
-configuration it registered, else it stops with `config_required`:
+Check `claude plugin marketplace list` and `claude plugin list`. On a fresh
+install, add the GitHub marketplace and install the plugin in user scope.
 
 ```bash
-PI_SESSION_MCP_CONFIG=/absolute/path/to/pi-session-mcp.json \
-  pi-session-mcp-setup --remove --target claude-code:user:pi-session-mcp
-claude mcp list
+claude plugin marketplace add --scope user blackpenguin-labs/pi-session-mcp
+claude plugin install pi-session-mcp@pi-session-mcp --scope user \
+  --config "config_path=$PI_SESSION_MCP_CONFIG"
 ```
 
-Repeat for each scope that you registered, and install the plugin only when
-`claude mcp list` no longer shows `pi-session-mcp`. A registration that `setup`
-did not create is removed with `claude mcp remove`.
+Reuse an existing marketplace or enabled plugin on rerun. Use `/plugin`
+inside Claude Code to configure an existing installation. `config_path` is
+the absolute path to the JSON file. Claude Code saves it and the manifest
+passes it to the child as `PI_SESSION_MCP_CONFIG`. Later Claude Code launches
+use that saved setting. Reopen Claude Code after editing the file or changing
+the setting.
 
-Then add the marketplace from GitHub and install the plugin:
+Claude Code caches the GitHub plugin and installs its locked dependencies
+without lifecycle scripts. Use the GitHub marketplace command above. Adding
+a local checkout as a filesystem marketplace reads the plugin in place and
+skips dependency installation.
 
-```bash
-claude plugin marketplace add blackpenguin-labs/pi-session-mcp
-claude plugin install pi-session-mcp@pi-session-mcp \
-  --config config_path=/absolute/path/to/pi-session-mcp.json
-```
+## Verify from a trusted project
 
-Inside Claude Code, `/plugin` does the same and asks for the path of the
-configuration file.
+1. Run `claude plugin list` and confirm `pi-session-mcp@pi-session-mcp` is
+   enabled in user scope.
+2. Run `claude mcp list` from the project you intend to use. If it says
+   ``Not checked (folder not trusted; run `claude` here)``, open Claude Code
+   in that project and approve trust only if you trust the directory. Then
+   repeat the check. Expect `Connected` for
+   `plugin:pi-session-mcp:pi-session-mcp`.
+3. In a fresh Claude Code session in that project, open `/mcp` and check for
+   the eight Pi Session MCP tools. Plugin tool names use
+   `mcp__plugin_pi-session-mcp_pi-session-mcp__<tool>`; update any custom
+   permissions or hooks you want to carry over from the direct tool prefix.
 
-Claude Code copies the plugin into its cache and installs the locked
-dependencies there, about 210 MB, without lifecycle scripts and within its own
-time limit for that step. Do not add a local clone as the marketplace: Claude
-Code then reads the plugin in place, where no dependencies are installed, and
-the server does not start.
+These checks cover plugin activation and MCP startup without a Pi provider.
+A capability call through the client model uses that model. A
+[live Pi session](installation.md#5-run-a-first-session) also needs its worker
+provider and authentication.
 
-## Differences from a `setup` registration
+## Optional CLI and wake hook
 
-- **Tool names** are `mcp__plugin_pi-session-mcp_pi-session-mcp__<tool>`.
-  Permission rules and hooks of your own that name
-  `mcp__pi-session-mcp__<tool>` do not match them.
-- **No executables on the `PATH`.** For `pi-session-mcp-provider` (sign-in and
-  keys), `pi-session-mcp-doctor` and the writer operations of
-  `pi-session-mcp-setup`, which the `pi-session-profiles` skill uses, install the same version globally
-  (`npm install -g pi-session-mcp@<version>`) and set `PI_SESSION_MCP_CONFIG`.
-  Do not pass `--target` for Claude Code: that registers a second server. The
-  `setup` commands cannot see the plugin and do not warn about it.
-- **Skill overrides** from your [skill library](skills.md#customize-and-add-skills)
-  are not applied to the plugin's controller skills. Where a skill refers to the
-  installed package, that is the package in the plugin cache or your global
-  installation of the same version.
+For offline Doctor, provider account sign-in or key management, or writer
+operations used by `pi-session-profiles`, you can install the CLI at the
+runtime version shown by `claude plugin list` and export the same configuration
+path. For the v0.23.3 marketplace snapshot, that package is
+`pi-session-mcp@0.23.2`. First check any existing global install and use the
+[upgrade procedure](installation.md#upgrade) if it already serves a direct
+registration. Use targeted setup registration commands only for clients on
+the direct route.
 
-## Wake hook
+The plugin ships its own copies of the controller skills. Your local skill
+library overrides apply to direct setup, while the plugin loads its bundled
+copies. The optional [wake feature](installation.md#wake-the-controller-claude-code)
+uses `events.delivery: "spool"` in the configuration. The bundled hook adapts
+plugin tool names to the packaged wake program. For this route the hook comes
+from the plugin.
 
-The plugin's hook is `plugin/hooks/wake.mjs`. It renames the plugin's tool in the
-hook input to the registered name and runs `dist/wake-main.js` of the installed
-package, which knows only that name. Set
-`events.delivery` to `spool` in the configuration to use it; the limits in
-[Installation](installation.md#wake-the-controller-claude-code) apply.
+## Update
 
-## Update and remove
+Close running Claude Code sessions, then refresh the marketplace and update
+the installed plugin in its original scope.
 
 ```bash
 claude plugin marketplace update pi-session-mcp
-claude plugin update pi-session-mcp@pi-session-mcp
-claude plugin uninstall pi-session-mcp@pi-session-mcp
+claude plugin update pi-session-mcp@pi-session-mcp --scope user
 ```
 
-The plugin version equals the package version, so an installation changes only
-when the plugin moves to another release.
+Reopen Claude Code in a trusted project and repeat verification. Use your
+existing configuration and confirm `config_path` if Claude Code asks for it.
 
-## Not established
+## Remove
 
-The plugin was installed from a Git marketplace with Claude Code on Linux, and
-the server installed by it listed its eight tools when started directly. No
-model session has used the plugin: no tool call, turn or wake through it. It was
-not tried on macOS, with the desktop application, or together with container
-writers. See [Codex plugin](codex-plugin.md) for installing on Codex.
+Close Claude Code and uninstall in the original scope. Remove the marketplace
+declaration if you added it for this plugin and no longer use it.
+
+```bash
+claude plugin uninstall pi-session-mcp@pi-session-mcp --scope user
+claude plugin marketplace remove pi-session-mcp --scope user
+```
+
+Confirm with `claude plugin list` and `claude mcp list` from the project. To
+switch back, keep your JSON file and follow
+[direct registration](installation.md#4-register-a-client) with an installed
+package and the scope you want. Keep that package if another client uses it.
+
+The [release acceptance record](acceptance.md#v0233-pre-release-acceptance)
+covers the provider-free release checks. Plugin verification here covers MCP
+startup. Live Pi turns, wake delivery through the plugin, desktop clients and
+container writer use need their own checks.
