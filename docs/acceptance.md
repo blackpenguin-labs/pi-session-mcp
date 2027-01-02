@@ -2703,6 +2703,114 @@ image) reported `writer_accepted` from 09:48 to 09:51 UTC. Client-target
 all 14 writers. Doctor reported no error, only `workspace_mode_unset` for one
 workspace without a mode.
 
+### v0.23.3 pre-release acceptance
+
+**Draft candidate — NOT RELEASE READY.** Checked on 2027-01-02 on Linux x64
+with Node.js `26.15.1` and npm `12.2.3`. The source was the uncommitted 0.23.3
+release diff on `0e3d8f8a25c290f708705077b77a97e040347031`, after the Codex plugin
+and its installation guide merged. The Claude Code plugin still pins the
+published `0.23.2` package.
+
+#### SDK and audit
+
+- `bash scripts/pi-sdk-canary.sh 1.12.0` resolved all eight packages at
+  `1.12.0` without changing the manifests. Typecheck passed. The SDK-facing
+  run exited 1 with 579 passed, 2 skipped and 3 failed in 24 files. All three
+  failures reproduced with the pinned `1.10.0` tree in a focused retry.
+  `test/sdk-pi-adapter.test.ts` failed “agrees with the catalog, applies runtime
+  keys, and fails closed before Pi authentication” and “keeps a running
+  session's key when a later session sees a rotation”. `test/writer-relay.test.ts`
+  failed “two relay adapters racing for one writer: one session, one
+  writer_unavailable with busy 1”.
+- The 1.11.0 and 1.12.0 upstream changelog entries cover model and sign-in
+  changes, Codemode diagnostics and the shell timeout fix. The only settings
+  default added since 1.10.0 is `markdown.showLinkUrls: false`, for terminal
+  display. The imported retry default remains 60 seconds. Session settings
+  still set `cacheWarming` to `streaming`. Pi's `isMcpToolName` still reserves
+  the `mcp__` prefix and `list_mcp_resources`, `list_mcp_resource_templates`
+  and `read_mcp_resource`, matching `src/session-tools.ts`.
+- `npm ls --all` confirmed one resolved copy of each SDK package at `1.12.0`
+  in the repository, the fresh global prefix and a separate consumer project.
+  The lockfile changes only root metadata, the eight family entries,
+  `minimatch` and `semver`. Earlier fixes including `ws` `8.23.4` and
+  `@isaacs/nonrecursive-glob-match` `1.1.15` remain in the lockfile.
+- `npm pack` and the fresh global and project-local installs of the tarball
+  succeeded. The separate project-local install generated a consumer lockfile
+  for `npm audit`. Both `npm audit` and `npm audit --omit=dev` exited 1 in the
+  repository with two moderate entries and in the consumer project with three.
+  The entries are `minimatch`, `@earendil-works/pi-coding-agent` through
+  `minimatch`, and, in the consumer project, `pi-session-mcp` through the SDK.
+  Baseline production audit reported three entries in the repository. The
+  move to `semver` `7.8.6` cleared the `semver` advisory. SDK `1.12.0` still
+  pins `minimatch` `11.0.13` exactly, so the zero-vulnerability gate fails in
+  both installation paths. [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6),
+  [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr),
+  [GHSA-69rp-mmxg-f33g](https://github.com/advisories/GHSA-69rp-mmxg-f33g),
+  [GHSA-x3pc-7mcg-p4r2](https://github.com/advisories/GHSA-x3pc-7mcg-p4r2)
+
+#### Level 1
+
+`npm ci`, `npm run typecheck`, `npm run build:cli` and `npm run build` exited
+0. `NODE_OPTIONS=--unhandled-rejections=strict npm test` exited 1 with 5,195
+passed, 124 skipped and 258 failed in 19 files, plus four unhandled errors.
+The same strict suite on the unchanged base with SDK `1.10.0` produced the
+same 258 failed test cases and four unhandled errors. The isolated Linux
+runner exposes the fixed `flock` binaries with an unmapped owner, which fails
+the required root-ownership check. The affected suites include provider
+storage, ownership and setup transactions, review snapshots, skill and hook
+updates, and writer locks and registration. The timed-out cases were
+
+- `test/setup-ownership.test.ts` — “rejects a lock inode replaced while
+  acquisition is waiting” and “stops waiting for a held lock when aborted”.
+- `test/skill-customize-concurrency.test.ts` — “keeps both bases when two
+  processes customize different skills at the same time (hook seam)” and the
+  corresponding “(rename seam)” case, “reports the doctor warnings for both
+  skills once their shipped originals change”, “makes concurrent runs for the
+  same skill idempotent”, “releases the lock when the holder is killed inside
+  the critical section” and “fails with skill_customize_lock_busy when the
+  holder hangs”.
+
+The focused replay, onboarding, plugin, SDK contract and install-smoke run
+exited 0 with 88 passed and 1 skipped. Doctor exited 0 and reported
+`packageVersion` `0.23.3` in both delivery modes on the checkout and packed
+install. The strict suite and audit still need to pass before release.
+
+#### Provider-free client checks
+
+- Real Codex CLI `0.180.0` and Claude Code `2.1.358` recordings cover help,
+  version and the absent, add, get, remove and absent cycle in every supported
+  scope. Codex changed help text. Claude Code changed help and health-status
+  wording. Registration fields consumed by the adapters replayed successfully
+  in `test/client-contracts.test.ts`.
+- `scripts/setup-acceptance.mjs` ran for both clients in disposable homes
+  and scratch projects, with delivery off and with `--events spool`. In each
+  initial checkout and packed run, default planning and explicit dry-run
+  passed in all four scopes. The other seven steps failed with exit 1. Direct
+  `--apply` reported `operation_failed` at the ownership fence. In the initial
+  runs the harness also missed Claude Code's local sentinel because the scratch
+  project inherited the surrounding Git worktree. The initial runs passed
+  99 of 160 checks per delivery-off run and 152 of 228 per spool run, all
+  with exit 1.
+- A separate retry used a standalone disposable Git project for each run. All
+  four sentinels survived, and the same setup steps remained blocked by the
+  fence. The checkout and packed runs each passed 104 of 160 checks with
+  delivery off and 157 of 228 with spool, all with exit 1. Each retry preserved
+  the builds and registration digests, removed its disposable directory, left
+  zero processes, and found zero leaks across 36 setup reports.
+- Independently of the lifecycle, the production MCP verifier passed
+  initialization, `tools/list` and `pi_capabilities_get` on both builds in
+  both delivery modes. The packed install smoke also verified the eight tools
+  and clean shutdown on stdin EOF.
+- The Codex plugin smoke registered the checkout marketplace in a disposable
+  `CODEX_HOME`, installed the plugin, and confirmed the enabled entry through
+  `codex mcp list`. The Codex app server discovered all eight tools from the
+  packed binary and `pi_capabilities_get` returned `server.version` `0.23.3`.
+  The plugin and marketplace were then removed and the MCP listing was empty.
+
+Level 2 lifecycle acceptance is incomplete. macOS, live model turns, Level 3
+and acceptance of published artifacts are pending. The client and MCP checks
+used an isolated network namespace and inert provider configuration.
+
 ### v0.23.2 pre-release acceptance
 
 `v0.23.2` was checked on 2026-12-06 from 15:29 to 15:40 UTC on its release

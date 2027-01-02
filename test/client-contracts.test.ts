@@ -67,6 +67,7 @@ describe.each([
   { version: "0.159.2", neighbor: "0.160.0" },
   { version: "0.162.0", neighbor: "0.163.0" },
   { version: "0.162.1", neighbor: "0.162.2" },
+  { version: "0.180.0", neighbor: "0.180.1" },
 ])("recorded Codex CLI $version contract", ({ version, neighbor }) => {
   const contract = loadContract(`codex-${version}`);
 
@@ -114,6 +115,7 @@ describe.each([
   { version: "2.1.295", neighbor: "2.1.296" },
   { version: "2.1.296", neighbor: "2.1.297" },
   { version: "2.1.310", neighbor: "2.1.311" },
+  { version: "2.1.358", neighbor: "2.1.359" },
 ])("recorded Claude Code $version contract", ({ version, neighbor }) => {
   const contract = loadContract(`claude-code-${version}`);
   const scopes = ["user", "project", "local"] as const;

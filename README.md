@@ -16,7 +16,7 @@ Pi Session MCP is a local, stdio-only [Model Context Protocol](https://modelcont
 
 > Pi Session MCP is an independent project. It is not affiliated with or endorsed by the makers of Pi, OpenAI or Anthropic. Product names are used only to describe compatibility.
 
-> **Status: pre-1.0.** Version 0.23.2 is for Linux and macOS with Codex CLI or Claude Code. Each release passes the provider-free checks, except where its acceptance record names one. 0.23.2 moves to Pi SDK 1.8.0 and changes no runtime source: its release candidate passed the provider-free checks except `npm audit`, which reports one low advisory without a fixed SDK release, and three targeted live checks with real providers on the packed tarball, driven by a scripted MCP client. No full live cycle has run on Pi SDK 1.8.0; the last ran on the 0.22.2 release candidate with Pi SDK 1.5.2. The [0.23.2 acceptance record](docs/acceptance.md#v0232-pre-release-acceptance) lists what ran and what is not established. A `coding` profile is not an operating-system sandbox; the [threat model](docs/threat-model.md) states the limits.
+> **Status: pre-1.0.** Version 0.23.3 is a draft candidate with Pi SDK 1.12.0. **NOT RELEASE READY.** The SDK's `minimatch` pin fails the zero-vulnerability gate. See the [0.23.3 acceptance record](docs/acceptance.md#v0233-pre-release-acceptance) for the audit results and platform coverage. A `coding` profile is not an operating-system sandbox. The [threat model](docs/threat-model.md) states the limits.
 
 [Example](#example-a-second-opinion) · [Quick start](#quick-start) · [Status](#status) · [Security model](#security-model)
 
@@ -74,7 +74,7 @@ curl -fsSLO "$base/install.sh" && curl -fsSLO "$base/install.sh.sha256" &&
   sha256sum -c install.sh.sha256
 ```
 
-On macOS, use `shasum -a 256 -c install.sh.sha256` instead of `sha256sum -c install.sh.sha256`. For a fixed version, replace `latest/download` with `download/v<version>`. This README describes [v0.23.2](https://github.com/blackpenguin-labs/pi-session-mcp/releases/tag/v0.23.2).
+On macOS, use `shasum -a 256 -c install.sh.sha256` instead of `sha256sum -c install.sh.sha256`. For a fixed version, replace `latest/download` with `download/v<version>`. This README describes the draft candidate for [v0.23.3](https://github.com/blackpenguin-labs/pi-session-mcp/releases/tag/v0.23.3).
 
 The checksum comes from the same release as the script. A match shows that the two files belong together, which catches a damaged or incomplete download. It does not prove who published the script, because whoever can replace one file can replace both. Read `install.sh` before you run it. It is short: it checks the platform and the Node.js version, runs `npm install -g pi-session-mcp@<version>` with the version written in the script unless that version is installed already, and starts `pi-session-mcp-setup --guided --apply`. It refuses to upgrade a different installed version.
 
@@ -150,14 +150,14 @@ The [tool contracts](docs/tool-contracts.md) define every field, state and error
 
 ## Status
 
-The package version is **0.23.2**.
+The package version is **0.23.3**.
 
 | | |
 | --- | --- |
 | Stability | Pre-1.0. Tools, fields, states and error codes change only in a new minor release. |
 | Platforms | Linux and macOS with Node.js 22.19.0 or newer. CI covers macOS 15 and 26 on Apple silicon; Intel Macs are untested. Setup refuses other platforms with `platform_unsupported`. |
 | Clients | Codex CLI and Claude Code. Setup accepts a client whose public `mcp` command output matches the expected contract, without pinning versions. |
-| Acceptance | Every release passes the provider-free checks, except where its acceptance record names one; the release candidate of 0.23.2 passed them except `npm audit`, which reported one low advisory in the Pi SDK's `minimatch` without a fixed SDK release on the day of the run. The last full live two-client cycle ran on the 0.22.2 release candidate with Pi SDK 1.5.2 ([record](docs/evaluation/level3-2026-11-17/README.md)): all ten tasks and every live criterion passed. The cycles before it ran on 0.16.1 ([record](docs/evaluation/level3-2026-11-02/README.md)) and on the `main` commit `93980d9` ([record](docs/evaluation/level3-2026-11-10/README.md)); 0.20.1 to 0.22.1 have no cycle of their own, and neither have 0.23.0 and 0.23.1 on Pi SDK 1.6.0 and 0.23.2 on Pi SDK 1.8.0. On the packed tarball of 0.23.2, three targeted live checks with real providers passed: a read-only turn with an external MCP tool, a coding turn on a container writer with collection, and an abort next to a running session ([record](docs/evaluation/release-0.23.2-2026-12-06/README.md)); they are not a live cycle, and no real client took part. For 0.23.2 the [acceptance record](docs/acceptance.md#v0232-pre-release-acceptance) names what is not established, among it any live turn through Claude Code or Codex, an abort during a coding session's `read` against a real provider, a profile with `maxOutputTokens` against a real provider, tier routing with real routed starts, and macOS outside CI. The levels are defined in [Acceptance](docs/acceptance.md). |
+| Acceptance | The [0.23.3 acceptance record](docs/acceptance.md#v0233-pre-release-acceptance) covers this draft candidate. The last full live two-client cycle ran on the 0.22.2 release candidate with Pi SDK 1.5.2 ([record](docs/evaluation/level3-2026-11-17/README.md)). The 0.23.2 tarball passed three targeted live checks ([record](docs/evaluation/release-0.23.2-2026-12-06/README.md)). |
 | Out of scope | HTTP, a web UI, resume, remote access and multi-user behavior. One trusted local MCP peer talks to one server process. |
 
 ## Security model

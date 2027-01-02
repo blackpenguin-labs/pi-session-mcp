@@ -2,8 +2,18 @@
 
 ## Unreleased
 
+## 0.23.3 — 2027-01-02
+
+**Draft candidate — NOT RELEASE READY.** See the [pre-release acceptance
+record](docs/acceptance.md#v0233-pre-release-acceptance) for the audit blocker and
+validation results. The Claude Code plugin continues to install `0.23.2` until
+the new npm package is published and the plugin pin is updated separately.
+
 ### Added
 
+- An installable Codex plugin that starts the `pi-session-mcp` executable on
+  `PATH` and forwards `PI_SESSION_MCP_CONFIG`. See the
+  [Codex plugin guide](docs/codex-plugin.md) for installation and removal.
 - A Claude Code plugin ([ADR 0023](docs/adr/0023-claude-code-plugin.md),
   [guide](docs/claude-code-plugin.md)) with a marketplace file at the repository
   root. It installs the published package 0.23.2 from a locked dependency tree
@@ -25,6 +35,13 @@
 
 ### Changed
 
+- The eight Pi SDK packages move from `1.8.0` in 0.23.2 and `1.10.0` on main
+  to the exact version `1.12.0`. The update brings `semver` `7.8.6`, up from
+  `7.8.5` on main, and closes
+  [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)
+  in the production dependency tree. The SDK pins `minimatch` `11.0.13`, up
+  from `11.0.9` on main, with production advisories still open. The MCP tool
+  contract is unchanged.
 - CI scans the whole Git history for secrets with gitleaks 8.30.0 (job
   `Secret scan (gitleaks)`, checksum-verified binary, rules in
   `.gitleaks.toml`: the default rules plus one against personal home paths;
@@ -36,9 +53,9 @@
   comment, on the same major versions as before. Workflow, configuration and
   documentation only; no change to the package or the MCP tools.
 - The MCP SDK packages `@modelcontextprotocol/client` and
-  `@modelcontextprotocol/server` move from 2.3.1 to 2.4.0. Development
-  dependencies move too (`@types/node` 26.6.11, `typebox` 1.4.7, `vitest`
-  5.1.2, `@modelcontextprotocol/inspector` 2.17.0). With `@types/node` 26,
+  `@modelcontextprotocol/server` move from 2.3.1 to 2.5.0. Development
+  dependencies move too (`@types/node` 26.6.12, `typebox` 1.4.9, `vitest`
+  5.1.2, `@modelcontextprotocol/inspector` 2.19.0). With `@types/node` 26,
   `process.disconnect` is optional, so the setup command guardian calls it
   as `process.disconnect?.()`; it still only runs on a connected IPC
   channel, so behaviour is unchanged.

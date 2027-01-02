@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-VERSION="0.23.2"
+VERSION="0.23.3"
 
 case "$(uname -s)" in
   Linux|Darwin) ;;
