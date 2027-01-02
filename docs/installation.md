@@ -484,16 +484,19 @@ not prove a container writer. See [Execution modes](execution-modes.md) and
 
 ### From npm
 
+Run this for a fresh install. If a different version is installed, follow
+[Upgrade](#upgrade) before replacing it. To install another published version,
+replace `0.23.3` with its exact npm version number, omitting the Git tag's `v`
+prefix.
+
 ```bash
-npm install -g pi-session-mcp@<version>
-command -v pi-session-mcp pi-session-mcp-setup pi-session-mcp-doctor
+npm install -g pi-session-mcp@0.23.3 &&
+  command -v pi-session-mcp pi-session-mcp-setup pi-session-mcp-doctor
 ```
 
 This installs the built server, the bundled skills and the CLI tools,
-including `pi-session-mcp-setup` and `pi-session-mcp-doctor`. Name an exact
-version so that an upgrade is a deliberate step. Ensure the npm prefix's
-`bin` directory is on your `PATH`. If a different version is installed,
-follow [Upgrade](#upgrade) before replacing it.
+including `pi-session-mcp-setup` and `pi-session-mcp-doctor`. Ensure the npm
+prefix's `bin` directory is on your `PATH`.
 
 npm resolves the package's transitive dependencies at install time within the
 ranges that the Pi SDK and the MCP SDK declare, because npm does not ship a
@@ -507,18 +510,19 @@ tested, install from a release tag instead.
 
 ### From a release tag
 
-Pick a tag from the
-[releases page](https://github.com/blackpenguin-labs/pi-session-mcp/releases), clone
-exactly that tag into a directory of its own, and build it:
+This example clones and builds `v0.23.3` in its own directory. To use another
+release, set `release_tag` in the block to its exact tag from the
+[releases page](https://github.com/blackpenguin-labs/pi-session-mcp/releases).
 
 ```bash
-INSTALL_DIR="$HOME/.local/share/pi-session-mcp/releases/<tag>"
-git clone --branch <tag> --depth 1 https://github.com/blackpenguin-labs/pi-session-mcp.git "$INSTALL_DIR"
-cd "$INSTALL_DIR"
-git describe --tags --exact-match
-npm ci
-npm run build
-npm run build:cli
+release_tag=v0.23.3
+INSTALL_DIR="$HOME/.local/share/pi-session-mcp/releases/$release_tag"
+git clone --branch "$release_tag" --depth 1 https://github.com/blackpenguin-labs/pi-session-mcp.git "$INSTALL_DIR" &&
+  cd "$INSTALL_DIR" &&
+  git describe --tags --exact-match &&
+  npm ci &&
+  npm run build &&
+  npm run build:cli
 ```
 
 `git describe` prints the tag. `npm ci` installs exactly the locked dependency
@@ -531,39 +535,49 @@ directory.
 
 Keep the operator-owned JSON file outside the package and repository. If you
 already have a configuration, keep it and set `PI_SESSION_MCP_CONFIG` to its
-absolute path. For a fresh install, the following creates a minimal read-only
-configuration with mode `0600`. It also works without a global CLI. The guard
-and shell noclobber protect an existing file on rerun.
+absolute path. For a fresh install, run the following in Bash and enter the
+absolute path of an existing directory you intend the server to read. The
+example uses Node.js to encode that path as JSON and creates a minimal
+read-only configuration with mode `0600`. It works without a global Pi Session
+MCP CLI. Rerunning it preserves the selected path and any existing file.
 
 ```bash
-export PI_SESSION_MCP_CONFIG="$HOME/.config/pi-session-mcp/pi-session-mcp.json"
-mkdir -p "$(dirname "$PI_SESSION_MCP_CONFIG")"
-if [ ! -e "$PI_SESSION_MCP_CONFIG" ] && [ ! -L "$PI_SESSION_MCP_CONFIG" ]; then
+export PI_SESSION_MCP_CONFIG="${PI_SESSION_MCP_CONFIG:-$HOME/.config/pi-session-mcp/pi-session-mcp.json}"
+if [[ "$PI_SESSION_MCP_CONFIG" != /* ]]; then
+  printf '%s\n' 'Export PI_SESSION_MCP_CONFIG with an absolute path.' >&2
+  false
+elif [ ! -e "$PI_SESSION_MCP_CONFIG" ] && [ ! -L "$PI_SESSION_MCP_CONFIG" ]; then
   (
+    IFS= read -r -p 'Absolute path to an existing workspace: ' workspace || exit 1
+    if [[ "$workspace" != /* || ! -d "$workspace" ]]; then
+      printf '%s\n' 'Choose an existing workspace directory by its absolute path.' >&2
+      exit 1
+    fi
     umask 077
-    set -C
-    cat > "$PI_SESSION_MCP_CONFIG" <<'JSON'
-{
-  "workspaces": {
-    "my-project": "/absolute/path/to/my-project"
-  },
-  "executionProfiles": {
-    "safe-readonly": {
-      "default": true,
-      "permissionProfile": "read-only",
-      "provider": "your-configured-provider",
-      "model": "your-configured-model",
-      "thinkingLevel": "off"
+    node --input-type=commonjs - "$workspace" <<'JS'
+const { mkdirSync, writeFileSync } = require('node:fs');
+const { dirname } = require('node:path');
+const configPath = process.env.PI_SESSION_MCP_CONFIG;
+const config = {
+  workspaces: { 'my-project': process.argv[2] },
+  executionProfiles: {
+    'safe-readonly': {
+      default: true,
+      permissionProfile: 'read-only',
+      provider: 'your-configured-provider',
+      model: 'your-configured-model',
+      thinkingLevel: 'off'
     }
   }
-}
-JSON
+};
+mkdirSync(dirname(configPath), { recursive: true, mode: 0o700 });
+writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
+JS
   )
 fi
 ```
 
-For a new file, set the workspace to an existing directory you intend the
-server to read. A provider-free handshake can use the placeholder profile.
+A provider-free handshake can use the placeholder profile.
 Before a live session, edit it to name an available provider/model pair and
 configure its authentication separately. The package also ships
 [an example](../pi-session-mcp.example.json) with more options.
@@ -1187,13 +1201,19 @@ An npm upgrade replaces the package in place. Close the client sessions that
 use the server first, because a server process that is still running would
 load modules of the new version lazily.
 
+Before running the block, set `new_version` in Bash to the exact published npm
+version you intend to install and export the original `PI_SESSION_MCP_CONFIG`.
+
 ```bash
-export PI_SESSION_MCP_CONFIG="$HOME/.config/pi-session-mcp/pi-session-mcp.json"
-pi-session-mcp-setup --remove --target claude-code:user:pi-session-mcp
-npm install -g pi-session-mcp@<new-version>
-pi-session-mcp-doctor
-pi-session-mcp-setup --apply --target claude-code:user:pi-session-mcp
-pi-session-mcp-setup --verify --target claude-code:user:pi-session-mcp
+(
+  : "${new_version:?Set new_version to the exact npm version first}"
+  : "${PI_SESSION_MCP_CONFIG:?Export the original configuration path first}"
+  pi-session-mcp-setup --remove --target claude-code:user:pi-session-mcp &&
+    npm install -g "pi-session-mcp@$new_version" || exit 1
+  pi-session-mcp-doctor
+  pi-session-mcp-setup --apply --target claude-code:user:pi-session-mcp &&
+    pi-session-mcp-setup --verify --target claude-code:user:pi-session-mcp
+)
 ```
 
 ### Container writers
@@ -1293,19 +1313,26 @@ dry run), and provision it again.
 ### Release checkout
 
 Install the new release next to the old one, move the registrations, and
-remove the old directory when no client session uses it any more:
+remove the old directory when no client session uses it any more. Before
+running the block, set `old_tag` and `new_tag` in Bash to the exact release
+tags, including the `v` prefix. Export the original `PI_SESSION_MCP_CONFIG`.
 
 ```bash
-export PI_SESSION_MCP_CONFIG="$HOME/.config/pi-session-mcp/pi-session-mcp.json"
-OLD_DIR="$HOME/.local/share/pi-session-mcp/releases/<old-tag>"
-NEW_DIR="$HOME/.local/share/pi-session-mcp/releases/<new-tag>"
+(
+  : "${old_tag:?Set old_tag to the installed release tag first}"
+  : "${new_tag:?Set new_tag to the desired release tag first}"
+  : "${PI_SESSION_MCP_CONFIG:?Export the original configuration path first}"
+  OLD_DIR="$HOME/.local/share/pi-session-mcp/releases/$old_tag"
+  NEW_DIR="$HOME/.local/share/pi-session-mcp/releases/$new_tag"
 
-git clone --branch <new-tag> --depth 1 https://github.com/blackpenguin-labs/pi-session-mcp.git "$NEW_DIR"
-(cd "$NEW_DIR" && npm ci && npm run build && npm run build:cli && npm run --silent doctor)
+  git clone --branch "$new_tag" --depth 1 https://github.com/blackpenguin-labs/pi-session-mcp.git "$NEW_DIR" &&
+    (cd "$NEW_DIR" && npm ci && npm run build && npm run build:cli) || exit 1
+  (cd "$NEW_DIR" && npm run --silent doctor)
 
-(cd "$OLD_DIR" && npm run --silent setup -- --remove --target claude-code:user:pi-session-mcp)
-(cd "$NEW_DIR" && npm run --silent setup -- --apply --target claude-code:user:pi-session-mcp)
-(cd "$NEW_DIR" && npm run --silent setup -- --verify --target claude-code:user:pi-session-mcp)
+  (cd "$OLD_DIR" && npm run --silent setup -- --remove --target claude-code:user:pi-session-mcp) &&
+    (cd "$NEW_DIR" && npm run --silent setup -- --apply --target claude-code:user:pi-session-mcp) &&
+    (cd "$NEW_DIR" && npm run --silent setup -- --verify --target claude-code:user:pi-session-mcp)
+)
 ```
 
 Repeat the `setup` lines for every registered target, then start new client

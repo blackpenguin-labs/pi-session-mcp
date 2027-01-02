@@ -29,14 +29,22 @@ plugin's manifest version and the npm server version are independent.
 
 ## Add the plugin
 
-Close running Codex sessions before switching. In the launching terminal run:
+Close running Codex sessions before switching. Use the same terminal in which
+you configured `PI_SESSION_MCP_CONFIG`. In a new terminal, export the absolute
+path to that same file before continuing. Resolve any Doctor errors and
+review its warnings before proceeding.
 
 ```bash
-export PI_SESSION_MCP_CONFIG="/absolute/path/to/pi-session-mcp.json"
-command -v node pi-session-mcp
-pi-session-mcp-doctor
-codex mcp list
-codex plugin list
+if [[ ${PI_SESSION_MCP_CONFIG:-} = /* && -f "$PI_SESSION_MCP_CONFIG" &&
+      -r "$PI_SESSION_MCP_CONFIG" && -s "$PI_SESSION_MCP_CONFIG" ]]; then
+  command -v node pi-session-mcp &&
+    codex mcp list &&
+    codex plugin list &&
+    pi-session-mcp-doctor
+else
+  printf '%s\n' 'Export PI_SESSION_MCP_CONFIG with the absolute path to a readable, non-empty configuration file.' >&2
+  false
+fi
 ```
 
 If a direct registration exists, remove it first. For a setup-owned entry,

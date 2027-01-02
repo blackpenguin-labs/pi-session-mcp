@@ -93,7 +93,7 @@ A coding agent can do two jobs here: install Pi Session MCP for its owner, and t
 
 **Installing on the owner's behalf.** Do not run `install.sh`: it applies directly after installing, has no dry run and needs an interactive terminal unless you pass `--answers`. Instead:
 
-1. Check whether the package is installed already: `npm ls -g pi-session-mcp --depth=0 --json`. If it is not, install it from npm with an exact version, `npm install -g pi-session-mcp@<version>`. If the same version is there, reuse it. If another version is there, this is an upgrade: stop and take the owner-approved [upgrade procedure](docs/installation.md#upgrade), which starts by closing the client sessions; installing over it first can leave registrations bound to the old release. Then read the offline model catalog with `pi-session-mcp-setup --list-models --json`.
+1. Check whether the package is installed already: `npm ls -g pi-session-mcp --depth=0 --json`. For a fresh install, follow the [exact-version npm instructions](docs/installation.md#from-npm). If the requested version is there, reuse it. If another version is there, follow the owner-approved [upgrade procedure](docs/installation.md#upgrade), which starts by closing the client sessions. Installing over it first can leave registrations bound to the old release. Then read the offline model catalog with `pi-session-mcp-setup --list-models --json`.
 2. Write an answers file and run the guided setup as a dry run: `pi-session-mcp-setup --guided --answers <file> --json`. Show the owner the plan and the findings.
 3. Add `--apply` only after the owner has approved that exact plan.
 4. Verify with `pi-session-mcp-doctor --json` and `pi-session-mcp-setup --verify --target <client-target>` (for example `claude-code:user:pi-session-mcp` or `codex:user:pi-session-mcp`).
@@ -144,6 +144,7 @@ The [tool contracts](docs/tool-contracts.md) define every field, state and error
 ## Status
 
 The package version is **0.23.3**.
+See the [v0.23.3 GitHub release](https://github.com/blackpenguin-labs/pi-session-mcp/releases/tag/v0.23.3).
 
 | | |
 | --- | --- |

@@ -17,8 +17,8 @@ Code. You need Claude Code, Git, and Node.js 22.19.0 or newer and npm on
 Claude Code's `PATH`. The plugin install needs access to GitHub and npm.
 Start with your existing configuration or [create a configuration file](installation.md#2-configure).
 That procedure works on a fresh machine without a global Pi Session MCP CLI.
-Export its absolute path as `PI_SESSION_MCP_CONFIG` for the install command
-below.
+Keep its absolute path exported as `PI_SESSION_MCP_CONFIG`. The install block
+requires a readable, non-empty configuration file before adding the marketplace.
 
 Close running Claude Code sessions before switching. In each project where
 you configured Pi Session MCP, check `claude mcp list` for a direct entry.
@@ -34,13 +34,20 @@ Check `claude plugin marketplace list` and `claude plugin list`. On a fresh
 install, add the GitHub marketplace and install the plugin in user scope.
 
 ```bash
-claude plugin marketplace add --scope user blackpenguin-labs/pi-session-mcp
-claude plugin install pi-session-mcp@pi-session-mcp --scope user \
-  --config "config_path=$PI_SESSION_MCP_CONFIG"
+if [[ ${PI_SESSION_MCP_CONFIG:-} = /* && -f "$PI_SESSION_MCP_CONFIG" &&
+      -r "$PI_SESSION_MCP_CONFIG" && -s "$PI_SESSION_MCP_CONFIG" ]]; then
+  claude plugin marketplace add --scope user blackpenguin-labs/pi-session-mcp &&
+    claude plugin install pi-session-mcp@pi-session-mcp --scope user \
+      --config "config_path=$PI_SESSION_MCP_CONFIG"
+else
+  printf '%s\n' 'Export PI_SESSION_MCP_CONFIG with the absolute path to a readable, non-empty configuration file.' >&2
+  false
+fi
 ```
 
-Reuse an existing marketplace or enabled plugin on rerun. Use `/plugin`
-inside Claude Code to configure an existing installation. `config_path` is
+If the marketplace is already registered, skip the `marketplace add` line
+inside the block. If the plugin is already installed, reuse it and use
+`/plugin` inside Claude Code to configure it. `config_path` is
 the absolute path to the JSON file. Claude Code saves it and the manifest
 passes it to the child as `PI_SESSION_MCP_CONFIG`. Later Claude Code launches
 use that saved setting. Reopen Claude Code after editing the file or changing
