@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pi-session-mcp": {
+      "command": "pi-session-mcp",
+      "env_vars": ["PI_SESSION_MCP_CONFIG"]
+    }
+  }
+}

@@ -88,4 +88,4 @@ The plugin was installed from a Git marketplace with Claude Code on Linux, and
 the server installed by it listed its eight tools when started directly. No
 model session has used the plugin: no tool call, turn or wake through it. It was
 not tried on macOS, with the desktop application, or together with container
-writers. Codex has no plugin; use `setup` there.
+writers. See [Codex plugin](codex-plugin.md) for installing on Codex.

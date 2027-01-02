@@ -1,0 +1,20 @@
+{
+  "name": "pi-session-mcp",
+  "interface": {
+    "displayName": "Pi Session MCP"
+  },
+  "plugins": [
+    {
+      "name": "pi-session-mcp",
+      "source": {
+        "source": "local",
+        "path": "./pi-session-mcp"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
