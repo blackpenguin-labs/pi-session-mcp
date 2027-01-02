@@ -47,7 +47,7 @@ against the code before you act on it.
 
 Replace `src/parser.ts` with a file of yours. The prompt needs:
 
-- the package installed and registered with your client ([Quick start](#quick-start));
+- Pi Session MCP connected to your client ([Quick start](#quick-start));
 - a configuration that names the repository as a workspace alias and has a read-only execution profile. One read-only profile is the default, so the prompt names none;
 - authentication for that profile's provider: an account sign-in (`pi-session-mcp-provider auth login`) or a key in the [provider store](docs/installation.md#provider-credentials-and-custom-providers).
 
@@ -66,33 +66,26 @@ It is not the right tool when you want to work with Pi yourself (run Pi directly
 
 ## Quick start
 
-On Linux or macOS with Node.js 22.19.0 or newer, download the installer of the latest release and check it:
+Choose one route per client on the Linux or macOS machine where you run the
+client. Use your own account and Node.js 22.19.0 or newer. Both routes use
+the same operator-owned [configuration file](docs/installation.md#2-configure).
 
-```sh
-base=https://github.com/blackpenguin-labs/pi-session-mcp/releases/latest/download
-curl -fsSLO "$base/install.sh" && curl -fsSLO "$base/install.sh.sha256" &&
-  sha256sum -c install.sh.sha256
-```
+| Client | Direct MCP registration | Plugin installation |
+| --- | --- | --- |
+| Claude Code | [Guided or scoped setup](docs/installation.md#4-register-a-client), with both controller skills. | [Claude Code plugin](docs/claude-code-plugin.md), with a pinned runtime, both skills and the wake hook. Start here if you want to install without a global Pi Session MCP CLI. |
+| Codex | [Guided or user-scope setup](docs/installation.md#4-register-a-client), with both controller skills. | [Codex plugin](docs/codex-plugin.md), with an npm-installed server executable, a persistent local marketplace checkout and optional controller skills. |
 
-On macOS, use `shasum -a 256 -c install.sh.sha256` instead of `sha256sum -c install.sh.sha256`. For a fixed version, replace `latest/download` with `download/v<version>`. For [v0.23.3](https://github.com/blackpenguin-labs/pi-session-mcp/releases/tag/v0.23.3), use `download/v0.23.3` once the installer and checksum are available.
+For a fresh **direct** installation, use the [guided installer](docs/installation.md#guided-installation)
+or [install from npm or a release tag](docs/installation.md#1-install) and follow
+the numbered steps. The guided installer verifies the configuration and asks
+before probing a provider or changing an existing configuration.
+For non-interactive use, see the [agent install guide](docs/agent-install.md).
 
-The checksum comes from the same release as the script. A match shows that the two files belong together, which catches a damaged or incomplete download. It does not prove who published the script, because whoever can replace one file can replace both. Read `install.sh` before you run it. It is short: it checks the platform and the Node.js version, runs `npm install -g pi-session-mcp@<version>` with the version written in the script unless that version is installed already, and starts `pi-session-mcp-setup --guided --apply`. It refuses to upgrade a different installed version.
-
-```sh
-sh install.sh
-```
-
-The script pins the package version, and the package pins its direct dependencies. npm resolves the transitive dependencies at install time within the ranges those dependencies declare. For the dependency tree the maintainers tested, [install from a release tag](docs/installation.md#from-a-release-tag) with `npm ci`.
-
-The script then runs the guided setup. The interview proposes profiles from Pi's offline model catalog and asks before it probes a provider, changes an existing configuration or allows host writes. You sign in or store keys yourself; setup does not read, print or store a credential. When you apply on an interactive terminal, the interview first offers, for each provider you name, to sign in to a provider account with `pi-session-mcp-provider auth login <provider>` or to store an API key with `pi-session-mcp-provider auth set <provider>`. A sign-in runs Pi's own dialogue on your terminal and leaves the token in Pi's credential store. The key command prompts for an API key with echo off and stores it in Pi Session MCP's own [provider store](docs/installation.md#provider-credentials-and-custom-providers). Setup receives only the command's exit status. Answer no, the default, and setup leaves every credential source as it is.
-
-- Plan without writes, with the package installed: `pi-session-mcp-setup --guided`.
-- In Codex, the [local plugin](docs/codex-plugin.md) can launch your installed server with your existing configuration.
-- In Claude Code, the server, the controller skills and the wake hook are also available as a [plugin](docs/claude-code-plugin.md).
-- Without the script: install [from npm](docs/installation.md#from-npm) or [from a release tag](docs/installation.md#from-a-release-tag), then [configure](docs/installation.md#2-configure) and [register a client](docs/installation.md#4-register-a-client) by hand.
-- Non-interactive or agent-driven installs: [agent guide](docs/agent-install.md).
-- Configuration format: [Configure](docs/installation.md#2-configure).
-- Upgrades and removal: [Upgrade](docs/installation.md#upgrade) and [Remove](docs/installation.md#remove).
+When switching routes, close the client, remove the old integration from its
+original scope, then verify the new one. Keep the existing configuration and
+provider setup. Doctor and the direct MCP verification checks run without a
+provider. The [first-session walkthrough](docs/installation.md#5-run-a-first-session)
+uses the client's model and an authenticated Pi worker.
 
 ## Recommended setup for coding agents
 
@@ -100,7 +93,7 @@ A coding agent can do two jobs here: install Pi Session MCP for its owner, and t
 
 **Installing on the owner's behalf.** Do not run `install.sh`: it applies directly after installing, has no dry run and needs an interactive terminal unless you pass `--answers`. Instead:
 
-1. Check whether the package is installed already: `npm ls -g pi-session-mcp --depth=0 --json`. If it is not, install it from npm with an exact version, `npm install -g pi-session-mcp@<version>`. If the same version is there, reuse it. If another version is there, this is an upgrade: stop and take the owner-approved [upgrade procedure](docs/installation.md#upgrade), which starts by closing the client sessions; installing over it first can leave registrations bound to the old release. Then read the offline model catalog with `pi-session-mcp-setup --list-models --json`.
+1. Check whether the package is installed already: `npm ls -g pi-session-mcp --depth=0 --json`. For a fresh install, follow the [exact-version npm instructions](docs/installation.md#from-npm). If the requested version is there, reuse it. If another version is there, follow the owner-approved [upgrade procedure](docs/installation.md#upgrade), which starts by closing the client sessions. Installing over it first can leave registrations bound to the old release. Then read the offline model catalog with `pi-session-mcp-setup --list-models --json`.
 2. Write an answers file and run the guided setup as a dry run: `pi-session-mcp-setup --guided --answers <file> --json`. Show the owner the plan and the findings.
 3. Add `--apply` only after the owner has approved that exact plan.
 4. Verify with `pi-session-mcp-doctor --json` and `pi-session-mcp-setup --verify --target <client-target>` (for example `claude-code:user:pi-session-mcp` or `codex:user:pi-session-mcp`).
@@ -130,7 +123,7 @@ The owner does these steps, never the agent: the provider sign-in `pi-session-mc
 | `pi_session_abort` | Abort a running turn. |
 | `pi_session_close` | End a session and release its resources. |
 
-The [tool contracts](docs/tool-contracts.md) define every field, state and error code. The package also ships an orchestration skill for the controlling agent, which setup installs into Claude Code and Codex.
+The [tool contracts](docs/tool-contracts.md) define every field, state and error code. The package ships both controller skills, `pi-session-orchestration` and `pi-session-profiles`.
 
 ## Features
 
@@ -151,6 +144,7 @@ The [tool contracts](docs/tool-contracts.md) define every field, state and error
 ## Status
 
 The package version is **0.23.3**.
+See the [v0.23.3 GitHub release](https://github.com/blackpenguin-labs/pi-session-mcp/releases/tag/v0.23.3).
 
 | | |
 | --- | --- |
@@ -196,7 +190,12 @@ NODE_OPTIONS=--unhandled-rejections=strict npm test
 npm run build
 ```
 
-These are the CI checks. Tests use a fake Pi adapter or a scripted model and need no provider credentials. Every direct dependency is pinned exactly. A nightly canary tests the unchanged sources against the newest Pi SDK. Rules for contributors and coding agents are in [AGENTS.md](AGENTS.md); to run the server by hand or with the MCP Inspector, see [client setup](docs/client-setup.md#run-the-server-by-hand).
+Before merging a setup documentation PR, require a read-only review from a
+different harness or model family that names the exact PR head commit. On that
+same head, require the non-draft PR CI test matrix and secret scan to pass.
+The aggregate check on a draft can pass while those jobs are skipped.
+
+These are the core CI commands. Tests use a fake Pi adapter or a scripted model and need no provider credentials. Every direct dependency is pinned exactly. A nightly canary tests the unchanged sources against the newest Pi SDK. Rules for contributors and coding agents are in [AGENTS.md](AGENTS.md); to run the server by hand or with the MCP Inspector, see [client setup](docs/client-setup.md#run-the-server-by-hand).
 
 ## License
 
