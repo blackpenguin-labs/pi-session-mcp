@@ -2747,13 +2747,20 @@ reproduce in the clean checkout.
   The SDK entry in both audits and the additional `pi-session-mcp` entry in
   the consumer audit reflect propagation through their dependency chains.
 
-These results apply to the validation commit above. Verification of the
-documentation-only follow-up on PR #357, including a fresh consumer audit,
-independent review and normal non-draft CI, is pending. macOS lifecycle and
-live acceptance, including Level 3, were outside this pre-release scope.
-The acceptance runs called no live provider. Acceptance of published
-artifacts is pending. The Claude Code plugin still pins the published
-`0.23.2` package.
+The controller also rebuilt and packed the documentation-only follow-up
+`df35f5628d8b4d59bb6419d3831d08da77c7ca7f`. A clean global-prefix install
+passed provider-free Level 2 with delivery off (160 of 160 checks) and with
+spool (228 of 228). Both audit commands exited 1 with two moderate dependency
+entries each in the checkout and three each in a fresh consumer install. All
+entries trace to the same three `minimatch` advisories, with no High or
+Critical findings. See [PR #357](https://github.com/blackpenguin-labs/pi-session-mcp/pull/357)
+for the final head's non-draft CI and independent review, and for current packed
+artifact and fresh consumer audit evidence.
+
+macOS lifecycle and live acceptance, including Level 3, were outside this
+pre-release scope. The acceptance runs used checkout builds and locally packed
+artifacts without calling a live provider. The Claude Code plugin included in
+0.23.3 pins the published `0.23.2` package.
 
 #### Earlier isolated runs
 
