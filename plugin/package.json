@@ -1,10 +1,10 @@
 {
   "name": "pi-session-mcp-claude-plugin",
-  "version": "0.23.2",
+  "version": "0.23.3",
   "description": "Dependency manifest of the Claude Code plugin; not published to npm",
   "private": true,
   "license": "MIT",
   "dependencies": {
-    "pi-session-mcp": "0.23.2"
+    "pi-session-mcp": "0.23.3"
   }
 }
