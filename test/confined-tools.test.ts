@@ -187,9 +187,16 @@ describe("confined tools", () => {
     await expect(bare("read", { path: "link-file" })).rejects.toThrow(OUTSIDE_ROOTS_MESSAGE);
     await expect(bare("read", { path: join(outside, "secret.txt") })).rejects.toThrow(OUTSIDE_ROOTS_MESSAGE);
     await expect(bare("ls", { path: "link-dir" })).rejects.toThrow(OUTSIDE_ROOTS_MESSAGE);
-    // The SDK's grep reports a refused search path as not found; no content comes back either way.
-    await expect(bare("grep", { pattern: "needle", path: "link-dir" })).rejects.toThrow(/not found/i);
-    await expect(bare("grep", { pattern: "needle", path: "link-file" })).rejects.toThrow(/not found/i);
+    // Bare grep masks the hook refusal in SDK 1.10 and wraps it in 1.12.
+    for (const path of ["link-dir", "link-file"]) {
+      const searchPath = join(workspace, path);
+      await expect(bare("grep", { pattern: "needle", path })).rejects.toMatchObject({
+        message: expect.toBeOneOf([
+          `Path not found: ${searchPath}`,
+          `Could not check ${searchPath}: ${OUTSIDE_ROOTS_MESSAGE}`,
+        ]),
+      });
+    }
   });
 
   it("refuses outside streams on first iteration without yielding a chunk", async () => {
