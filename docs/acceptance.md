@@ -2703,6 +2703,172 @@ image) reported `writer_accepted` from 09:48 to 09:51 UTC. Client-target
 all 14 writers. Doctor reported no error, only `workspace_mode_unset` for one
 workspace without a mode.
 
+### v0.23.3 pre-release acceptance
+
+#### Release-specific audit decision
+
+On 2027-01-02 the owner accepted the exposure from the following three
+advisories affecting `minimatch` `11.0.13` for 0.23.3 only.
+
+- [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr)
+- [GHSA-69rp-mmxg-f33g](https://github.com/advisories/GHSA-69rp-mmxg-f33g)
+- [GHSA-x3pc-7mcg-p4r2](https://github.com/advisories/GHSA-x3pc-7mcg-p4r2)
+
+The released Pi SDK 1.12.0 and upstream main both pin `minimatch` `11.0.13`.
+A direct `11.0.33` pin left a nested `11.0.13`. npm 12 ignored the packaged
+shrinkwrap, root overrides did not reach consumers and npm rejected bundling
+the override with `EBUNDLEOVERRIDE`. A separate SDK fork or a new distribution
+mechanism was outside this patch's scope.
+
+The exception covers only these advisories and this release. The audit
+commands and the [general zero-vulnerability requirement](releasing.md#prepare-a-release)
+still apply. The follow-up is to update all eight SDK packages together to an
+official Pi SDK family release that passes the checkout and consumer audits
+without an exception.
+
+#### Controller validation of the release candidate
+
+The controller tested `85d5ee67c6311bac36980d974125e6298c43f459` on Linux in a
+fresh, clean checkout created and tested under `umask 022`. An earlier checkout
+created under `umask 077` had fixture and file-mode mismatches that did not
+reproduce in the clean checkout.
+
+- `npm run typecheck` and `npm run build` exited 0.
+  `NODE_OPTIONS=--unhandled-rejections=strict npm test` exited 0 with 5,562
+  passed, 15 skipped and zero failures across 206 files.
+- The fresh packed install passed install smoke. Provider-free Level 2
+  (`scripts/setup-acceptance.mjs`) passed on both the checkout and packed
+  install using Codex CLI `0.180.0` and Claude Code `2.1.358`. Each passed
+  160 of 160 checks with delivery off and 228 of 228 with spool.
+- In the checkout, `npm audit` and `npm audit --omit=dev` each exited 1 with
+  two moderate dependency entries. In a fresh consumer installation of the
+  same tarball, `npm audit` exited 1 with three moderate dependency entries and
+  no High or Critical findings. The three advisories are all on `minimatch`.
+  The SDK entry in both audits and the additional `pi-session-mcp` entry in
+  the consumer audit reflect propagation through their dependency chains.
+
+The controller also rebuilt and packed the documentation-only follow-up
+`df35f5628d8b4d59bb6419d3831d08da77c7ca7f`. A clean global-prefix install
+passed provider-free Level 2 with delivery off (160 of 160 checks) and with
+spool (228 of 228). Both audit commands exited 1 with two moderate dependency
+entries each in the checkout and three each in a fresh consumer install. All
+entries trace to the same three `minimatch` advisories, with no High or
+Critical findings. See [PR #357](https://github.com/blackpenguin-labs/pi-session-mcp/pull/357)
+for the final head's non-draft CI and independent review, and for current packed
+artifact and fresh consumer audit evidence.
+
+macOS lifecycle and live acceptance, including Level 3, were outside this
+pre-release scope. The acceptance runs used checkout builds and locally packed
+artifacts without calling a live provider. The Claude Code plugin included in
+0.23.3 pins the published `0.23.2` package.
+
+#### Earlier isolated runs
+
+The initial, audit-blocked draft was checked on 2027-01-02 on Linux x64
+with Node.js `26.15.1` and npm `12.2.3`. The source was the uncommitted 0.23.3
+release diff on `0e3d8f8a25c290f708705077b77a97e040347031`, after the Codex plugin
+and its installation guide merged.
+
+##### SDK and audit
+
+- `bash scripts/pi-sdk-canary.sh 1.12.0` resolved all eight packages at
+  `1.12.0` without changing the manifests. Typecheck passed. The SDK-facing
+  run exited 1 with 579 passed, 2 skipped and 3 failed in 24 files. All three
+  failures reproduced with the pinned `1.10.0` tree in a focused retry.
+  `test/sdk-pi-adapter.test.ts` failed “agrees with the catalog, applies runtime
+  keys, and fails closed before Pi authentication” and “keeps a running
+  session's key when a later session sees a rotation”. `test/writer-relay.test.ts`
+  failed “two relay adapters racing for one writer: one session, one
+  writer_unavailable with busy 1”.
+- The 1.11.0 and 1.12.0 upstream changelog entries cover model and sign-in
+  changes, Codemode diagnostics and the shell timeout fix. The only settings
+  default added since 1.10.0 is `markdown.showLinkUrls: false`, for terminal
+  display. The imported retry default remains 60 seconds. Session settings
+  still set `cacheWarming` to `streaming`. Pi's `isMcpToolName` still reserves
+  the `mcp__` prefix and `list_mcp_resources`, `list_mcp_resource_templates`
+  and `read_mcp_resource`, matching `src/session-tools.ts`.
+- `npm ls --all` confirmed one resolved copy of each SDK package at `1.12.0`
+  in the repository, the fresh global prefix and a separate consumer project.
+  The lockfile changes only root metadata, the eight family entries,
+  `minimatch` and `semver`. Earlier fixes including `ws` `8.23.4` and
+  `@isaacs/nonrecursive-glob-match` `1.1.15` remain in the lockfile.
+- `npm pack` and the fresh global and project-local installs of the tarball
+  succeeded. The separate project-local install generated a consumer lockfile
+  for `npm audit`. Both `npm audit` and `npm audit --omit=dev` exited 1 in the
+  repository with two moderate entries and in the consumer project with three.
+  The entries are `minimatch`, `@earendil-works/pi-coding-agent` through
+  `minimatch`, and, in the consumer project, `pi-session-mcp` through the SDK.
+  Baseline production audit reported three entries in the repository. The
+  move to `semver` `7.8.6` cleared the `semver` advisory. SDK `1.12.0` still
+  pins `minimatch` `11.0.13` exactly, so the zero-vulnerability gate fails in
+  both installation paths. [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6),
+  [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr),
+  [GHSA-69rp-mmxg-f33g](https://github.com/advisories/GHSA-69rp-mmxg-f33g),
+  [GHSA-x3pc-7mcg-p4r2](https://github.com/advisories/GHSA-x3pc-7mcg-p4r2)
+
+##### Level 1
+
+`npm ci`, `npm run typecheck`, `npm run build:cli` and `npm run build` exited
+0. `NODE_OPTIONS=--unhandled-rejections=strict npm test` exited 1 with 5,195
+passed, 124 skipped and 258 failed in 19 files, plus four unhandled errors.
+The same strict suite on the unchanged base with SDK `1.10.0` produced the
+same 258 failed test cases and four unhandled errors. The isolated Linux
+runner exposes the fixed `flock` binaries with an unmapped owner, which fails
+the required root-ownership check. The affected suites include provider
+storage, ownership and setup transactions, review snapshots, skill and hook
+updates, and writer locks and registration. The timed-out cases were
+
+- `test/setup-ownership.test.ts` — “rejects a lock inode replaced while
+  acquisition is waiting” and “stops waiting for a held lock when aborted”.
+- `test/skill-customize-concurrency.test.ts` — “keeps both bases when two
+  processes customize different skills at the same time (hook seam)” and the
+  corresponding “(rename seam)” case, “reports the doctor warnings for both
+  skills once their shipped originals change”, “makes concurrent runs for the
+  same skill idempotent”, “releases the lock when the holder is killed inside
+  the critical section” and “fails with skill_customize_lock_busy when the
+  holder hangs”.
+
+The focused replay, onboarding, plugin, SDK contract and install-smoke run
+exited 0 with 88 passed and 1 skipped. Doctor exited 0 and reported
+`packageVersion` `0.23.3` in both delivery modes on the checkout and packed
+install.
+
+##### Provider-free client checks
+
+- Real Codex CLI `0.180.0` and Claude Code `2.1.358` recordings cover help,
+  version and the absent, add, get, remove and absent cycle in every supported
+  scope. Codex changed help text. Claude Code changed help and health-status
+  wording. Registration fields consumed by the adapters replayed successfully
+  in `test/client-contracts.test.ts`.
+- `scripts/setup-acceptance.mjs` ran for both clients in disposable homes
+  and scratch projects, with delivery off and with `--events spool`. In each
+  initial checkout and packed run, default planning and explicit dry-run
+  passed in all four scopes. The other seven steps failed with exit 1. Direct
+  `--apply` reported `operation_failed` at the ownership fence. In the initial
+  runs the harness also missed Claude Code's local sentinel because the scratch
+  project inherited the surrounding Git worktree. The initial runs passed
+  99 of 160 checks per delivery-off run and 152 of 228 per spool run, all
+  with exit 1.
+- A separate retry used a standalone disposable Git project for each run. All
+  four sentinels survived, and the same setup steps remained blocked by the
+  fence. The checkout and packed runs each passed 104 of 160 checks with
+  delivery off and 157 of 228 with spool, all with exit 1. Each retry preserved
+  the builds and registration digests, removed its disposable directory, left
+  zero processes, and found zero leaks across 36 setup reports.
+- Independently of the lifecycle, the production MCP verifier passed
+  initialization, `tools/list` and `pi_capabilities_get` on both builds in
+  both delivery modes. The packed install smoke also verified the eight tools
+  and clean shutdown on stdin EOF.
+- The independent Codex plugin smoke registered the checkout marketplace in
+  a disposable `CODEX_HOME`, installed the plugin, and confirmed the enabled entry through
+  `codex mcp list`. The Codex app server discovered all eight tools from the
+  packed binary and `pi_capabilities_get` returned `server.version` `0.23.3`.
+  The plugin and marketplace were then removed and the MCP listing was empty.
+
+The isolated environment blocked Level 2 lifecycle acceptance in these runs.
+The client and MCP checks used an isolated network namespace and inert provider
+configuration.
+
 ### v0.23.2 pre-release acceptance
 
 `v0.23.2` was checked on 2026-12-06 from 15:29 to 15:40 UTC on its release
