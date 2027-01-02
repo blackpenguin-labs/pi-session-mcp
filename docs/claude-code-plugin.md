@@ -5,10 +5,11 @@ for the same client. The plugin brings the server, the
 `pi-session-orchestration` and `pi-session-profiles` controller skills and
 the Claude Code wake hook ([ADR 0023](adr/0023-claude-code-plugin.md)).
 
-As of repository release **v0.23.3**, the Claude Code marketplace plugin
-and its lockfile pin the published **0.23.2** npm runtime. That is the version
-Claude Code installs, even if you have a newer global package. The pin moves
-after the new package is published and the marketplace is updated.
+The **0.23.3** Claude Code marketplace snapshot pins the published
+**0.23.3** npm runtime. Claude Code installs that locked version even if
+you have a newer global package. Publishing a new npm release and updating
+the GitHub marketplace snapshot are separate steps. The marketplace pin
+moves after the new package is published.
 
 ## Configure and install
 
@@ -82,8 +83,8 @@ provider and authentication.
 For offline Doctor, provider account sign-in or key management, or writer
 operations used by `pi-session-profiles`, you can install the CLI at the
 runtime version shown by `claude plugin list` and export the same configuration
-path. For the v0.23.3 marketplace snapshot, that package is
-`pi-session-mcp@0.23.2`. First check any existing global install and use the
+path. For the 0.23.3 marketplace snapshot, that package is
+`pi-session-mcp@0.23.3`. First check any existing global install and use the
 [upgrade procedure](installation.md#upgrade) if it already serves a direct
 registration. Use targeted setup registration commands only for clients on
 the direct route.
