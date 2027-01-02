@@ -1,0 +1,17 @@
+{
+  "name": "pi-session-mcp",
+  "version": "0.1.0",
+  "description": "Use an installed Pi Session MCP server to delegate work to configured Pi coding-agent sessions.",
+  "author": {
+    "name": "blackpenguin-labs"
+  },
+  "repository": "https://github.com/blackpenguin-labs/pi-session-mcp",
+  "license": "MIT",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Pi Session MCP",
+    "shortDescription": "Delegate work to configured Pi coding-agent sessions.",
+    "developerName": "blackpenguin-labs",
+    "category": "Developer Tools"
+  }
+}

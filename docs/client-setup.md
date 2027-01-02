@@ -319,6 +319,9 @@ Use placeholders until a locally available provider/model pair is known. Do not 
 
 ## Register with Codex
 
+To use the installed executable through a local plugin, see
+[Codex plugin](codex-plugin.md). Choose one registration method.
+
 Codex CLI 0.150.1 was locally confirmed with this command form. Replace every absolute-path placeholder with your local paths; use absolute paths for the Node executable, built entry point, and configuration file.
 
 ```bash
@@ -453,7 +456,8 @@ The acceptance levels and their procedures are in [Acceptance](acceptance.md).
 
 ### Server is not visible in Codex
 
-Run `codex mcp list` and `codex mcp get pi-session-mcp`. If it is absent or points at the wrong command, re-register it using the command above with absolute paths.
+For a plugin installation, check the [plugin prerequisites and launch environment](codex-plugin.md#add-the-plugin).
+For a direct registration, run `codex mcp list` and `codex mcp get pi-session-mcp`. If it is absent or points at the wrong command, re-register it using the command above with absolute paths.
 
 ### Build output is missing
 

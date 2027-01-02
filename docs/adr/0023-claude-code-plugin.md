@@ -39,8 +39,8 @@ package.
   and a shrinkwrap, which also changes installations without the plugin.
 - Teaching the wake program the plugin's names: the plugin would poll, or a
   controller would wait without a wake, until a new package release.
-- A Codex plugin: in a trial Codex installed no dependencies and showed the
-  plugin path variable unexpanded.
+- A self-contained Codex plugin: in a trial Codex installed no dependencies and
+  showed the plugin path variable unexpanded.
 
 ## Consequences
 
@@ -49,3 +49,12 @@ package.
 - The plugin's lockfile is a second dependency tree to audit.
 - Plugin and registered server can both be configured; the operator removes one.
 - The public MCP contract is unchanged.
+
+## Codex follow-up
+
+The [local Codex plugin](../codex-plugin.md) uses a separate marketplace rooted
+at `codex/`. Codex resolves the already installed executable on its `PATH`.
+The stdio `env_vars` setting forwards the existing configuration path by name
+through the [Codex compatibility manifest](https://developers.openai.com/plugins/build/plugins).
+The local marketplace is opt-in. The Codex plugin version describes the
+manifest and can move independently of the package version.

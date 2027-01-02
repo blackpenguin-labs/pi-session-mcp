@@ -709,6 +709,10 @@ provider, credential or network access. The checks are listed in the
 
 ## 4. Register a client
 
+For Codex, the [local plugin](codex-plugin.md) is an alternative to the
+registration steps below and uses the executable and configuration from
+steps 1 and 2.
+
 `setup` plans by default and changes a client registration only with an
 explicit operation. Each call names one or more targets of the form
 `CLIENT:SCOPE:pi-session-mcp`.
