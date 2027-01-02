@@ -4,10 +4,17 @@
 
 ## 0.23.3 — 2027-01-02
 
-**Draft candidate — NOT RELEASE READY.** See the [pre-release acceptance
-record](docs/acceptance.md#v0233-pre-release-acceptance) for the audit blocker and
-validation results. The Claude Code plugin continues to install `0.23.2` until
-the new npm package is published and the plugin pin is updated separately.
+**Release candidate with a 0.23.3-only audit exception.** The owner accepted
+the risk from three advisories affecting the Pi SDK's `minimatch` `11.0.13`
+pin for this version. Both checkout audits exited 1 with two moderate
+dependency entries each. The fresh consumer audit exited 1 with three
+moderate dependency entries and no High or Critical findings. The follow-up
+is to update all eight Pi SDK packages to an official family release that
+passes the checkout and consumer audits without an exception. See the
+[pre-release acceptance record](docs/acceptance.md#v0233-pre-release-acceptance).
+
+The Claude Code plugin continues to install `0.23.2` until the new npm package
+is published and the plugin pin is updated separately.
 
 ### Added
 

@@ -16,7 +16,7 @@ Pi Session MCP is a local, stdio-only [Model Context Protocol](https://modelcont
 
 > Pi Session MCP is an independent project. It is not affiliated with or endorsed by the makers of Pi, OpenAI or Anthropic. Product names are used only to describe compatibility.
 
-> **Status: pre-1.0.** Version 0.23.3 is a draft candidate with Pi SDK 1.12.0. **NOT RELEASE READY.** The SDK's `minimatch` pin fails the zero-vulnerability gate. See the [0.23.3 acceptance record](docs/acceptance.md#v0233-pre-release-acceptance) for the audit results and platform coverage. A `coding` profile is not an operating-system sandbox. The [threat model](docs/threat-model.md) states the limits.
+> **Status: pre-1.0.** Version 0.23.3 is a release candidate with Pi SDK 1.12.0. The owner accepted the risk from three advisories affecting the SDK's `minimatch` pin for 0.23.3 only. The checkout and consumer audits still exit 1. See the [0.23.3 acceptance record](docs/acceptance.md#v0233-pre-release-acceptance) for the findings, follow-up and platform coverage. A `coding` profile is not an operating-system sandbox. The [threat model](docs/threat-model.md) states the limits.
 
 [Example](#example-a-second-opinion) · [Quick start](#quick-start) · [Status](#status) · [Security model](#security-model)
 
@@ -74,7 +74,7 @@ curl -fsSLO "$base/install.sh" && curl -fsSLO "$base/install.sh.sha256" &&
   sha256sum -c install.sh.sha256
 ```
 
-On macOS, use `shasum -a 256 -c install.sh.sha256` instead of `sha256sum -c install.sh.sha256`. For a fixed version, replace `latest/download` with `download/v<version>`. This README describes the draft candidate for [v0.23.3](https://github.com/blackpenguin-labs/pi-session-mcp/releases/tag/v0.23.3).
+On macOS, use `shasum -a 256 -c install.sh.sha256` instead of `sha256sum -c install.sh.sha256`. For a fixed version, replace `latest/download` with `download/v<version>`. This README describes the release candidate for [v0.23.3](https://github.com/blackpenguin-labs/pi-session-mcp/releases/tag/v0.23.3).
 
 The checksum comes from the same release as the script. A match shows that the two files belong together, which catches a damaged or incomplete download. It does not prove who published the script, because whoever can replace one file can replace both. Read `install.sh` before you run it. It is short: it checks the platform and the Node.js version, runs `npm install -g pi-session-mcp@<version>` with the version written in the script unless that version is installed already, and starts `pi-session-mcp-setup --guided --apply`. It refuses to upgrade a different installed version.
 
@@ -157,7 +157,7 @@ The package version is **0.23.3**.
 | Stability | Pre-1.0. Tools, fields, states and error codes change only in a new minor release. |
 | Platforms | Linux and macOS with Node.js 22.19.0 or newer. CI covers macOS 15 and 26 on Apple silicon; Intel Macs are untested. Setup refuses other platforms with `platform_unsupported`. |
 | Clients | Codex CLI and Claude Code. Setup accepts a client whose public `mcp` command output matches the expected contract, without pinning versions. |
-| Acceptance | The [0.23.3 acceptance record](docs/acceptance.md#v0233-pre-release-acceptance) covers this draft candidate. The last full live two-client cycle ran on the 0.22.2 release candidate with Pi SDK 1.5.2 ([record](docs/evaluation/level3-2026-11-17/README.md)). The 0.23.2 tarball passed three targeted live checks ([record](docs/evaluation/release-0.23.2-2026-12-06/README.md)). |
+| Acceptance | Provider-free Linux Level 2 passed on the 0.23.3 checkout and packed install with delivery off and with spool. macOS lifecycle and live acceptance were outside the 0.23.3 pre-release scope. See the [0.23.3 acceptance record](docs/acceptance.md#v0233-pre-release-acceptance). The last full live two-client cycle ran on the 0.22.2 release candidate with Pi SDK 1.5.2 ([record](docs/evaluation/level3-2026-11-17/README.md)). The 0.23.2 tarball passed three targeted live checks ([record](docs/evaluation/release-0.23.2-2026-12-06/README.md)). |
 | Out of scope | HTTP, a web UI, resume, remote access and multi-user behavior. One trusted local MCP peer talks to one server process. |
 
 ## Security model

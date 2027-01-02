@@ -2705,13 +2705,64 @@ workspace without a mode.
 
 ### v0.23.3 pre-release acceptance
 
-**Draft candidate — NOT RELEASE READY.** Checked on 2027-01-02 on Linux x64
+#### Release-specific audit decision
+
+On 2027-01-02 the owner accepted the exposure from the following three
+advisories affecting `minimatch` `11.0.13` for 0.23.3 only.
+
+- [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr)
+- [GHSA-69rp-mmxg-f33g](https://github.com/advisories/GHSA-69rp-mmxg-f33g)
+- [GHSA-x3pc-7mcg-p4r2](https://github.com/advisories/GHSA-x3pc-7mcg-p4r2)
+
+The released Pi SDK 1.12.0 and upstream main both pin `minimatch` `11.0.13`.
+A direct `11.0.33` pin left a nested `11.0.13`. npm 12 ignored the packaged
+shrinkwrap, root overrides did not reach consumers and npm rejected bundling
+the override with `EBUNDLEOVERRIDE`. A separate SDK fork or a new distribution
+mechanism was outside this patch's scope.
+
+The exception covers only these advisories and this release. The audit
+commands and the [general zero-vulnerability requirement](releasing.md#prepare-a-release)
+still apply. The follow-up is to update all eight SDK packages together to an
+official Pi SDK family release that passes the checkout and consumer audits
+without an exception.
+
+#### Controller validation of the release candidate
+
+The controller tested `85d5ee67c6311bac36980d974125e6298c43f459` on Linux in a
+fresh, clean checkout created and tested under `umask 022`. An earlier checkout
+created under `umask 077` had fixture and file-mode mismatches that did not
+reproduce in the clean checkout.
+
+- `npm run typecheck` and `npm run build` exited 0.
+  `NODE_OPTIONS=--unhandled-rejections=strict npm test` exited 0 with 5,562
+  passed, 15 skipped and zero failures across 206 files.
+- The fresh packed install passed install smoke. Provider-free Level 2
+  (`scripts/setup-acceptance.mjs`) passed on both the checkout and packed
+  install using Codex CLI `0.180.0` and Claude Code `2.1.358`. Each passed
+  160 of 160 checks with delivery off and 228 of 228 with spool.
+- In the checkout, `npm audit` and `npm audit --omit=dev` each exited 1 with
+  two moderate dependency entries. In a fresh consumer installation of the
+  same tarball, `npm audit` exited 1 with three moderate dependency entries and
+  no High or Critical findings. The three advisories are all on `minimatch`.
+  The SDK entry in both audits and the additional `pi-session-mcp` entry in
+  the consumer audit reflect propagation through their dependency chains.
+
+These results apply to the validation commit above. Verification of the
+documentation-only follow-up on PR #357, including a fresh consumer audit,
+independent review and normal non-draft CI, is pending. macOS lifecycle and
+live acceptance, including Level 3, were outside this pre-release scope.
+The acceptance runs called no live provider. Acceptance of published
+artifacts is pending. The Claude Code plugin still pins the published
+`0.23.2` package.
+
+#### Earlier isolated runs
+
+The initial, audit-blocked draft was checked on 2027-01-02 on Linux x64
 with Node.js `26.15.1` and npm `12.2.3`. The source was the uncommitted 0.23.3
 release diff on `0e3d8f8a25c290f708705077b77a97e040347031`, after the Codex plugin
-and its installation guide merged. The Claude Code plugin still pins the
-published `0.23.2` package.
+and its installation guide merged.
 
-#### SDK and audit
+##### SDK and audit
 
 - `bash scripts/pi-sdk-canary.sh 1.12.0` resolved all eight packages at
   `1.12.0` without changing the manifests. Typecheck passed. The SDK-facing
@@ -2748,7 +2799,7 @@ published `0.23.2` package.
   [GHSA-69rp-mmxg-f33g](https://github.com/advisories/GHSA-69rp-mmxg-f33g),
   [GHSA-x3pc-7mcg-p4r2](https://github.com/advisories/GHSA-x3pc-7mcg-p4r2)
 
-#### Level 1
+##### Level 1
 
 `npm ci`, `npm run typecheck`, `npm run build:cli` and `npm run build` exited
 0. `NODE_OPTIONS=--unhandled-rejections=strict npm test` exited 1 with 5,195
@@ -2773,9 +2824,9 @@ updates, and writer locks and registration. The timed-out cases were
 The focused replay, onboarding, plugin, SDK contract and install-smoke run
 exited 0 with 88 passed and 1 skipped. Doctor exited 0 and reported
 `packageVersion` `0.23.3` in both delivery modes on the checkout and packed
-install. The strict suite and audit still need to pass before release.
+install.
 
-#### Provider-free client checks
+##### Provider-free client checks
 
 - Real Codex CLI `0.180.0` and Claude Code `2.1.358` recordings cover help,
   version and the absent, add, get, remove and absent cycle in every supported
@@ -2801,15 +2852,15 @@ install. The strict suite and audit still need to pass before release.
   initialization, `tools/list` and `pi_capabilities_get` on both builds in
   both delivery modes. The packed install smoke also verified the eight tools
   and clean shutdown on stdin EOF.
-- The Codex plugin smoke registered the checkout marketplace in a disposable
-  `CODEX_HOME`, installed the plugin, and confirmed the enabled entry through
+- The independent Codex plugin smoke registered the checkout marketplace in
+  a disposable `CODEX_HOME`, installed the plugin, and confirmed the enabled entry through
   `codex mcp list`. The Codex app server discovered all eight tools from the
   packed binary and `pi_capabilities_get` returned `server.version` `0.23.3`.
   The plugin and marketplace were then removed and the MCP listing was empty.
 
-Level 2 lifecycle acceptance is incomplete. macOS, live model turns, Level 3
-and acceptance of published artifacts are pending. The client and MCP checks
-used an isolated network namespace and inert provider configuration.
+The isolated environment blocked Level 2 lifecycle acceptance in these runs.
+The client and MCP checks used an isolated network namespace and inert provider
+configuration.
 
 ### v0.23.2 pre-release acceptance
 
